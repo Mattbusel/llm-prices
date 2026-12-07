@@ -1,6 +1,6 @@
 [package]
 name = "llm-prices"
-version = "1.8.0"
+version = "1.8.1"
 edition = "2021"
 rust-version = "1.70"
 description = "A hardcoded price table is a bug on a timer. Dated, source-cited LLM API prices (Anthropic, OpenAI, Gemini, DeepSeek, Mistral, xAI, Groq, Together, Fireworks, Cohere, Bedrock, OpenRouter, Perplexity) per 1M tokens, exact decimal costs, no required dependencies."

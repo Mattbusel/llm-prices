@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "llm-prices"
-version = "1.8.0"
+version = "1.8.1"
 description = "A hardcoded price table is a bug on a timer. Dated, source-cited LLM API prices for 13 providers, provider-aware model-id lookup, exact decimal costs. Zero dependencies."
 readme = { content-type = "text/markdown", text = """
 # llm-prices

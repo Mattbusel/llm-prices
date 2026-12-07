@@ -163,7 +163,7 @@ def test_lookup_provider_does_not_cross_hosts():
         ("bedrock/amazon.nova-pro-v1:0", "bedrock", (0.8, 3.2)),
         ("bedrock/meta.llama4-maverick-17b-instruct-v1:0", "bedrock", (0.24, 0.97)),
         # OpenRouter's own price from its model list.
-        ("openrouter/deepseek/deepseek-r1-0528", "openrouter", (0.571, 2.286)),
+        ("openrouter/deepseek/deepseek-r1-0528", "openrouter", (0.5, 2.15)),
         ("openrouter/perplexity/sonar-pro", "openrouter", (3.0, 15.0)),
         # Perplexity's Agent API price for the models it serves.
         ("perplexity/sonar", "perplexity", (0.25, 2.5)),

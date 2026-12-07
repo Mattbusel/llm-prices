@@ -174,7 +174,7 @@
     "gen_ai.usage.output_tokens": 1000
    },
    "expect": {
-    "gen_ai.usage.cost.amount": 0.00142,
+    "gen_ai.usage.cost.amount": 0.00138,
     "gen_ai.usage.cost.currency": "USD",
     "gen_ai.usage.cost.source": "local",
     "gen_ai.usage.cost.pricing.id": "llm-prices",

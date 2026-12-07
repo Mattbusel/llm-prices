@@ -174,13 +174,16 @@ test('openai parser reads both tier heading spellings and the Ultrafast promotio
 
 test('gemini parser reads promos, tiers and the 200k threshold', () => {
   const { rows } = parseGemini(page('gemini.md'), '2026-10-23');
+  // Argon's promo ended on 2026-12-01: the page lists the full rate and no scheduled change.
   const argon = rows.find((r) => r.model === 'gemini-4-argon');
-  assert.deepEqual([argon.input, argon.output, argon.cache_read], [2, 10, 0.1]);
-  assert.deepEqual(argon.scheduled, [{ effective: '2026-12-01', input: 4, output: 20, cache_read: 0.2, batch_input: 2, batch_output: 10 }]);
-  const pro = rows.find((r) => r.model === 'gemini-2.5-pro');
+  assert.deepEqual([argon.input, argon.output, argon.cache_read], [4, 20, 0.2]);
+  assert.ok(!argon.scheduled);
+  const flash = rows.find((r) => r.model === 'gemini-3.8-flash');
+  assert.deepEqual(flash.scheduled, [{ effective: '2027-01-01', input: 1.5, output: 7.5, cache_read: 0.15, batch_input: 0.75, batch_output: 3.75 }]);
+  const pro = rows.find((r) => r.model === 'gemini-3.1-pro-preview');
   assert.equal(pro.long_context.threshold_tokens, 200000);
-  assert.deepEqual([pro.long_context.input, pro.long_context.output, pro.long_context.cache_read], [2.5, 15, 0.25]);
-  assert.equal(rows.find((r) => r.model === 'gemini-2.5-flash').input, 0.3, 'text price, not the audio price');
+  assert.deepEqual([pro.long_context.input, pro.long_context.output, pro.long_context.cache_read], [4, 18, 0.4]);
+  assert.equal(rows.find((r) => r.model === 'gemini-3.1-flash-lite').input, 0.25, 'text price, not the audio price');
   // The page source is Markdoc now ({% tab %}, {% table %}); names lose their {% id %} tag.
   const hydrogen = rows.find((r) => r.model === 'gemini-4-hydrogen');
   assert.equal(hydrogen.name, 'Gemini 4 Hydrogen');
@@ -223,7 +226,7 @@ test('openrouter parser reads the model list: per-token prices, overrides, batch
   assert.ok(rows.length > 300);
   assert.deepEqual([at('perplexity/sonar-pro').input, at('perplexity/sonar-pro').output], [3, 15]);
   const r1 = at('deepseek/deepseek-r1-0528');
-  assert.deepEqual([r1.input, r1.output, r1.cache_read], [0.571, 2.286, null]);
+  assert.deepEqual([r1.input, r1.output, r1.cache_read], [0.5, 2.15, 0.35]);
   const terra = at('openai/gpt-6.1-terra-pro');
   assert.deepEqual([terra.batch_input, terra.batch_output], [0.5, 2.5]);
   assert.equal(terra.long_context.threshold_tokens, 271999);

@@ -133,15 +133,10 @@ impl Price {
         let p_write = write("5m", usage.cache_write_5m)?.checked_add(write("1h", usage.cache_write_1h)?)?;
         let p_output = times(usage.output, out_rate)?;
         let per_m = |v: Decimal| -> Option<Decimal> { v.checked_mul(Decimal::new(1, 6)).map(|d| d.normalize()) };
-        let total = p_input.checked_add(p_read)?.checked_add(p_write)?.checked_add(p_output)?;
-        Some(DecimalCostBreakdown {
-            input: per_m(p_input)?,
-            output: per_m(p_output)?,
-            cache_read: per_m(p_read)?,
-            cache_write: per_m(p_write)?,
-            total: per_m(total)?,
-            long_context: lc,
-        })
+        let (input, output, cache_read, cache_write) = (per_m(p_input)?, per_m(p_output)?, per_m(p_read)?, per_m(p_write)?);
+        // The total is the sum of the rounded parts, so the breakdown always adds up exactly.
+        let total = input.checked_add(output)?.checked_add(cache_read)?.checked_add(cache_write)?.normalize();
+        Some(DecimalCostBreakdown { input, output, cache_read, cache_write, total, long_context: lc })
     }
 
     /// [`cost_usage_decimal`](Self::cost_usage_decimal) with the data residency multiplier
@@ -161,14 +156,9 @@ impl Price {
         let m = Decimal::from_str(self.inference_geo_str(geo)?).ok()?;
         let c = self.cost_usage_decimal(usage)?;
         let x = |v: Decimal| v.checked_mul(m).map(|d| d.normalize());
-        Some(DecimalCostBreakdown {
-            input: x(c.input)?,
-            output: x(c.output)?,
-            cache_read: x(c.cache_read)?,
-            cache_write: x(c.cache_write)?,
-            total: x(c.total)?,
-            long_context: c.long_context,
-        })
+        let (input, output, cache_read, cache_write) = (x(c.input)?, x(c.output)?, x(c.cache_read)?, x(c.cache_write)?);
+        let total = input.checked_add(output)?.checked_add(cache_read)?.checked_add(cache_write)?.normalize();
+        Some(DecimalCostBreakdown { input, output, cache_read, cache_write, total, long_context: c.long_context })
     }
 }
 

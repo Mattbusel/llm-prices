@@ -109,6 +109,7 @@ export const DEEPSEEK_LEGACY_SOURCE = 'https://api-docs.deepseek.com/updates';
 // are the bedrock-mantle id and the US geo inference profile (us.), which bills at the source
 // Region's price. Global inference profiles (global.) bill at their own prices and are left out.
 export const BEDROCK_IDS = {
+  'Amazon|Amazon Ergo 1.0': { model: 'amazon.ergo-1.0', name: 'Amazon Ergo 1.0', aliases: ["us.amazon.ergo-1.0"], card: 'amazon-ergo-1-0' },
   'DeepSeek|DeepSeek V3.1': { model: 'deepseek.v3-v1:0', name: 'DeepSeek-V3.1', aliases: ["deepseek.v3.1"], card: 'deepseek-deepseek-v3-1' },
   'DeepSeek|DeepSeek v3.2': { model: 'deepseek.v3.2', name: 'DeepSeek V3.2', aliases: [], card: 'deepseek-deepseek-v3-2' },
   'DeepSeek|R1': { model: 'deepseek.r1-v1:0', name: 'DeepSeek-R1', aliases: ["us.deepseek.r1-v1:0"], card: 'deepseek-deepseek-r1' },
