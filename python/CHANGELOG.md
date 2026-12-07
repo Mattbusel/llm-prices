@@ -3,6 +3,22 @@
 All notable changes to the `llm-prices` Python package. Versions follow the Rust crate's:
 price-data-only updates are patch releases, new API is a minor release.
 
+## [1.8.1] - 2026-12-07
+
+### Changed: prices from the 2026-12-06 refresh
+
+- Prices re-read from the official Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter and Amazon
+  Bedrock pages (2026-12-06), including OpenRouter `meta-llama/llama-3.3-70b-instruct` and
+  `deepseek/deepseek-r1-0528` (0.5 / 2.15, cache read 0.35), Gemini 4 Argon at its full rate
+  after its promo ended on 2026-12-01, and Claude Sonnet 4.5 marked retired.
+- Added: `bedrock/amazon.ergo-1.0` (input 1.1, output 3.3, cache read 0.033), mapped from its
+  AWS model card with the `us.` inference profile as an alias.
+
+### Fixed
+
+- Exact-decimal costs: the total is now the sum of the rounded parts, so a breakdown always adds
+  up (one row differed in the 28th significant digit).
+
 ## [1.8.0] - 2026-11-18
 
 ### Changed: Claude on Amazon Bedrock is priced at Bedrock's own rates
