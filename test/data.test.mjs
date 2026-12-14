@@ -169,7 +169,10 @@ test('openai parser reads both tier heading spellings and the Ultrafast promotio
   assert.deepEqual(astra.other_tiers.ultrafast, { input: 24, output: 120, cache_read: 1.2 });
   assert.match(astra.note, /from 2027-03-01 the page lists ultrafast at input 48, output 240, cached input 2\.4/);
   assert.deepEqual(rows.find((r) => r.model === 'gpt-6-astra').other_tiers.ultrafast, { input: 60, output: 300, cache_read: 6 });
-  assert.throws(() => parseOpenAI(md.replace(/starting March 1, 2027/, 'later'), 'X'), /names no start date/);
+  // 2026-12-14 page: no list table; "Starting March 1, Ultrafast costs 6× the Standard rate" for the
+  // models the promotion names (GPT-6.2 Astra and Sol) only.
+  assert.doesNotMatch(rows.find((r) => r.model === 'gpt-6-astra').note || '', /page lists ultrafast/);
+  assert.match(rows.find((r) => r.model === 'gpt-6.2-sol').note, /from 2027-03-01 the page lists ultrafast at input 12, output 60, cached input 0\.6/);
 });
 
 test('gemini parser reads promos, tiers and the 200k threshold', () => {

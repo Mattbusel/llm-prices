@@ -29,16 +29,20 @@ Model ids resolve the way :func:`llm_prices.lookup` does: dated ids, Bedrock and
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any, Callable, Optional, TypeVar
 
 from ._core import Usage, lookup
 
-try:  # Datasette is optional: without it this module is still importable and testable.
-    from datasette import hookimpl
-except ImportError:  # pragma: no cover
+_F = TypeVar("_F", bound=Callable[..., Any])
 
-    def hookimpl(f: Any) -> Any:
-        return f
+try:  # Datasette is optional: without it this module is still importable and testable.
+    from datasette import hookimpl as _hookimpl  # type: ignore[import-not-found, unused-ignore]
+except ImportError:  # pragma: no cover
+    _hookimpl = None
+
+
+def hookimpl(f: _F) -> _F:
+    return f if _hookimpl is None else _hookimpl(f)  # type: ignore[no-any-return, unused-ignore]
 
 
 def _int(v: Any) -> int:
