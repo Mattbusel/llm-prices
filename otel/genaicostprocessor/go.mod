@@ -3,10 +3,11 @@ module github.com/Mattbusel/llm-prices/otel/genaicostprocessor
 go 1.26.0
 
 require (
-	github.com/Mattbusel/llm-prices/go v0.3.0
+	github.com/Mattbusel/llm-prices/go v0.4.2
 	github.com/stretchr/testify v1.12.1
 	go.opentelemetry.io/collector/component v1.71.0
 	go.opentelemetry.io/collector/component/componenttest v0.165.0
+	go.opentelemetry.io/collector/config/configopaque v1.71.0
 	go.opentelemetry.io/collector/confmap v1.71.0
 	go.opentelemetry.io/collector/consumer v1.71.0
 	go.opentelemetry.io/collector/consumer/consumertest v0.165.0

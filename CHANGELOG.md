@@ -6,6 +6,17 @@ repository as a whole. The packages have their own changelogs:
 The Go module is tagged `go/vX.Y.Z` and listed here.
 The `v1` tag moves to every 1.x release.
 
+## [genaicostprocessor 0.3.0] - 2026-12-14
+
+`otel/genaicostprocessor` v0.3.0 (Go module, tag `otel/genaicostprocessor/v0.3.0`) and Go module
+`go/v0.4.2` (the 2026-12-14 table):
+
+- Added: `pro_key`. With an [llm-prices Pro](https://prices.tensorust.com/?channel=otel-collector)
+  key the Collector processor loads the hourly live table instead of the release table. The key
+  is sent only to the Pro feed; a rejected key keeps the table in use. See [docs/otel.md](docs/otel.md).
+- Changed: the processor now builds on `go/v0.4.2` (it pinned `go/v0.3.0`, whose prices no longer
+  matched the conformance cases).
+
 ## [1.11.1] - 2026-12-14
 
 ### Changed

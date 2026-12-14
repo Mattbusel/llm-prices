@@ -95,6 +95,21 @@ service:
       processors: [genaicost, batch]
 ```
 
+With an [llm-prices Pro](https://prices.tensorust.com/?channel=otel-collector) key the processor
+loads the live table instead (refreshed hourly; about 1,600 priced rows against the release
+table's 650, so models released since the last release are priced the hour they are listed):
+
+```yaml
+processors:
+  genaicost:
+    pro_key: ${env:LLM_PRICES_KEY}
+    reload_interval: 1h
+```
+
+The key is sent only to the Pro feed, over HTTPS. A rejected key or a failed fetch keeps the
+table in use (the built-in one until a load succeeds) and counts
+`processor_genaicost_price_reload_failures`.
+
 [otel/genaicostprocessor/example](../otel/genaicostprocessor/example) has an ocb manifest
 (`builder-config.yaml`) and a complete collector configuration (`collector-config.yaml`) with the
 cost histogram. CI builds that manifest with ocb 0.165.0 on every push.
@@ -105,6 +120,7 @@ cost histogram. CI builds that manifest with ocb 0.165.0 on every push.
 | `attributes` | `llm_prices` | `llm_prices` writes the cost as `llm_prices.cost.*`; `semconv` writes `gen_ai.usage.cost.*` (see below) |
 | `prices_url` | (built-in table) | `release`, an `https://` URL, a `file://` URL or a path. For `litellm` it defaults to LiteLLM's map on GitHub |
 | `reload_interval` | `0` (load once) | how often `prices_url` is fetched again (1m or more) |
+| `pro_key` | (none) | an llm-prices Pro key: load the hourly live table (`prices_url` empty or `pro`); [get a key](https://prices.tensorust.com/?channel=otel-collector#pricing) |
 | `public_key` | the llm-prices release key | base64 Ed25519 key the table must be signed with (`prices_url` + `.sig`) |
 | `skip_signature` | `false` | load an unsigned llm-prices table (your own fork, a local file); the generated-date check below then does not apply |
 | `download_timeout` | `30s` | per fetch |

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"time"
 
+	"go.opentelemetry.io/collector/config/configopaque"
 	"go.opentelemetry.io/collector/confmap"
 )
 
@@ -53,6 +54,17 @@ const DefaultLLMPricesURL = "https://github.com/Mattbusel/llm-prices/releases/la
 // DefaultLiteLLMURL is LiteLLM's price map on its main branch.
 const DefaultLiteLLMURL = "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
 
+// DefaultProURL is the live table of llm-prices Pro (https://prices.tensorust.com/?channel=otel-collector),
+// re-read from the provider pages every hour. It is used when ProKey is set and PricesURL is
+// empty or "pro".
+const DefaultProURL = "https://prices.tensorust.com/v1/prices"
+
+// proURL is DefaultProURL; tests point it at a local server.
+var proURL = DefaultProURL
+
+// ProPricingURL is where an llm-prices Pro key is issued.
+const ProPricingURL = "https://prices.tensorust.com/?channel=otel-collector#pricing"
+
 // ReleasePublicKey is the Ed25519 public key (base64) that signs prices.json in llm-prices
 // releases from 1.7.0 on.
 const ReleasePublicKey = "JMWqWwM3DNtY9/KgjA/DLph5IJSsEf5Mf6QB2E0q+LM="
@@ -78,6 +90,12 @@ type Config struct {
 	// processor fetches PricesURL + ".sig" and rejects a table whose signature does not
 	// verify. For the llm-prices source it defaults to ReleasePublicKey.
 	PublicKey string `mapstructure:"public_key"`
+
+	// ProKey is an llm-prices Pro API key (lpp_live_...). With a key the table is loaded from
+	// the Pro live feed (DefaultProURL), refreshed hourly, instead of the release table: new
+	// models and price changes reach spans the hour they are published. The key is sent only
+	// to the Pro URL, over HTTPS. Use ${env:LLM_PRICES_KEY} to keep it out of the file.
+	ProKey configopaque.String `mapstructure:"pro_key"`
 
 	// SkipSignature loads an llm-prices table without checking a signature (your own fork
 	// or a local file). Ignored for litellm, whose tables are not signed.
@@ -176,7 +194,16 @@ func (c *Config) Validate() error {
 	if c.ReloadInterval > 0 && c.ReloadInterval < time.Minute {
 		errs = append(errs, fmt.Errorf("reload_interval %s: the shortest is 1m", c.ReloadInterval))
 	}
-	if c.ReloadInterval > 0 && c.PricesURL == "" && c.Source == SourceLLMPrices {
+	if c.ProKey != "" && c.Source != SourceLLMPrices {
+		errs = append(errs, fmt.Errorf("pro_key: the llm-prices Pro feed is an llm-prices table; it needs source %q", SourceLLMPrices))
+	}
+	if c.ProKey != "" && c.PricesURL != "" && c.PricesURL != "pro" && c.PricesURL != DefaultProURL {
+		errs = append(errs, errors.New("pro_key is sent only to the llm-prices Pro feed; leave prices_url empty (or \"pro\") with pro_key"))
+	}
+	if c.ProKey == "" && c.PricesURL == "pro" {
+		errs = append(errs, fmt.Errorf("prices_url: pro needs pro_key (get a key at %s)", ProPricingURL))
+	}
+	if c.ReloadInterval > 0 && c.PricesURL == "" && c.ProKey == "" && c.Source == SourceLLMPrices {
 		errs = append(errs, errors.New("reload_interval needs prices_url (use prices_url: release for the latest llm-prices release)"))
 	}
 	if c.PublicKey != "" {
@@ -195,6 +222,8 @@ func (c *Config) Validate() error {
 // tableURL is the URL or path the table is loaded from, "" for the embedded table only.
 func (c *Config) tableURL() string {
 	switch {
+	case c.usesPro():
+		return proURL
 	case c.PricesURL == "release":
 		return DefaultLLMPricesURL
 	case c.PricesURL == "" && c.Source == SourceLiteLLM:
@@ -203,8 +232,17 @@ func (c *Config) tableURL() string {
 	return c.PricesURL
 }
 
-// publicKey is the key a loaded table must be signed with, nil when none is checked.
+// usesPro reports whether the table comes from the llm-prices Pro feed.
+func (c *Config) usesPro() bool {
+	return c.ProKey != "" && c.Source == SourceLLMPrices
+}
+
+// publicKey is the key a loaded table must be signed with, nil when none is checked. The Pro
+// feed is authenticated by HTTPS to prices.tensorust.com and is not signed per response.
 func (c *Config) publicKey() []byte {
+	if c.usesPro() {
+		return nil
+	}
 	key := c.PublicKey
 	if key == "" && c.Source == SourceLLMPrices && !c.SkipSignature {
 		key = ReleasePublicKey

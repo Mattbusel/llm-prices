@@ -5,6 +5,7 @@ import (
 	"context"
 	"crypto/ed25519"
 	"encoding/base64"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -126,6 +127,11 @@ func (r *reloader) reload(ctx context.Context) (err error) {
 			return err
 		}
 	}
+	if r.cfg.usesPro() {
+		if body, err = proTable(body); err != nil {
+			return err
+		}
+	}
 	src, err := parseSource(r.cfg.Source, body)
 	if err != nil {
 		return err
@@ -151,6 +157,26 @@ func (r *reloader) reload(ctx context.Context) (err error) {
 	r.logger.Info("genaicost: price table loaded",
 		zap.String("url", r.url), zap.String("pricing.id", src.pricingID()), zap.String("pricing.version", src.pricingVersion()))
 	return nil
+}
+
+// proTable turns a Pro /v1/prices response ({"prices_as_of": ..., "models": [...]}) into a
+// prices.json document: the generated date is the date the live table was read.
+func proTable(body []byte) ([]byte, error) {
+	var doc map[string]json.RawMessage
+	if err := json.Unmarshal(body, &doc); err != nil {
+		return nil, fmt.Errorf("llm-prices Pro response: %w", err)
+	}
+	if _, ok := doc["models"]; !ok {
+		return nil, errors.New("llm-prices Pro response has no models")
+	}
+	if _, ok := doc["generated"]; !ok {
+		var asOf string
+		if raw, ok := doc["prices_as_of"]; ok && json.Unmarshal(raw, &asOf) == nil && len(asOf) >= 10 {
+			g, _ := json.Marshal(asOf[:10])
+			doc["generated"] = g
+		}
+	}
+	return json.Marshal(doc)
 }
 
 // verify checks a detached Ed25519 signature: sig is the base64 signature of exactly body.
@@ -188,12 +214,19 @@ func (r *reloader) fetch(ctx context.Context, loc string) ([]byte, error) {
 			return nil, err
 		}
 		req.Header.Set("User-Agent", "genaicostprocessor (+https://github.com/Mattbusel/llm-prices)")
+		if r.cfg.usesPro() && loc == proURL {
+			req.Header.Set("Authorization", "Bearer "+string(r.cfg.ProKey))
+			req.Header.Set("Accept", "application/json")
+		}
 		resp, err := r.client.Do(req)
 		if err != nil {
 			return nil, err
 		}
 		defer resp.Body.Close()
 		if resp.StatusCode != http.StatusOK {
+			if r.cfg.usesPro() && loc == proURL && (resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusPaymentRequired || resp.StatusCode == http.StatusForbidden) {
+				return nil, fmt.Errorf("GET %s: %s: the llm-prices Pro key was not accepted (keys: %s)", loc, resp.Status, ProPricingURL)
+			}
 			return nil, fmt.Errorf("GET %s: %s", loc, resp.Status)
 		}
 		return readLimited(resp.Body)
