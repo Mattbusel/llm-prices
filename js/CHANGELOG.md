@@ -3,6 +3,12 @@
 All notable changes to the `@mattbusel/llm-prices` npm package. Versions follow the Rust
 crate's: price-data-only updates are patch releases, new API is a minor release.
 
+## [1.10.0] - 2026-12-14
+
+No API change in the npm package. The version moves with the Python package, which adds opt-in
+integrations (LangChain, LlamaIndex, Langfuse, OpenLIT, LiteLLM); see
+[docs/integrations.md](../docs/integrations.md).
+
 ## [1.9.0] - 2026-12-14
 
 ### Added

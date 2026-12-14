@@ -3,6 +3,12 @@
 All notable changes to the `llm-prices` crate. Versions follow semver: price-data-only
 updates are patch releases, new API is a minor release.
 
+## [1.10.0] - 2026-12-14
+
+No API change in the crate. The version moves with the Python package, which adds opt-in
+integrations (LangChain, LlamaIndex, Langfuse, OpenLIT, LiteLLM); see
+[docs/integrations.md](../docs/integrations.md).
+
 ## [1.9.0] - 2026-12-14
 
 ### Added
