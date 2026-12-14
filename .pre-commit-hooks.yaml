@@ -1,0 +1,11 @@
+# pre-commit hook: fail the commit when an LLM API price hard-coded in the repo drifts from the
+# provider's pricing page (the table in prices.json, refreshed from the official pages).
+# Needs Node 18+ on PATH. Options are the same as the GitHub Action inputs, passed as args,
+# e.g. args: [--paths, "src/**", --providers, "anthropic,openai", --tolerance, "0.01"].
+- id: llm-price-drift
+  name: LLM price drift check
+  description: Fails when hard-coded LLM API prices (Anthropic, OpenAI, Gemini, DeepSeek, ...) differ from the provider pricing pages.
+  entry: src/cli.mjs
+  language: script
+  pass_filenames: false
+  types: [text]
