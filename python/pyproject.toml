@@ -76,6 +76,7 @@ Source = "https://github.com/Mattbusel/llm-prices/tree/main/python"
 Changelog = "https://github.com/Mattbusel/llm-prices/blob/main/python/CHANGELOG.md"
 Issues = "https://github.com/Mattbusel/llm-prices/issues"
 Documentation = "https://github.com/Mattbusel/llm-prices/blob/main/docs/python.md"
+"Hosted (Pro)" = "https://prices.tensorust.com/?channel=llm-prices-pypi&utm_source=llm-prices-pypi"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/llm_prices"]

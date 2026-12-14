@@ -11,7 +11,7 @@
     "tokens",
     "cost"
   ],
-  "homepage": "https://github.com/Mattbusel/llm-prices/tree/main/js",
+  "homepage": "https://prices.tensorust.com/?channel=llm-prices-npm-scoped&utm_source=llm-prices-npm-scoped",
   "bugs": "https://github.com/Mattbusel/llm-prices/issues",
   "repository": {
     "type": "git",

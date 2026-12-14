@@ -12,7 +12,7 @@
     "tokens",
     "cost"
   ],
-  "homepage": "https://github.com/Mattbusel/llm-prices/blob/main/docs/javascript.md",
+  "homepage": "https://prices.tensorust.com/?channel=llm-prices-npm&utm_source=llm-prices-npm",
   "bugs": "https://github.com/Mattbusel/llm-prices/issues",
   "repository": {
     "type": "git",
