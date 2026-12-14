@@ -42,6 +42,10 @@ inputs:
     description: 'Directory to scan. Default: the workspace root.'
     required: false
     default: ''
+  pro-key:
+    description: 'Optional llm-prices Pro API key (pass it from a secret). With a key the check runs against the live table, refreshed every hour, instead of the table bundled with this action release, so a provider repricing fails CI the same day. Keys: https://prices.tensorust.com/?channel=action'
+    required: false
+    default: ''
 
 outputs:
   drift-count:
@@ -57,6 +61,24 @@ outputs:
 runs:
   using: 'composite'
   steps:
+    - id: live
+      shell: bash
+      env:
+        PRO_KEY: ${{ inputs.pro-key }}
+      run: |
+        if [ -z "$PRO_KEY" ]; then
+          echo "Prices: the table bundled with this action release. Live hourly table with the pro-key input: https://prices.tensorust.com/?channel=action"
+          exit 0
+        fi
+        out="$RUNNER_TEMP/llm-prices-live.json"
+        code=$(curl -sS -o "$out.raw" -w '%{http_code}' -H "Authorization: Bearer $PRO_KEY" https://prices.tensorust.com/v1/prices)
+        if [ "$code" != "200" ]; then
+          echo "::warning::llm-prices Pro returned HTTP $code; checking against the bundled table instead"
+          exit 0
+        fi
+        node -e 'const fs=require("fs");const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));fs.writeFileSync(process.argv[2],JSON.stringify({generated:d.prices_as_of,models:d.models}))' "$out.raw" "$out"
+        echo "prices=$out" >> "$GITHUB_OUTPUT"
+        echo "Prices: llm-prices Pro live table ($(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).generated)' "$out"))"
     - id: check
       shell: bash
       env:
@@ -69,4 +91,5 @@ runs:
         INPUT_SHOW_MATCHES: ${{ inputs.show-matches }}
         INPUT_ANNOTATIONS: ${{ inputs.annotations }}
         INPUT_WORKING_DIRECTORY: ${{ inputs.working-directory }}
+        INPUT_PRICES: ${{ steps.live.outputs.prices }}
       run: node "${{ github.action_path }}/src/cli.mjs"

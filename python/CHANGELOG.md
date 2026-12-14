@@ -3,6 +3,18 @@
 All notable changes to the `llm-prices` Python package. Versions follow the Rust crate's:
 price-data-only updates are patch releases, new API is a minor release.
 
+## [1.9.0] - 2026-12-14
+
+### Added
+
+- `staleness_note(max_age_days)` and `table_age_days()`: how old the bundled table is, and a one-line note pointing to the live feed once it is
+  older than you allow (never printed by the package).
+- `llm_prices.pro`: `Pro(key)` / `Pro.from_env()`, the client for [llm-prices Pro](https://prices.tensorust.com/?channel=pypi), the hosted
+  live version of this table (refreshed hourly, change log with a cursor, price history,
+  alerts, cost optimizer for OpenAI and Anthropic usage exports): `prices`, `price`, `history`, `changes` / `all_changes`, `bill` / `bill_csv`, `optimize` / `optimize_csv`, `alerts`, `create_alert`, `delete_alert`, `alert_events`, `billing_portal`. Standard library only; raises `Unauthorized` (401) or `PaymentRequired` (402).
+
+The free table, its license and its API are unchanged.
+
 ## [1.8.1] - 2026-12-07
 
 ### Changed: prices from the 2026-12-06 refresh

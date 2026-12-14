@@ -3,6 +3,18 @@
 All notable changes to the `@mattbusel/llm-prices` npm package. Versions follow the Rust
 crate's: price-data-only updates are patch releases, new API is a minor release.
 
+## [1.9.0] - 2026-12-14
+
+### Added
+
+- `stalenessNote(maxAgeDays)` and `tableAgeDays()`: how old the bundled table is, and a one-line note pointing to the live feed once it is
+  older than you allow (never printed by the package).
+- `Pro`: `new Pro(key)`, the client for [llm-prices Pro](https://prices.tensorust.com/?channel=npm), the hosted
+  live version of this table (refreshed hourly, change log with a cursor, price history,
+  alerts, cost optimizer for OpenAI and Anthropic usage exports): `prices`, `price`, `history`, `changes` / `allChanges`, `bill` / `billCsv`, `optimize` / `optimizeCsv`, `alerts`, `createAlert`, `deleteAlert`, `alertEvents`, `billingPortal`. Uses the global `fetch`; rejects with `ProError` (`status` 401 or 402).
+
+The free table, its license and its API are unchanged.
+
 ## [1.8.1] - 2026-12-07
 
 ### Changed: prices from the 2026-12-06 refresh

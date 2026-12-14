@@ -23,6 +23,10 @@ long-context switch included, in floats or in exact decimals:
 >>> usage = Usage(input=2_048, cache_read=45_000, cache_write_5m=3_500, output=1_024)
 >>> llm_prices.lookup("claude-sonnet-4-6").cost_usage(usage, exact=True).total
 Decimal('0.048129')
+
+Live prices, every price change since tracking began, alerts and a cost optimizer for your
+usage exports: :mod:`llm_prices.pro` (llm-prices Pro, https://prices.tensorust.com/?channel=pypi).
+:func:`staleness_note` says when the bundled table is older than you allow.
 """
 
 from ._core import (
@@ -44,7 +48,9 @@ from ._core import (
 #: by ``from llm_prices import *``, where it would hide the builtin ``all``.
 all = all_prices
 
-__version__ = "1.8.1"
+from .pro import staleness_note, table_age_days  # noqa: E402
+
+__version__ = "1.9.0"
 
 __all__ = [
     "GENERATED",
@@ -59,4 +65,6 @@ __all__ = [
     "all_prices",
     "lookup",
     "lookup_provider",
+    "staleness_note",
+    "table_age_days",
 ]

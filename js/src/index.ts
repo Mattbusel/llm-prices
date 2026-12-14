@@ -19,6 +19,10 @@
  * lookupProvider('groq', 'openai/gpt-oss-120b')!.provider; // 'groq'
  * ```
  *
+ * Live prices, every price change since tracking began, alerts and a cost optimizer for your
+ * usage exports: {@link Pro} (llm-prices Pro, https://prices.tensorust.com/?channel=npm).
+ * {@link stalenessNote} says when the bundled table is older than you allow.
+ *
  * @packageDocumentation
  */
 
@@ -888,4 +892,184 @@ export function lookup(model: string): Price | null {
     resolve(lower, (p) => !PLATFORMS.has(p.provider)) ??
     exact(lower, (p) => PLATFORMS.has(p.provider))
   );
+}
+
+// ---------------------------------------------------------------------------
+// llm-prices Pro client
+// ---------------------------------------------------------------------------
+
+/**
+ * Client for llm-prices Pro, the hosted live version of this table.
+ *
+ * The bundled table is a snapshot from {@link GENERATED}. llm-prices Pro
+ * (https://prices.tensorust.com/?channel=npm) is the table re-read from the providers every
+ * hour, every field-level price change since tracking began behind a cursor, per-model price
+ * history, alerts pushed to your webhook, and a cost optimizer that turns an OpenAI or
+ * Anthropic usage export into your exact monthly bill and the cheapest model mix that meets
+ * your constraints. Needs a global `fetch` (Node 18+, browsers, Deno, Bun).
+ *
+ * ```ts
+ * import { Pro } from '@mattbusel/llm-prices';
+ * const pro = new Pro(process.env.LLM_PRICES_KEY!);
+ * const page = await pro.changes(0);          // every price change after cursor 0
+ * const plan = await pro.optimizeCsv(csvText); // plan.saved_monthly_usd
+ * ```
+ *
+ * Without a valid key calls reject with a {@link ProError} whose `status` is 401; with a key
+ * whose subscription is not active, 402.
+ */
+
+
+export const PRO_BASE_URL = 'https://prices.tensorust.com';
+export const PRO_PRICING_URL = 'https://prices.tensorust.com/?channel=npm#pricing';
+
+/** One field-level price change. */
+export interface PriceChange {
+  seq: number;
+  at: string;
+  provider: string;
+  model: string;
+  kind: 'added' | 'removed' | 'changed';
+  field?: string;
+  old?: unknown;
+  new?: unknown;
+  change_pct?: number | null;
+}
+
+/** A page of the change log; pass `next_cursor` to the next call. */
+export interface ChangesPage {
+  cursor: number;
+  next_cursor: number;
+  head: number;
+  has_more: boolean;
+  events: PriceChange[];
+}
+
+/** An error from the Pro API: 401 no or unknown key, 402 subscription not active, 0 network. */
+export class ProError extends Error {
+  readonly status: number;
+  constructor(status: number, message: string) {
+    super(status ? `llm-prices Pro: HTTP ${status}: ${message}` : `llm-prices Pro: ${message}`);
+    this.name = 'ProError';
+    this.status = status;
+  }
+}
+
+type FetchLike = (url: string, init: { method: string; headers: Record<string, string>; body?: string }) => Promise<{ status: number; ok: boolean; text(): Promise<string> }>;
+
+/** Days since the bundled table was generated. */
+export function tableAgeDays(now: Date = new Date()): number {
+  return Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - Date.parse(`${GENERATED}T00:00:00Z`)) / 86_400_000);
+}
+
+/** One line pointing to the live feed once the bundled table is older than `maxAgeDays`, else null. */
+export function stalenessNote(maxAgeDays: number, now: Date = new Date()): string | null {
+  const age = tableAgeDays(now);
+  if (age <= maxAgeDays) return null;
+  return `llm-prices: bundled prices are ${age} days old (${GENERATED}); live prices, price-change alerts and history: https://prices.tensorust.com/?channel=npm`;
+}
+
+const enc = (s: string) => s.split('/').map(encodeURIComponent).join('/');
+
+/** A client for the llm-prices Pro API. */
+export class Pro {
+  readonly baseUrl: string;
+  private readonly key: string;
+  private readonly fetchImpl: FetchLike;
+
+  constructor(key: string, options: { baseUrl?: string; fetch?: FetchLike } = {}) {
+    this.key = key;
+    this.baseUrl = (options.baseUrl ?? PRO_BASE_URL).replace(/\/$/, '');
+    const f = options.fetch ?? (globalThis as unknown as { fetch?: FetchLike }).fetch;
+    if (!f) throw new ProError(0, 'no global fetch; pass options.fetch');
+    this.fetchImpl = f;
+  }
+
+  private async req<T>(method: string, path: string, body?: string, type = 'application/json'): Promise<T> {
+    const headers: Record<string, string> = { Authorization: `Bearer ${this.key}`, Accept: 'application/json' };
+    if (body !== undefined) headers['Content-Type'] = type;
+    let r;
+    try {
+      r = await this.fetchImpl(this.baseUrl + path, body === undefined ? { method, headers } : { method, headers, body });
+    } catch (e) {
+      throw new ProError(0, String((e as Error)?.message ?? e));
+    }
+    const text = await r.text();
+    let data: unknown;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new ProError(r.status, 'response is not JSON');
+    }
+    if (!r.ok) throw new ProError(r.status, String((data as { error?: unknown })?.error ?? ''));
+    return data as T;
+  }
+
+  /** Plan, subscription status and limits. */
+  me(): Promise<Record<string, unknown>> {
+    return this.req('GET', '/v1/me');
+  }
+  /** The live table (refreshed hourly), optionally for one provider. */
+  prices(provider?: string): Promise<{ prices_as_of: string; count: number; models: Record<string, unknown>[] }> {
+    return this.req('GET', `/v1/prices${provider ? `?provider=${encodeURIComponent(provider)}` : ''}`);
+  }
+  /** One model's live row and capability data. */
+  price(provider: string, model: string): Promise<Record<string, unknown>> {
+    return this.req('GET', `/v1/prices/${enc(provider)}/${enc(model)}`);
+  }
+  /** Every price the model has had since tracking began. */
+  history(provider: string, model: string): Promise<Record<string, unknown>> {
+    return this.req('GET', `/v1/history/${enc(provider)}/${enc(model)}`);
+  }
+  /** Field-level changes after `cursor`. */
+  changes(cursor = 0, limit = 200): Promise<ChangesPage> {
+    return this.req('GET', `/v1/changes?cursor=${cursor}&limit=${limit}`);
+  }
+  /** Every change after `cursor`, following pages to the head of the log. */
+  async allChanges(cursor = 0): Promise<PriceChange[]> {
+    const out: PriceChange[] = [];
+    for (;;) {
+      const page = await this.changes(cursor, 1000);
+      out.push(...page.events);
+      if (!page.has_more || page.next_cursor <= cursor) return out;
+      cursor = page.next_cursor;
+    }
+  }
+  /** Exact bill for usage rows, an OpenAI usage export or an Anthropic usage report. */
+  bill(usage: unknown): Promise<Record<string, unknown>> {
+    return this.req('POST', '/v1/bill', JSON.stringify(usage));
+  }
+  /** Exact bill for a usage CSV. */
+  billCsv(csv: string): Promise<Record<string, unknown>> {
+    return this.req('POST', '/v1/bill', csv, 'text/csv');
+  }
+  /** Cheapest model mix meeting `constraints`, with monthly and yearly savings. */
+  optimize(usage: unknown, constraints: Record<string, unknown> = {}): Promise<Record<string, unknown>> {
+    const body = Array.isArray(usage) ? { usage, constraints } : { ...(usage as object), constraints };
+    return this.req('POST', '/v1/optimize', JSON.stringify(body));
+  }
+  /** Cheapest routes for the models in a usage CSV. */
+  optimizeCsv(csv: string): Promise<Record<string, unknown>> {
+    return this.req('POST', '/v1/optimize', csv, 'text/csv');
+  }
+  /** Alert rules on this key. */
+  alerts(): Promise<Record<string, unknown>> {
+    return this.req('GET', '/v1/alerts');
+  }
+  /** Create an alert rule; a webhook rule's signing secret is returned once. */
+  createAlert(rule: Record<string, unknown>): Promise<Record<string, unknown>> {
+    return this.req('POST', '/v1/alerts', JSON.stringify(rule));
+  }
+  /** Delete an alert rule. */
+  deleteAlert(id: string): Promise<Record<string, unknown>> {
+    return this.req('DELETE', `/v1/alerts/${encodeURIComponent(id)}`);
+  }
+  /** Changes after `cursor` that match this key's alert rules. */
+  alertEvents(cursor = 0): Promise<ChangesPage> {
+    return this.req('GET', `/v1/alerts/events?cursor=${cursor}`);
+  }
+  /** A Stripe billing portal link for this key's subscription. */
+  async billingPortal(): Promise<string> {
+    return (await this.req<{ url: string }>('POST', '/v1/billing', '{}')).url;
+  }
 }
