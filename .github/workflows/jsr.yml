@@ -1,0 +1,24 @@
+name: jsr
+# Publishes js/ as @tensorust/llm-prices on JSR with GitHub OIDC (no token) when a v* release is
+# published, or by hand. js/jsr.json carries the same version as package.json, js/package.json,
+# crate/Cargo.toml and python/pyproject.toml (checked by test/root.test.mjs).
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'v')
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npx -y jsr publish

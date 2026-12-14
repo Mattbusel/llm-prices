@@ -1,12 +1,12 @@
 [package]
 name = "llm-prices"
-version = "1.8.1"
+version = "1.10.0"
 edition = "2021"
 rust-version = "1.70"
 description = "A hardcoded price table is a bug on a timer. Dated, source-cited LLM API prices (Anthropic, OpenAI, Gemini, DeepSeek, Mistral, xAI, Groq, Together, Fireworks, Cohere, Bedrock, OpenRouter, Perplexity) per 1M tokens, exact decimal costs, no required dependencies."
 license = "MIT"
 repository = "https://github.com/Mattbusel/llm-prices"
-homepage = "https://github.com/Mattbusel/llm-prices"
+homepage = "https://prices.tensorust.com/?channel=llm-prices-crate&utm_source=llm-prices-crate"
 documentation = "https://docs.rs/llm-prices"
 readme = "README.md"
 keywords = ["llm", "pricing", "anthropic", "openai", "gemini"]
@@ -18,10 +18,19 @@ include = ["src/**", "examples/**", "tests/**", "prices.json", "README.md", "CHA
 rust_decimal = { version = "1.33", optional = true, default-features = false }
 # Serialize / Deserialize impls.
 serde = { version = "1.0.180", optional = true, default-features = false, features = ["std", "derive"] }
+# llm-prices Pro client (feature `pro`).
+serde_json = { version = "1", optional = true }
+ureq = { version = "2.10", optional = true, default-features = false, features = ["tls"] }
 
 [features]
 rust_decimal = ["dep:rust_decimal"]
 serde = ["dep:serde", "rust_decimal?/serde"]
+# Client for the hosted live feed, history, alerts and cost optimizer (needs Rust 1.71+).
+pro = ["serde", "dep:serde_json", "dep:ureq"]
+
+[[example]]
+name = "pro"
+required-features = ["pro"]
 
 [dev-dependencies]
 serde_json = "1"

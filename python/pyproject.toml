@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "llm-prices"
-version = "1.8.1"
+version = "1.11.0"
 description = "A hardcoded price table is a bug on a timer. Dated, source-cited LLM API prices for 13 providers, provider-aware model-id lookup, exact decimal costs. Zero dependencies."
 readme = { content-type = "text/markdown", text = """
 # llm-prices
@@ -44,7 +44,7 @@ requires-python = ">=3.9"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Matthew Busel" }]
-keywords = ["llm", "pricing", "anthropic", "openai", "gemini", "tokens", "cost", "tokencost", "litellm"]
+keywords = ["llm", "pricing", "datasette", "datasette-plugin", "anthropic", "openai", "gemini", "tokens", "cost", "tokencost", "litellm"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
@@ -59,12 +59,22 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Typing :: Typed",
+    "Framework :: Datasette",
 ]
 dependencies = []
 
 [project.optional-dependencies]
 # Token counting in llm_prices.compat.tokencost (pricing token counts needs nothing).
 tokencost = ["tiktoken>=0.7"]
+# Opt-in integrations (llm_prices.integrations, llm_prices.litellm.register).
+langchain = ["langchain-core>=0.3"]
+llamaindex = ["llama-index-core>=0.12"]
+litellm = ["litellm>=1.50"]
+
+# Datasette loads llm_prices.datasette_plugin (SQL functions llm_cost, llm_price_input, ...) when
+# both packages are installed. Nothing is imported unless Datasette runs.
+[project.entry-points.datasette]
+llm_prices = "llm_prices.datasette_plugin"
 
 [project.urls]
 Homepage = "https://github.com/Mattbusel/llm-prices"
@@ -72,6 +82,7 @@ Source = "https://github.com/Mattbusel/llm-prices/tree/main/python"
 Changelog = "https://github.com/Mattbusel/llm-prices/blob/main/python/CHANGELOG.md"
 Issues = "https://github.com/Mattbusel/llm-prices/issues"
 Documentation = "https://github.com/Mattbusel/llm-prices/blob/main/docs/python.md"
+"Hosted (Pro)" = "https://prices.tensorust.com/?channel=llm-prices-pypi&utm_source=llm-prices-pypi"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/llm_prices"]

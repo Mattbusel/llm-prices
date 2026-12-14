@@ -3,6 +3,31 @@
 All notable changes to the `llm-prices` crate. Versions follow semver: price-data-only
 updates are patch releases, new API is a minor release.
 
+## [1.10.0] - 2026-12-14
+
+No API change in the crate. The version moves with the Python package, which adds opt-in
+integrations (LangChain, LlamaIndex, Langfuse, OpenLIT, LiteLLM); see
+[docs/integrations.md](../docs/integrations.md).
+
+## [1.9.0] - 2026-12-14
+
+### Added
+
+- `staleness_note(max_age_days)` and `table_age_days()`: how old the bundled table is, and a
+  one-line note (pointing to the live feed) once it is older than you allow. The crate never
+  prints it; log it where you want.
+- `pro` feature: `llm_prices::pro::Pro`, the client for
+  [llm-prices Pro](https://prices.tensorust.com/?channel=crate), the hosted live version of
+  this table. `Pro::new(key)` / `Pro::from_env()` (`LLM_PRICES_KEY`), then `prices()`,
+  `price(provider, model)`, `history(provider, model)`, `changes(cursor)` and `all_changes`
+  (every field-level price change behind a cursor), `bill` / `bill_csv` (the exact bill for an
+  OpenAI or Anthropic usage export or a CSV), `optimize` / `optimize_csv` (the cheapest model mix
+  that meets your constraints, with dollars saved), alert rules (`alerts`, `create_alert`,
+  `delete_alert`, `alert_events`) and `billing_portal`. Example: `examples/pro.rs`. The feature
+  needs Rust 1.71+; the default build still supports Rust 1.70 and has no dependencies.
+
+The free table, its license and its API are unchanged.
+
 ## [1.8.1] - 2026-12-07
 
 ### Changed: prices from the 2026-12-06 refresh

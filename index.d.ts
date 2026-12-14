@@ -20,6 +20,10 @@
  * lookupProvider('groq', 'openai/gpt-oss-120b')!.provider; // 'groq'
  * ```
  *
+ * Live prices, every price change since tracking began, alerts and a cost optimizer for your
+ * usage exports: {@link Pro} (llm-prices Pro, https://prices.tensorust.com/?channel=npm).
+ * {@link stalenessNote} says when the bundled table is older than you allow.
+ *
  * @packageDocumentation
  */
 import { GENERATED, PRICES_VERSION } from './data.mjs';
@@ -296,3 +300,108 @@ export declare function lookupProvider(provider: Provider | string, model: strin
  * request.
  */
 export declare function lookup(model: string): Price | null;
+/**
+ * Client for llm-prices Pro, the hosted live version of this table.
+ *
+ * The bundled table is a snapshot from {@link GENERATED}. llm-prices Pro
+ * (https://prices.tensorust.com/?channel=npm) is the table re-read from the providers every
+ * hour, every field-level price change since tracking began behind a cursor, per-model price
+ * history, alerts pushed to your webhook, and a cost optimizer that turns an OpenAI or
+ * Anthropic usage export into your exact monthly bill and the cheapest model mix that meets
+ * your constraints. Needs a global `fetch` (Node 18+, browsers, Deno, Bun).
+ *
+ * ```ts
+ * import { Pro } from '@mattbusel/llm-prices';
+ * const pro = new Pro(process.env.LLM_PRICES_KEY!);
+ * const page = await pro.changes(0);          // every price change after cursor 0
+ * const plan = await pro.optimizeCsv(csvText); // plan.saved_monthly_usd
+ * ```
+ *
+ * Without a valid key calls reject with a {@link ProError} whose `status` is 401; with a key
+ * whose subscription is not active, 402.
+ */
+export declare const PRO_BASE_URL = "https://prices.tensorust.com";
+export declare const PRO_PRICING_URL = "https://prices.tensorust.com/?channel=npm#pricing";
+/** One field-level price change. */
+export interface PriceChange {
+    seq: number;
+    at: string;
+    provider: string;
+    model: string;
+    kind: 'added' | 'removed' | 'changed';
+    field?: string;
+    old?: unknown;
+    new?: unknown;
+    change_pct?: number | null;
+}
+/** A page of the change log; pass `next_cursor` to the next call. */
+export interface ChangesPage {
+    cursor: number;
+    next_cursor: number;
+    head: number;
+    has_more: boolean;
+    events: PriceChange[];
+}
+/** An error from the Pro API: 401 no or unknown key, 402 subscription not active, 0 network. */
+export declare class ProError extends Error {
+    readonly status: number;
+    constructor(status: number, message: string);
+}
+type FetchLike = (url: string, init: {
+    method: string;
+    headers: Record<string, string>;
+    body?: string;
+}) => Promise<{
+    status: number;
+    ok: boolean;
+    text(): Promise<string>;
+}>;
+/** Days since the bundled table was generated. */
+export declare function tableAgeDays(now?: Date): number;
+/** One line pointing to the live feed once the bundled table is older than `maxAgeDays`, else null. */
+export declare function stalenessNote(maxAgeDays: number, now?: Date): string | null;
+/** A client for the llm-prices Pro API. */
+export declare class Pro {
+    readonly baseUrl: string;
+    private readonly key;
+    private readonly fetchImpl;
+    constructor(key: string, options?: {
+        baseUrl?: string;
+        fetch?: FetchLike;
+    });
+    private req;
+    /** Plan, subscription status and limits. */
+    me(): Promise<Record<string, unknown>>;
+    /** The live table (refreshed hourly), optionally for one provider. */
+    prices(provider?: string): Promise<{
+        prices_as_of: string;
+        count: number;
+        models: Record<string, unknown>[];
+    }>;
+    /** One model's live row and capability data. */
+    price(provider: string, model: string): Promise<Record<string, unknown>>;
+    /** Every price the model has had since tracking began. */
+    history(provider: string, model: string): Promise<Record<string, unknown>>;
+    /** Field-level changes after `cursor`. */
+    changes(cursor?: number, limit?: number): Promise<ChangesPage>;
+    /** Every change after `cursor`, following pages to the head of the log. */
+    allChanges(cursor?: number): Promise<PriceChange[]>;
+    /** Exact bill for usage rows, an OpenAI usage export or an Anthropic usage report. */
+    bill(usage: unknown): Promise<Record<string, unknown>>;
+    /** Exact bill for a usage CSV. */
+    billCsv(csv: string): Promise<Record<string, unknown>>;
+    /** Cheapest model mix meeting `constraints`, with monthly and yearly savings. */
+    optimize(usage: unknown, constraints?: Record<string, unknown>): Promise<Record<string, unknown>>;
+    /** Cheapest routes for the models in a usage CSV. */
+    optimizeCsv(csv: string): Promise<Record<string, unknown>>;
+    /** Alert rules on this key. */
+    alerts(): Promise<Record<string, unknown>>;
+    /** Create an alert rule; a webhook rule's signing secret is returned once. */
+    createAlert(rule: Record<string, unknown>): Promise<Record<string, unknown>>;
+    /** Delete an alert rule. */
+    deleteAlert(id: string): Promise<Record<string, unknown>>;
+    /** Changes after `cursor` that match this key's alert rules. */
+    alertEvents(cursor?: number): Promise<ChangesPage>;
+    /** A Stripe billing portal link for this key's subscription. */
+    billingPortal(): Promise<string>;
+}

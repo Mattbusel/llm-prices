@@ -20,6 +20,10 @@
  * lookupProvider('groq', 'openai/gpt-oss-120b')!.provider; // 'groq'
  * ```
  *
+ * Live prices, every price change since tracking began, alerts and a cost optimizer for your
+ * usage exports: {@link Pro} (llm-prices Pro, https://prices.tensorust.com/?channel=npm).
+ * {@link stalenessNote} says when the bundled table is older than you allow.
+ *
  * @packageDocumentation
  */
 import { GENERATED, PRICES_VERSION, ROWS } from './data.mjs';
@@ -693,4 +697,151 @@ export function lookup(model) {
     return (exact(lower, (p) => p.provider === 'bedrock') ??
         resolve(lower, (p) => !PLATFORMS.has(p.provider)) ??
         exact(lower, (p) => PLATFORMS.has(p.provider)));
+}
+// ---------------------------------------------------------------------------
+// llm-prices Pro client
+// ---------------------------------------------------------------------------
+/**
+ * Client for llm-prices Pro, the hosted live version of this table.
+ *
+ * The bundled table is a snapshot from {@link GENERATED}. llm-prices Pro
+ * (https://prices.tensorust.com/?channel=npm) is the table re-read from the providers every
+ * hour, every field-level price change since tracking began behind a cursor, per-model price
+ * history, alerts pushed to your webhook, and a cost optimizer that turns an OpenAI or
+ * Anthropic usage export into your exact monthly bill and the cheapest model mix that meets
+ * your constraints. Needs a global `fetch` (Node 18+, browsers, Deno, Bun).
+ *
+ * ```ts
+ * import { Pro } from '@mattbusel/llm-prices';
+ * const pro = new Pro(process.env.LLM_PRICES_KEY!);
+ * const page = await pro.changes(0);          // every price change after cursor 0
+ * const plan = await pro.optimizeCsv(csvText); // plan.saved_monthly_usd
+ * ```
+ *
+ * Without a valid key calls reject with a {@link ProError} whose `status` is 401; with a key
+ * whose subscription is not active, 402.
+ */
+export const PRO_BASE_URL = 'https://prices.tensorust.com';
+export const PRO_PRICING_URL = 'https://prices.tensorust.com/?channel=npm#pricing';
+/** An error from the Pro API: 401 no or unknown key, 402 subscription not active, 0 network. */
+export class ProError extends Error {
+    constructor(status, message) {
+        super(status ? `llm-prices Pro: HTTP ${status}: ${message}` : `llm-prices Pro: ${message}`);
+        this.name = 'ProError';
+        this.status = status;
+    }
+}
+/** Days since the bundled table was generated. */
+export function tableAgeDays(now = new Date()) {
+    return Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - Date.parse(`${GENERATED}T00:00:00Z`)) / 86400000);
+}
+/** One line pointing to the live feed once the bundled table is older than `maxAgeDays`, else null. */
+export function stalenessNote(maxAgeDays, now = new Date()) {
+    const age = tableAgeDays(now);
+    if (age <= maxAgeDays)
+        return null;
+    return `llm-prices: bundled prices are ${age} days old (${GENERATED}); live prices, price-change alerts and history: https://prices.tensorust.com/?channel=npm`;
+}
+const enc = (s) => s.split('/').map(encodeURIComponent).join('/');
+/** A client for the llm-prices Pro API. */
+export class Pro {
+    constructor(key, options = {}) {
+        this.key = key;
+        this.baseUrl = (options.baseUrl ?? PRO_BASE_URL).replace(/\/$/, '');
+        const f = options.fetch ?? globalThis.fetch;
+        if (!f)
+            throw new ProError(0, 'no global fetch; pass options.fetch');
+        this.fetchImpl = f;
+    }
+    async req(method, path, body, type = 'application/json') {
+        const headers = { Authorization: `Bearer ${this.key}`, Accept: 'application/json' };
+        if (body !== undefined)
+            headers['Content-Type'] = type;
+        let r;
+        try {
+            r = await this.fetchImpl(this.baseUrl + path, body === undefined ? { method, headers } : { method, headers, body });
+        }
+        catch (e) {
+            throw new ProError(0, String(e?.message ?? e));
+        }
+        const text = await r.text();
+        let data;
+        try {
+            data = JSON.parse(text);
+        }
+        catch {
+            throw new ProError(r.status, 'response is not JSON');
+        }
+        if (!r.ok)
+            throw new ProError(r.status, String(data?.error ?? ''));
+        return data;
+    }
+    /** Plan, subscription status and limits. */
+    me() {
+        return this.req('GET', '/v1/me');
+    }
+    /** The live table (refreshed hourly), optionally for one provider. */
+    prices(provider) {
+        return this.req('GET', `/v1/prices${provider ? `?provider=${encodeURIComponent(provider)}` : ''}`);
+    }
+    /** One model's live row and capability data. */
+    price(provider, model) {
+        return this.req('GET', `/v1/prices/${enc(provider)}/${enc(model)}`);
+    }
+    /** Every price the model has had since tracking began. */
+    history(provider, model) {
+        return this.req('GET', `/v1/history/${enc(provider)}/${enc(model)}`);
+    }
+    /** Field-level changes after `cursor`. */
+    changes(cursor = 0, limit = 200) {
+        return this.req('GET', `/v1/changes?cursor=${cursor}&limit=${limit}`);
+    }
+    /** Every change after `cursor`, following pages to the head of the log. */
+    async allChanges(cursor = 0) {
+        const out = [];
+        for (;;) {
+            const page = await this.changes(cursor, 1000);
+            out.push(...page.events);
+            if (!page.has_more || page.next_cursor <= cursor)
+                return out;
+            cursor = page.next_cursor;
+        }
+    }
+    /** Exact bill for usage rows, an OpenAI usage export or an Anthropic usage report. */
+    bill(usage) {
+        return this.req('POST', '/v1/bill', JSON.stringify(usage));
+    }
+    /** Exact bill for a usage CSV. */
+    billCsv(csv) {
+        return this.req('POST', '/v1/bill', csv, 'text/csv');
+    }
+    /** Cheapest model mix meeting `constraints`, with monthly and yearly savings. */
+    optimize(usage, constraints = {}) {
+        const body = Array.isArray(usage) ? { usage, constraints } : { ...usage, constraints };
+        return this.req('POST', '/v1/optimize', JSON.stringify(body));
+    }
+    /** Cheapest routes for the models in a usage CSV. */
+    optimizeCsv(csv) {
+        return this.req('POST', '/v1/optimize', csv, 'text/csv');
+    }
+    /** Alert rules on this key. */
+    alerts() {
+        return this.req('GET', '/v1/alerts');
+    }
+    /** Create an alert rule; a webhook rule's signing secret is returned once. */
+    createAlert(rule) {
+        return this.req('POST', '/v1/alerts', JSON.stringify(rule));
+    }
+    /** Delete an alert rule. */
+    deleteAlert(id) {
+        return this.req('DELETE', `/v1/alerts/${encodeURIComponent(id)}`);
+    }
+    /** Changes after `cursor` that match this key's alert rules. */
+    alertEvents(cursor = 0) {
+        return this.req('GET', `/v1/alerts/events?cursor=${cursor}`);
+    }
+    /** A Stripe billing portal link for this key's subscription. */
+    async billingPortal() {
+        return (await this.req('POST', '/v1/billing', '{}')).url;
+    }
 }

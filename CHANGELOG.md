@@ -6,6 +6,26 @@ repository as a whole. The packages have their own changelogs:
 The Go module is tagged `go/vX.Y.Z` and listed here.
 The `v1` tag moves to every 1.x release.
 
+## [1.10.0] - 2026-12-14
+
+### Added
+
+- PyPI `llm-prices` 1.10.0: opt-in integrations for LangChain, LlamaIndex, Langfuse (model
+  price sync), OpenLIT (`pricing_json`) and LiteLLM (`register`). See
+  [docs/integrations.md](docs/integrations.md).
+
+## [1.9.0] - 2026-12-14
+
+### Added
+
+- Crate 1.9.0: `staleness_note` / `table_age_days`, and the `pro` feature with
+  `llm_prices::pro::Pro`, the client for [llm-prices Pro](https://prices.tensorust.com/?channel=crate)
+  (live table refreshed hourly, change log with a cursor, price history, alerts, cost optimizer).
+  See [crate/CHANGELOG.md](crate/CHANGELOG.md).
+- npm `@mattbusel/llm-prices` and PyPI `llm-prices` 1.9.0: the same staleness note and Pro client.
+- Action: optional `pro-key` input. With an llm-prices Pro key the drift check runs against the
+  live table (refreshed hourly) instead of the table bundled with the action release.
+
 ## [1.8.1] - 2026-12-07
 
 ### Changed: prices from the 2026-12-06 refresh

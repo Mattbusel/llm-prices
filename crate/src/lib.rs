@@ -65,6 +65,35 @@
 //!   `Price::rate_decimal` and `DecimalCostBreakdown`, all in `rust_decimal::Decimal`.
 //! - `serde`: `Serialize` for [`Price`], [`LongContext`], [`CostBreakdown`] and
 //!   `DecimalCostBreakdown`, and `Serialize` plus `Deserialize` for [`Usage`] and [`Provider`].
+//! - `pro`: `pro::Pro`, the client for llm-prices Pro (needs Rust 1.71+ and network access;
+//!   see below).
+//!
+//! # Live prices, price history and alerts (llm-prices Pro)
+//!
+//! The table in this crate is the snapshot from [`GENERATED`]; it does not change until you
+//! update the crate. [`staleness_note`] tells you when it is older than you allow.
+//! [llm-prices Pro](https://prices.tensorust.com/?channel=crate) is the hosted live version:
+//! the table re-read from the providers every hour, every field-level price change since
+//! tracking began behind a cursor, per-model price history, alerts delivered to your webhook,
+//! and a cost optimizer that turns an OpenAI or Anthropic usage export into your exact monthly
+//! bill and the cheapest model mix that meets your constraints, with the dollars saved. With the
+//! `pro` feature, `llm_prices::pro::Pro::new(key)` calls it:
+//!
+//! ```toml
+//! llm-prices = { version = "1.9", features = ["pro"] }
+//! ```
+//!
+//! ```ignore
+//! let pro = llm_prices::pro::Pro::new(std::env::var("LLM_PRICES_KEY")?);
+//! let page = pro.changes(cursor)?; // every price change since `cursor`
+//! ```
+//!
+//! ```
+//! // Warn in your own logs once the bundled prices are more than 30 days old.
+//! if let Some(note) = llm_prices::staleness_note(30) {
+//!     eprintln!("{note}");
+//! }
+//! ```
 //!
 //! # Cost of a real API response
 //!
@@ -138,6 +167,8 @@
 mod data;
 #[cfg(feature = "rust_decimal")]
 mod decimal;
+#[cfg(feature = "pro")]
+pub mod pro;
 mod provider;
 #[cfg(feature = "serde")]
 mod serde_impls;
@@ -697,6 +728,55 @@ pub fn iter() -> core::slice::Iter<'static, Price> {
     data::PRICES.iter()
 }
 
+/// Days from 1970-01-01 to a `YYYY-MM-DD` date (proleptic Gregorian).
+fn days_from_civil(date: &str) -> Option<i64> {
+    let mut it = date.splitn(3, '-');
+    let y: i64 = it.next()?.parse().ok()?;
+    let m: i64 = it.next()?.parse().ok()?;
+    let d: i64 = it.next()?.get(..2)?.parse().ok()?;
+    if !(1..=12).contains(&m) || !(1..=31).contains(&d) {
+        return None;
+    }
+    let y = if m <= 2 { y - 1 } else { y };
+    let era = y.div_euclid(400);
+    let yoe = y - era * 400;
+    let mp = (m + 9) % 12;
+    let doy = (153 * mp + 2) / 5 + d - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    Some(era * 146_097 + doe - 719_468)
+}
+
+/// How many whole days old the bundled table ([`GENERATED`]) is, by the system clock.
+/// `None` if the clock is before the table date.
+///
+/// ```
+/// assert!(llm_prices::table_age_days().is_some());
+/// ```
+pub fn table_age_days() -> Option<u64> {
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .ok()?;
+    let today = (now.as_secs() / 86_400) as i64;
+    let generated = days_from_civil(GENERATED)?;
+    u64::try_from(today - generated).ok()
+}
+
+/// A one-line note when the bundled table is more than `max_age_days` old, pointing to the
+/// live feed; `None` while it is fresh. The crate never prints it: log it where you want.
+///
+/// ```
+/// // A table is never more than ~100 years old.
+/// assert_eq!(llm_prices::staleness_note(36_500), None);
+/// ```
+pub fn staleness_note(max_age_days: u64) -> Option<String> {
+    let age = table_age_days()?;
+    (age > max_age_days).then(|| {
+        format!(
+            "llm-prices: bundled prices are {age} days old ({GENERATED}); live prices, price-change alerts and history: https://prices.tensorust.com/?channel=crate"
+        )
+    })
+}
+
 /// Raw `prices.json` this crate was generated from.
 pub const PRICES_JSON: &str = include_str!("../prices.json");
 
@@ -929,6 +1009,19 @@ pub fn lookup(id: &str) -> Option<&'static Price> {
     exact(&lower, &|p| p.provider == "bedrock")
         .or_else(|| resolve(&lower, &|p| !provider::is_platform(p.provider)))
         .or_else(|| exact(&lower, &|p| provider::is_platform(p.provider)))
+}
+
+#[cfg(test)]
+mod freshness_tests {
+    use super::days_from_civil;
+
+    #[test]
+    fn civil_days() {
+        assert_eq!(days_from_civil("1970-01-01"), Some(0));
+        assert_eq!(days_from_civil("2000-03-01"), Some(11_017));
+        assert_eq!(days_from_civil("2026-12-14"), Some(20_801));
+        assert_eq!(days_from_civil("2026-13-01"), None);
+    }
 }
 
 #[cfg(test)]
