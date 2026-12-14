@@ -31,4 +31,5 @@ test('package.json points at the root module and ships only what it needs', () =
     assert.match(readFileSync(join(root, f), 'utf8'), new RegExp(`^version = "${pkg.version.replace(/\./g, '\\.')}"$`, 'm'), f);
   }
   assert.equal(JSON.parse(readFileSync(join(root, 'js', 'package.json'), 'utf8')).version, pkg.version);
+  assert.equal(JSON.parse(readFileSync(join(root, 'js', 'jsr.json'), 'utf8')).version, pkg.version, 'js/jsr.json (JSR @tensorust/llm-prices)');
 });
