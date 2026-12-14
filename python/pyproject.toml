@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "llm-prices"
-version = "1.9.0"
+version = "1.10.0"
 description = "A hardcoded price table is a bug on a timer. Dated, source-cited LLM API prices for 13 providers, provider-aware model-id lookup, exact decimal costs. Zero dependencies."
 readme = { content-type = "text/markdown", text = """
 # llm-prices
@@ -65,6 +65,10 @@ dependencies = []
 [project.optional-dependencies]
 # Token counting in llm_prices.compat.tokencost (pricing token counts needs nothing).
 tokencost = ["tiktoken>=0.7"]
+# Opt-in integrations (llm_prices.integrations, llm_prices.litellm.register).
+langchain = ["langchain-core>=0.3"]
+llamaindex = ["llama-index-core>=0.12"]
+litellm = ["litellm>=1.50"]
 
 [project.urls]
 Homepage = "https://github.com/Mattbusel/llm-prices"

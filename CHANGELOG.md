@@ -6,6 +6,14 @@ repository as a whole. The packages have their own changelogs:
 The Go module is tagged `go/vX.Y.Z` and listed here.
 The `v1` tag moves to every 1.x release.
 
+## [1.10.0] - 2026-12-14
+
+### Added
+
+- PyPI `llm-prices` 1.10.0: opt-in integrations for LangChain, LlamaIndex, Langfuse (model
+  price sync), OpenLIT (`pricing_json`) and LiteLLM (`register`). See
+  [docs/integrations.md](docs/integrations.md).
+
 ## [1.9.0] - 2026-12-14
 
 ### Added

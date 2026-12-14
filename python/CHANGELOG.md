@@ -3,6 +3,25 @@
 All notable changes to the `llm-prices` Python package. Versions follow the Rust crate's:
 price-data-only updates are patch releases, new API is a minor release.
 
+## [1.10.0] - 2026-12-14
+
+### Added: opt-in integrations (`llm_prices.integrations`)
+
+Each works on the bundled table; with an llm-prices Pro key (argument or `LLM_PRICES_KEY`)
+it uses the live table, refreshed hourly.
+
+- `llm_prices.integrations.langchain.LLMPricesCallbackHandler`: prices every LangChain LLM
+  call (`total_cost`, `by_model`, `unpriced`). Extra: `llm-prices[langchain]`.
+- `llm_prices.integrations.llamaindex.LLMPricesHandler`: the same for LlamaIndex. Extra:
+  `llm-prices[llamaindex]`.
+- `llm_prices.integrations.langfuse.sync_models` (and `python -m llm_prices.integrations.langfuse`):
+  creates Langfuse model definitions for prices Langfuse does not have yet; a price change
+  becomes a new definition with a newer start date.
+- `llm_prices.integrations.openlit.pricing_json()`: a URL for `openlit.init(pricing_json=...)`.
+- `llm_prices.litellm.register()` and `live_model_cost(key)`: load the table into LiteLLM in one
+  call. Extra: `llm-prices[litellm]`.
+- `llm_prices.integrations.PriceSource`: the lookup they share.
+
 ## [1.9.0] - 2026-12-14
 
 ### Added
