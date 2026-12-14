@@ -6,6 +6,14 @@ repository as a whole. The packages have their own changelogs:
 The Go module is tagged `go/vX.Y.Z` and listed here.
 The `v1` tag moves to every 1.x release.
 
+## [1.11.1] - 2026-12-14
+
+### Changed
+- Prices from the 2026-12-14 refresh of the provider pages: new OpenAI GPT-6.3 Astra and
+  healthcare configurations, OpenRouter and Bedrock repricings (see the root CHANGELOG).
+- OpenAI's page now states the Ultrafast list price as "6× the Standard rate" instead of a list
+  table; GPT-6.2 Astra and Sol keep their dated Ultrafast list price in the note.
+
 ## [1.10.0] - 2026-12-14
 
 ### Added

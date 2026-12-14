@@ -474,7 +474,7 @@ batch_input = 1.0
 batch_output = 5.0
 source_url = "https://developers.openai.com/api/docs/pricing"
 checked = "2026-12-14"
-note = "batch cached input 0.05; regional processing (data residency) adds 10% for models released on or after 2026-03-05"
+note = "batch cached input 0.05; ultrafast is the promotional rate; from 2027-03-01 the page lists ultrafast at input 12, output 60, cached input 0.6; regional processing (data residency) adds 10% for models released on or after 2026-03-05"
 [models.cache_write]
 30m = 2.5
 12h = 5.0
@@ -588,7 +588,7 @@ batch_input = 4.0
 batch_output = 20.0
 source_url = "https://developers.openai.com/api/docs/pricing"
 checked = "2026-12-14"
-note = "batch cached input 0.2; regional processing (data residency) adds 10% for models released on or after 2026-03-05"
+note = "batch cached input 0.2; ultrafast is the promotional rate; from 2027-03-01 the page lists ultrafast at input 48, output 240, cached input 2.4; regional processing (data residency) adds 10% for models released on or after 2026-03-05"
 [models.cache_write]
 30m = 10.0
 12h = 20.0

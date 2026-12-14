@@ -122,7 +122,31 @@ export function parseOpenAI(md, checked) {
   // "... Ultrafast costs 3 times the Standard rate through February 28, 2027, and 6 times the
   // Standard rate starting March 1, 2027": the date the Ultrafast list table takes over.
   const ulFrom = md.match(/Ultrafast costs[^.]*?starting ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})/);
-  const ultrafastListFrom = ulFrom ? isoDate(ulFrom[1]) : null;
+  let ultrafastListFrom = ulFrom ? isoDate(ulFrom[1]) : null;
+  // 2026-12-14 wording, with no list table: "Promotional Ultrafast pricing for GPT-6.2 Astra and Sol
+  // ends February 28, 2027 (Pacific time). Starting March 1, Ultrafast costs 6× the Standard rate
+  // for these models." The list price is then N times the model's Standard price.
+  let ultrafastMultiple = null;
+  const ultrafastPromoModels = new Set();
+  const promo = md.match(
+    /Promotional Ultrafast pricing for ([^\n]+?) ends ([A-Z][a-z]+ [0-9]{1,2}, ([0-9]{4}))[^.]*\.\s*Starting ([A-Z][a-z]+ [0-9]{1,2})(?:, ([0-9]{4}))?, Ultrafast costs ([0-9.]+)\s*(?:×|x|times) the Standard rate/,
+  );
+  if (promo) {
+    const end = isoDate(promo[2]);
+    let start = isoDate(`${promo[4]}, ${promo[5] || promo[3]}`);
+    if (start && end && start <= end) start = isoDate(`${promo[4]}, ${Number(promo[3]) + 1}`);
+    if (!start) throw new ParseError('openai: Ultrafast promotion sentence names no start date');
+    ultrafastListFrom ??= start;
+    ultrafastMultiple = Number(promo[6]);
+    // "GPT-6.2 Astra and Sol" -> gpt-6.2-astra, gpt-6.2-sol (a bare name keeps the version before it).
+    let prefix = null;
+    for (const part of promo[1].split(/,\s*|\s+and\s+/)) {
+      const full = part.trim().match(/^GPT-([0-9.]+)\s+(.+)$/i);
+      if (full) prefix = `gpt-${full[1]}`;
+      const name = (full ? full[2] : part).trim().toLowerCase().replace(/\s+/g, '-');
+      if (prefix && name) ultrafastPromoModels.add(`${prefix}-${name}`);
+    }
+  }
 
   const models = {};
   let order = [];
@@ -194,7 +218,11 @@ export function parseOpenAI(md, checked) {
       if (m[tier]) other[tier] = { input: m[tier].input, output: m[tier].output, cache_read: m[tier].cache_read };
     }
     if (b && b.cache_read != null) notes.push(`batch cached input ${b.cache_read}`);
-    const ul = m.ultrafast_list;
+    const ul =
+      m.ultrafast_list ??
+      (ultrafastMultiple && ultrafastPromoModels.has(id) && m.ultrafast && s.input != null
+        ? { input: s.input * ultrafastMultiple, output: s.output * ultrafastMultiple, cache_read: s.cache_read == null ? null : +(s.cache_read * ultrafastMultiple).toFixed(6) }
+        : null);
     if (ul) {
       if (!ultrafastListFrom) throw new ParseError(`openai: ${id} has an Ultrafast list price but the page names no start date`);
       notes.push(

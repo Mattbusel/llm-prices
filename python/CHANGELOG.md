@@ -3,6 +3,14 @@
 All notable changes to the `llm-prices` Python package. Versions follow the Rust crate's:
 price-data-only updates are patch releases, new API is a minor release.
 
+## [1.11.1] - 2026-12-14
+
+### Changed
+- Prices from the 2026-12-14 refresh of the provider pages: new OpenAI GPT-6.3 Astra and
+  healthcare configurations, OpenRouter and Bedrock repricings (see the root CHANGELOG).
+- OpenAI's page now states the Ultrafast list price as "6× the Standard rate" instead of a list
+  table; GPT-6.2 Astra and Sol keep their dated Ultrafast list price in the note.
+
 ## [1.11.0] - 2026-12-14
 
 ### Added: Datasette plugin

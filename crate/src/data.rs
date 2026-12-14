@@ -7,7 +7,7 @@ pub const GENERATED: &str = "2026-12-14";
 /// The SHA-256 of the prices.json this table was generated from (UTF-8, LF line endings), as
 /// `"sha256:<lowercase hex>"`. Every release states it in its notes; record it as
 /// `gen_ai.usage.cost.pricing.version` next to costs computed from this table.
-pub const PRICES_VERSION: &str = "sha256:04125f44bde0eba7b20f190e49f19acd5108776d25feb0b3c878c85c3b162b1e";
+pub const PRICES_VERSION: &str = "sha256:394aec4160a8cf0f37fb19bc7c8eec860ec18c318c3dc9f96da40ce610a61e8e";
 
 pub static PRICES: &[Price] = &[
     Price { provider: "anthropic", model: "claude-fable-5-2", aliases: &[], status: "listed", input: Some(8.0), output: Some(40.0), cache_read: Some(0.2), cache_write: &[("5m", 10.0), ("1h", 16.0)], batch_input: Some(4.0), batch_output: Some(20.0), long_context: None, source_url: "https://platform.claude.com/docs/en/about-claude/pricing", checked: "2026-12-14" },
