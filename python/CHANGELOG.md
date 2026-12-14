@@ -3,6 +3,20 @@
 All notable changes to the `llm-prices` Python package. Versions follow the Rust crate's:
 price-data-only updates are patch releases, new API is a minor release.
 
+## [1.11.0] - 2026-12-14
+
+### Added: Datasette plugin
+
+`pip install datasette llm-prices` and every Datasette database gets SQL functions
+`llm_cost(model, input_tokens, output_tokens[, cached_input_tokens])`, `llm_price_input(model)`,
+`llm_price_output(model)` and `llm_price_checked(model)` (`llm_prices.datasette_plugin`, loaded
+through the `datasette` entry point). Costs for the `llm` CLI's `logs.db`:
+
+```sql
+select model, round(sum(llm_cost(model, input_tokens, output_tokens)), 4) as usd
+from responses group by model order by usd desc
+```
+
 ## [1.10.0] - 2026-12-14
 
 ### Added: opt-in integrations (`llm_prices.integrations`)

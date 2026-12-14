@@ -99,6 +99,23 @@ with `status == "retired"` and a note that says since when the page no longer li
 (`gpt-3.5-turbo`, `o1`, `gpt-4o-2024-05-13`, `claude-3-5-haiku-20241022`, ...). Code that still
 calls those ids, or prices old logs, gets the price the provider last published.
 
+## Datasette
+
+With Datasette installed next to the package, every database gets SQL functions:
+`llm_cost(model, input_tokens, output_tokens[, cached_input_tokens])` (USD, NULL for an unknown
+model), `llm_price_input(model)` and `llm_price_output(model)` (USD per 1M tokens) and
+`llm_price_checked(model)` (the date the price was read).
+
+```sh
+pip install datasette llm-prices
+datasette "$(llm logs path)"
+```
+
+```sql
+select model, count(*) as calls, round(sum(llm_cost(model, input_tokens, output_tokens)), 4) as usd
+from responses group by model order by usd desc
+```
+
 ## See also
 
 - [Service tiers and data residency](tiers.md): `Price.tier("flex")`, `cost_usage(..., tier=..., inference_geo="us")`.
