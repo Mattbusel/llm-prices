@@ -493,3 +493,27 @@ fn bedrock_claude_rows_only_match_exact_ids() {
         assert_eq!(lookup(&format!("{prefix}anthropic.claude-opus-4-1-20250805-v1:0")).unwrap().input, Some(15.0), "{prefix}");
     }
 }
+
+#[test]
+fn openai_cache_writes_30m_12h() {
+    use llm_prices::{lookup, Usage};
+    let p = lookup("gpt-6.2-sol").unwrap();
+    let u = Usage { input: 1_000, output: 1_000, ..Default::default() };
+    let c = p.cost_usage_with_cache_writes(&u, &[("12h", 20_000)]).unwrap();
+    assert!((c.total - 0.112).abs() < 1e-12);
+    let c = p.cost_usage_with_cache_writes(&u, &[("30m", 20_000)]).unwrap();
+    assert!((c.total - 0.062).abs() < 1e-12);
+    // 30m tokens count toward the 272K threshold.
+    let big = Usage { input: 260_000, output: 1_000, ..Default::default() };
+    let c = p.cost_usage_with_cache_writes(&big, &[("30m", 20_000)]).unwrap();
+    assert!(c.long_context);
+    assert!((c.total - (260_000.0 * 4.0 + 20_000.0 * 5.0 + 1_000.0 * 15.0) / 1e6).abs() < 1e-12);
+    // Empty slice is exactly cost_usage, for every row.
+    let u = Usage { input: 12_345, cache_read: 6_789, output: 2_222, ..Default::default() };
+    for row in llm_prices::all() {
+        assert_eq!(row.cost_usage(&u), row.cost_usage_with_cache_writes(&u, &[]));
+    }
+    assert!(lookup("claude-opus-5-5").unwrap().cost_usage_with_cache_writes(&u, &[("12h", 1)]).is_none());
+    // zero tokens on an unpriced lifetime is fine
+    assert!(lookup("claude-opus-5-5").unwrap().cost_usage_with_cache_writes(&u, &[("12h", 0)]).is_some());
+}

@@ -264,31 +264,21 @@ pub struct Price {
 /// When an Anthropic response only reports the total `cache_creation_input_tokens`, those
 /// tokens were written with the default 5-minute lifetime.
 ///
-/// **Other cache lifetimes are not covered in 1.x.** `Usage` only has fields for the 5-minute
-/// and 1-hour lifetimes. Some rows price cache writes on other lifetimes: the OpenAI rows
-/// `gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna`, `gpt-6.1-sol`, `gpt-5.6-sol`, `gpt-5.6-terra`,
-/// `gpt-5.6-luna` and `gpt-5.6-cyber` list `"30m"` and `"12h"` prices, including in their
-/// long-context tiers. [`Price::cost_usage`] cannot price those writes, so with the mapping
-/// above it returns a total that leaves them out. Add them yourself with
-/// [`Price::cache_write`]:
+/// **Other cache lifetimes.** `Usage` has fields for the 5-minute and 1-hour lifetimes. The
+/// OpenAI rows that list cache writes (`gpt-6-astra`, `gpt-6-sol`, `gpt-6.2-sol`,
+/// `gpt-5.6-luna` and others) price them on `"30m"` and `"12h"` retention, long-context tiers
+/// included. Price those writes with [`Price::cost_usage_with_cache_writes`] (since 1.12.0):
+/// they bill at their lifetime's price and count toward the long-context threshold.
 ///
 /// ```
 /// use llm_prices::{lookup, Usage};
 ///
 /// let p = lookup("gpt-6-sol").unwrap();
-/// assert_eq!(p.cache_write("30m"), Some(2.5));
-///
-/// let written_30m: u64 = 50_000; // cache-write tokens your response reports for 30m
-/// let c = p.cost_usage(&Usage { input: 10_000, output: 1_000, ..Default::default() }).unwrap();
-/// let total = c.total + written_30m as f64 * p.cache_write("30m").unwrap() / 1_000_000.0;
+/// let u = Usage { input: 10_000, output: 1_000, ..Default::default() };
+/// let c = p.cost_usage_with_cache_writes(&u, &[("30m", 50_000)]).unwrap();
 /// // 10,000 x $2 + 1,000 x $10 + 50,000 x $2.50, all per 1M tokens.
-/// assert!((total - 0.155).abs() < 1e-12);
+/// assert!((c.total - 0.155).abs() < 1e-12);
 /// ```
-///
-/// Those tokens also do not count toward the long-context threshold inside `cost_usage`.
-/// When they push the prompt over [`LongContext::threshold_tokens`], take the rates from
-/// [`Price::long_context`] instead. Fields for more cache lifetimes need a breaking change
-/// (`Usage` is not `#[non_exhaustive]`) and are planned for 2.0.
 ///
 /// With the `serde` feature, `Usage` serializes and deserializes with these field names, and
 /// missing fields deserialize as zero (`false` for `batch`).
@@ -555,8 +545,20 @@ impl Price {
     /// assert!((c.total - 4.95).abs() < 1e-9); // (3.00 + 1.50) x 1.1
     /// ```
     pub fn cost_usage_geo(&self, usage: &Usage, geo: &str) -> Option<CostBreakdown> {
+        self.cost_usage_with_cache_writes_geo(usage, &[], geo)
+    }
+
+    /// [`cost_usage_with_cache_writes`](Self::cost_usage_with_cache_writes) with the data
+    /// residency multiplier for `geo` applied to every component, as
+    /// [`cost_usage_geo`](Self::cost_usage_geo) does.
+    pub fn cost_usage_with_cache_writes_geo(
+        &self,
+        usage: &Usage,
+        cache_writes: &[(&str, u64)],
+        geo: &str,
+    ) -> Option<CostBreakdown> {
         let m = self.inference_geo(geo)?;
-        let c = self.cost_usage(usage)?;
+        let c = self.cost_usage_with_cache_writes(usage, cache_writes)?;
         Some(CostBreakdown {
             input: c.input * m,
             output: c.output * m,
@@ -600,11 +602,9 @@ impl Price {
     ///   price bills them as ordinary input.
     /// - **Cache writes** bill at [`cache_write("5m")`](Self::cache_write) and
     ///   `cache_write("1h")`.
-    /// - **Other cache lifetimes are not priced.** Rows that price cache writes on other
-    ///   lifetimes (OpenAI `"30m"` and `"12h"`) cannot have those writes priced through
-    ///   [`Usage`] in 1.x. Add `tokens * price.cache_write("30m")` (or `"12h"`), divided by
-    ///   1M, to the total yourself; see [`Usage`] for an example. Setting `cache_write_5m` or
-    ///   `cache_write_1h` on such a row returns `None`.
+    /// - **Other cache lifetimes** (OpenAI `"30m"` and `"12h"`) have no [`Usage`] field:
+    ///   price them with [`cost_usage_with_cache_writes`](Self::cost_usage_with_cache_writes).
+    ///   Setting `cache_write_5m` or `cache_write_1h` on such a row returns `None`.
     ///
     /// Returns `None` when a price it needs is not listed: the input or output price (batch
     /// prices when `usage.batch` is set, long-context prices above the threshold), or the
@@ -637,7 +637,37 @@ impl Price {
     /// assert!(lookup("gpt-6-sol").unwrap().cost_usage(&w).is_none());
     /// ```
     pub fn cost_usage(&self, usage: &Usage) -> Option<CostBreakdown> {
-        let (rates, lc) = self.rates_for(usage);
+        self.cost_usage_with_cache_writes(usage, &[])
+    }
+
+    /// [`cost_usage`](Self::cost_usage) plus cache writes on any lifetime the row lists, given
+    /// as `(lifetime, tokens)` pairs such as `("30m", 50_000)` or `("12h", 20_000)`. Use it for
+    /// the OpenAI rows, which price cache writes on 30-minute and 12-hour retention. Those
+    /// tokens bill at [`cache_write(lifetime)`](Self::cache_write) (batch-discounted like the
+    /// other cache writes) and count toward the long-context threshold. `None` when a listed
+    /// pair has non-zero tokens and the row has no price for its lifetime, and in every case
+    /// where `cost_usage` is `None`. With an empty slice it is exactly `cost_usage`. The
+    /// writes are added after `cache_write_5m` and `cache_write_1h`, in slice order; pass
+    /// `"30m"` before `"12h"` to match the Python, JavaScript and Go packages bit for bit.
+    ///
+    /// ```
+    /// use llm_prices::{lookup, Usage};
+    ///
+    /// let p = lookup("gpt-6.2-sol").unwrap();
+    /// let u = Usage { input: 1_000, output: 1_000, ..Default::default() };
+    /// let c = p.cost_usage_with_cache_writes(&u, &[("12h", 20_000)]).unwrap();
+    /// // 1,000 x $2 + 20,000 x $5 + 1,000 x $10, all per 1M tokens.
+    /// assert!((c.total - 0.112).abs() < 1e-12);
+    /// // A lifetime the row does not price.
+    /// assert!(p.cost_usage_with_cache_writes(&u, &[("5m", 1)]).is_none());
+    /// ```
+    pub fn cost_usage_with_cache_writes(
+        &self,
+        usage: &Usage,
+        cache_writes: &[(&str, u64)],
+    ) -> Option<CostBreakdown> {
+        let extra = cache_writes.iter().fold(0u64, |a, (_, n)| a.saturating_add(*n));
+        let (rates, lc) = self.rates_for_prompt(usage.prompt_tokens().saturating_add(extra));
         let standard_input = rates.input?;
         let (in_rate, out_rate, discount) = if usage.batch {
             let batch_input = rates.batch_input?;
@@ -659,7 +689,10 @@ impl Price {
         // once, so `cost()` returns bit-for-bit what it returned in 1.0.
         let p_input = usage.input as f64 * in_rate;
         let p_read = usage.cache_read as f64 * read_rate;
-        let p_write = write("5m", usage.cache_write_5m)? + write("1h", usage.cache_write_1h)?;
+        let mut p_write = write("5m", usage.cache_write_5m)? + write("1h", usage.cache_write_1h)?;
+        for (ttl, tokens) in cache_writes {
+            p_write += write(ttl, *tokens)?;
+        }
         let p_output = usage.output as f64 * out_rate;
         const M: f64 = 1_000_000.0;
         Some(CostBreakdown {
@@ -675,7 +708,12 @@ impl Price {
     /// The price set that applies to `usage` (standard or long-context), and whether it is
     /// the long-context one.
     pub(crate) fn rates_for(&self, usage: &Usage) -> (Rates, bool) {
-        match self.long_context.filter(|lc| usage.prompt_tokens() > lc.threshold_tokens) {
+        self.rates_for_prompt(usage.prompt_tokens())
+    }
+
+    /// The price set for a request whose prompt has `prompt_tokens` tokens.
+    pub(crate) fn rates_for_prompt(&self, prompt_tokens: u64) -> (Rates, bool) {
+        match self.long_context.filter(|lc| prompt_tokens > lc.threshold_tokens) {
             Some(lc) => (
                 Rates {
                     input: lc.input,

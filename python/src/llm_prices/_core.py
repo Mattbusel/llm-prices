@@ -122,13 +122,16 @@ class Usage:
     ``cache_read``     ``cache_read_input_tokens``           ``prompt_tokens_details.cached_tokens``         ``cachedContentTokenCount``
     ``cache_write_5m`` ``cache_creation.ephemeral_5m_...``   0                                               0
     ``cache_write_1h`` ``cache_creation.ephemeral_1h_...``   0                                               0
+    ``cache_write_30m`` 0                                    tokens written with 30-minute retention         0
+    ``cache_write_12h`` 0                                    tokens written with 12-hour retention           0
     ``output``         ``output_tokens``                     ``completion_tokens``                           ``candidatesTokenCount + thoughtsTokenCount``
     =================  ====================================  ==============================================  ===============================================
 
     When an Anthropic response only reports the total ``cache_creation_input_tokens``, those
-    tokens were written with the default 5-minute lifetime. Cache writes on other lifetimes
-    (the OpenAI rows' ``"30m"`` and ``"12h"``) are not priced by ``cost_usage``, exactly as
-    in the Rust crate: add ``tokens * price.cache_write["30m"] / 1e6`` yourself.
+    tokens were written with the default 5-minute lifetime. The OpenAI rows that list cache
+    writes price them on 30-minute and 12-hour retention: set ``cache_write_30m`` and
+    ``cache_write_12h`` (since 1.12.0). Every cache-write field counts toward the long-context
+    threshold.
 
     Token counts must be non-negative integers.
     """
@@ -146,9 +149,14 @@ class Usage:
     cache_write_1h: int = 0
     #: The request went through the provider's Batch API.
     batch: bool = False
+    #: Input tokens written to the cache with a 30-minute lifetime (OpenAI rows).
+    cache_write_30m: int = 0
+    #: Input tokens written to the cache with a 12-hour lifetime (OpenAI rows).
+    cache_write_12h: int = 0
 
     def __post_init__(self) -> None:
-        for name in ("input", "output", "cache_read", "cache_write_5m", "cache_write_1h"):
+        for name in ("input", "output", "cache_read", "cache_write_5m", "cache_write_1h",
+                     "cache_write_30m", "cache_write_12h"):
             v = getattr(self, name)
             if isinstance(v, bool) or not isinstance(v, int):
                 raise TypeError(f"Usage.{name} must be an int, not {type(v).__name__}")
@@ -159,7 +167,8 @@ class Usage:
     def prompt_tokens(self) -> int:
         """Total prompt tokens: uncached input plus cache reads plus cache writes. This is the
         number compared against a model's long-context threshold."""
-        return self.input + self.cache_read + self.cache_write_5m + self.cache_write_1h
+        return (self.input + self.cache_read + self.cache_write_5m + self.cache_write_1h
+                + self.cache_write_30m + self.cache_write_12h)
 
 
 UsageLike = Union[Usage, Mapping[str, Any]]
@@ -522,13 +531,14 @@ class Price:
             return None if rate is None else float(tokens) * rate * discount
 
         w5, w1 = write("5m", u.cache_write_5m), write("1h", u.cache_write_1h)
-        if w5 is None or w1 is None:
+        w30, w12 = write("30m", u.cache_write_30m), write("12h", u.cache_write_12h)
+        if w5 is None or w1 is None or w30 is None or w12 is None:
             return None
         # Each product is tokens x USD-per-1M; the total adds the products before dividing
         # once, in the same order as the Rust crate, so the floats are bit-for-bit equal.
         p_input = float(u.input) * in_rate
         p_read = float(u.cache_read) * read_rate
-        p_write = w5 + w1
+        p_write = w5 + w1 + w30 + w12
         p_output = float(u.output) * out_rate
         return CostBreakdown(
             input=p_input / _M,
@@ -590,10 +600,11 @@ class Price:
             return None if rate is None else discounted(tokens, rate)
 
         w5, w1 = write("5m", u.cache_write_5m), write("1h", u.cache_write_1h)
-        if w5 is None or w1 is None:
+        w30, w12 = write("30m", u.cache_write_30m), write("12h", u.cache_write_12h)
+        if w5 is None or w1 is None or w30 is None or w12 is None:
             return None
         p_input = times(u.input, in_rate)
-        p_write = ctx.add(w5, w1)
+        p_write = ctx.add(ctx.add(ctx.add(w5, w1), w30), w12)
         p_output = times(u.output, out_rate)
         total = ctx.add(ctx.add(ctx.add(p_input, p_read), p_write), p_output)
 

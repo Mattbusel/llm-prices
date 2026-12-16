@@ -620,3 +620,22 @@ func TestBedrockClaudeRowsOnlyMatchExactIDs(t *testing.T) {
 		}
 	}
 }
+
+func TestOpenAICacheWrites30m12h(t *testing.T) {
+	p, ok := Lookup("gpt-6.2-sol")
+	if !ok {
+		t.Fatal("gpt-6.2-sol missing")
+	}
+	c, ok := p.CostUsage(Usage{Input: 1000, CacheWrite12h: 20000, Output: 1000})
+	if !ok || math.Abs(c.Total-0.112) > 1e-12 {
+		t.Fatalf("12h: %v %v", c, ok)
+	}
+	c, ok = p.CostUsage(Usage{Input: 260000, CacheWrite30m: 20000, Output: 1000})
+	if !ok || !c.LongContext {
+		t.Fatalf("30m long context: %v %v", c, ok)
+	}
+	o, _ := Lookup("claude-opus-5-5")
+	if _, ok := o.CostUsage(Usage{Input: 1, CacheWrite12h: 1}); ok {
+		t.Fatal("opus has no 12h price")
+	}
+}

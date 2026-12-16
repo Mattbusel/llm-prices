@@ -10,6 +10,15 @@ The `v1` tag moves to every 1.x release.
 
 - Docs: new project site at https://mattbusel.github.io/llm-prices/ ("A hardcoded LLM price is a bug on a timer."), with install box, linked proof numbers and structured data; new social preview card.
 
+## [1.12.0] - 2026-12-16
+
+- Packages 1.12.0 and Go module `go/v0.5.0` (`Usage.CacheWrite30m`, `Usage.CacheWrite12h`):
+  OpenAI 30-minute and 12-hour cache writes are priced (see the package changelogs).
+- Added [bench/billing](bench/billing): a billing conformance suite of 26 real request shapes
+  (cache writes by lifetime, long-context tiers reached through cache reads, batch, flex,
+  priority/fast, US-only inference) with each expected bill computed from the provider page,
+  run against llm-prices, LiteLLM, genai-prices and tokencost. No price data changed.
+
 ## [genaicostprocessor 0.3.0] - 2026-12-14
 
 `otel/genaicostprocessor` v0.3.0 (Go module, tag `otel/genaicostprocessor/v0.3.0`) and Go module

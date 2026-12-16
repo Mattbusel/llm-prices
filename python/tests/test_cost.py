@@ -379,3 +379,23 @@ def test_version_matches_pyproject():
     m = re.search(r'^version = "([^"]+)"$', pyproject.read_text(encoding="utf-8"), re.M)
     assert m is not None
     assert llm_prices.__version__ == m.group(1)
+
+
+def test_openai_cache_writes_30m_12h():
+    # gpt-6.2-sol: $2 input, $10 output, 30m write $2.50, 12h write $5.00 per 1M tokens.
+    p = lookup("gpt-6.2-sol")
+    c = p.cost_usage(Usage(input=1_000, cache_write_12h=20_000, output=1_000))
+    assert abs(c.total - 0.112) < 1e-12
+    c = p.cost_usage(Usage(input=1_000, cache_write_30m=20_000, output=1_000))
+    assert abs(c.total - 0.062) < 1e-12
+    assert str(p.cost_usage_decimal(Usage(input=1_000, cache_write_12h=20_000, output=1_000)).total) == "0.112"
+    # 30m/12h tokens count toward the 272K long-context threshold: 260K + 20K is over it.
+    over = p.cost_usage(Usage(input=260_000, cache_write_30m=20_000, output=1_000))
+    assert over.long_context
+    assert abs(over.total - (260_000 * 4 + 20_000 * 5 + 1_000 * 15) / 1e6) < 1e-12
+    # A lifetime the row does not price.
+    assert lookup("claude-opus-5-5").cost_usage(Usage(input=1, cache_write_12h=1)) is None
+    # Mappings and positional construction keep working.
+    assert abs(p.cost_usage({"input": 1_000, "cache_write_12h": 20_000, "output": 1_000}).total - 0.112) < 1e-12
+    assert Usage(1, 2, 3, 4, 5, True).batch is True
+    assert Usage(input=1, cache_write_30m=2, cache_write_12h=3).prompt_tokens() == 6

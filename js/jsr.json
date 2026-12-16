@@ -1,6 +1,6 @@
 {
   "name": "@tensorust/llm-prices",
-  "version": "1.11.1",
+  "version": "1.12.0",
   "license": "MIT",
   "exports": "./src/index.ts",
   "publish": { "include": ["src/**/*.ts", "LICENSE", "CHANGELOG.md", "README.md"] }

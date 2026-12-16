@@ -302,3 +302,14 @@ test('a non-terminating batch discount rounds at 28 significant digits', () => {
   // 1,000,000 x $1 x 0.1 / 0.7 per 1M = 1/7 = 0.1428571428571428571428571429 (28 digits).
   assert.equal(q.costUsageExact({ cache_read: 1000000, batch: true }).cache_read, '0.1428571428571428571428571429');
 });
+
+test('OpenAI 30m and 12h cache writes', () => {
+  const p = lookup('gpt-6.2-sol');
+  assert.ok(Math.abs(p.costUsage({ input: 1000, cache_write_12h: 20000, output: 1000 }).total - 0.112) < 1e-12);
+  assert.ok(Math.abs(p.costUsage({ input: 1000, cache_write_30m: 20000, output: 1000 }).total - 0.062) < 1e-12);
+  assert.equal(p.costUsageExact({ input: 1000, cache_write_12h: 20000, output: 1000 }).total, '0.112');
+  const over = p.costUsage({ input: 260000, cache_write_30m: 20000, output: 1000 });
+  assert.equal(over.long_context, true);
+  assert.equal(lookup('claude-opus-5-5').costUsage({ input: 1, cache_write_12h: 1 }), null);
+  assert.equal(promptTokens({ input: 1, cache_write_30m: 2, cache_write_12h: 3 }), 6n);
+});

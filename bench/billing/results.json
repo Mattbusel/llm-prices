@@ -1,0 +1,747 @@
+{
+ "suite": "llm-billing-conformance",
+ "suite_version": 1,
+ "page_check_date": "2026-12-16",
+ "ran_at": "2026-12-16T11:47:41",
+ "python": "3.12.10",
+ "scenarios": 26,
+ "tolerance": 0.005,
+ "refresh": {
+  "tokencost": "refresh_prices() called",
+  "genai-prices": "UpdatePrices().start(wait=60) called"
+ },
+ "summary": {
+  "llm-prices": {
+   "version": "1.12.0",
+   "pass": 26,
+   "wrong": 0,
+   "unsupported": 0,
+   "abs_error_usd": 0.0
+  },
+  "genai-prices": {
+   "version": "0.3.0",
+   "pass": 19,
+   "wrong": 3,
+   "unsupported": 4,
+   "abs_error_usd": 1.1199999999999999
+  },
+  "litellm": {
+   "version": "1.113.5",
+   "pass": 24,
+   "wrong": 0,
+   "unsupported": 2,
+   "abs_error_usd": 0.0
+  },
+  "tokencost": {
+   "version": "0.1.26",
+   "pass": 4,
+   "wrong": 2,
+   "unsupported": 20,
+   "abs_error_usd": 0.5760000000000001
+  }
+ },
+ "results": [
+  {
+   "id": "A01",
+   "model": "claude-opus-5-5",
+   "shape": "plain",
+   "expected_usd": 0.08,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.08,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.08,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.08,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.08,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "A02",
+   "model": "claude-opus-5-5",
+   "shape": "cache read",
+   "expected_usd": 0.07,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.07,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.07,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.07,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "A03",
+   "model": "claude-sonnet-5-5",
+   "shape": "cache write 5m",
+   "expected_usd": 0.062,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.062,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.062,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.062,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "A04",
+   "model": "claude-sonnet-5-5",
+   "shape": "cache write 1h",
+   "expected_usd": 0.092,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.092,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.092,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.092,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "A05",
+   "model": "claude-opus-5-5",
+   "shape": "batch",
+   "expected_usd": 0.04,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.04,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.04,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.04,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "A06",
+   "model": "claude-opus-5-5",
+   "shape": "fast mode",
+   "expected_usd": 0.16,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.16,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.16,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.16,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "A07",
+   "model": "claude-sonnet-5-5",
+   "shape": "US-only inference",
+   "expected_usd": 0.044,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.044,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "no data-residency pricing"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.044,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "A08",
+   "model": "claude-haiku-5-5",
+   "shape": "long prompt (>100K)",
+   "expected_usd": 0.08,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.08,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.08,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.08,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "wrong",
+     "usd": 0.016,
+     "error_pct": -80.0
+    }
+   }
+  },
+  {
+   "id": "A09",
+   "model": "claude-haiku-5-5",
+   "shape": "long prompt reached through cache reads",
+   "expected_usd": 0.0305,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0305,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0305,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0305,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "A10",
+   "model": "claude-haiku-5-5",
+   "shape": "long prompt + US-only",
+   "expected_usd": 0.08525,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.08525,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "no data-residency pricing"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.08525,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "A11",
+   "model": "claude-haiku-5-5",
+   "shape": "short prompt, standard rates",
+   "expected_usd": 0.0095,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0095,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0095,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0095,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0095,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "A12",
+   "model": "claude-fable-5-2",
+   "shape": "cache read",
+   "expected_usd": 0.152,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.152,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.152,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.152,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "O01",
+   "model": "gpt-6.2-sol",
+   "shape": "plain",
+   "expected_usd": 0.04,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.04,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.04,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.04,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.04,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "O02",
+   "model": "gpt-6.2-sol",
+   "shape": "cache read",
+   "expected_usd": 0.044,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.044,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.044,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.044,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "O03",
+   "model": "gpt-6.2-sol",
+   "shape": "fast tier",
+   "expected_usd": 0.08,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.08,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.08,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.08,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "O04",
+   "model": "gpt-5.6-luna",
+   "shape": "flex tier",
+   "expected_usd": 0.0022,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0022,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0022,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0022,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "O05",
+   "model": "gpt-5.5",
+   "shape": "batch",
+   "expected_usd": 0.055,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.055,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.055,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.055,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "O06",
+   "model": "gpt-6.2-sol",
+   "shape": "cache write 12h",
+   "expected_usd": 0.112,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.112,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "no 30m/12h cache-write fields"
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "no 30m/12h cache-write fields"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "O07",
+   "model": "gpt-6.2-sol",
+   "shape": "cache write 30m",
+   "expected_usd": 0.062,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.062,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "no 30m/12h cache-write fields"
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "no 30m/12h cache-write fields"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "G01",
+   "model": "gemini-3.1-pro-preview",
+   "shape": "plain",
+   "expected_usd": 0.224,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.224,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.224,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.224,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.224,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "G02",
+   "model": "gemini-3.1-pro-preview",
+   "shape": "long prompt (>200K)",
+   "expected_usd": 1.036,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 1.036,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 1.036,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 1.036,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "wrong",
+     "usd": 0.524,
+     "error_pct": -49.42
+    }
+   }
+  },
+  {
+   "id": "G03",
+   "model": "gemini-3.1-pro-preview",
+   "shape": "long prompt with cache reads",
+   "expected_usd": 0.496,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.496,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.496,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.496,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "G04",
+   "model": "gemini-3.1-pro-preview",
+   "shape": "flex",
+   "expected_usd": 0.112,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.112,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.224,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.112,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "G05",
+   "model": "gemini-3.1-pro-preview",
+   "shape": "batch, long prompt",
+   "expected_usd": 0.518,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.518,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.518,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.518,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "G06",
+   "model": "gemini-3.1-pro-preview",
+   "shape": "priority, long prompt",
+   "expected_usd": 1.8648,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 1.8648,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 1.036,
+     "error_pct": -44.44
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 1.8648,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "G07",
+   "model": "gemini-3.1-pro-preview",
+   "shape": "priority",
+   "expected_usd": 0.4032,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.4032,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.224,
+     "error_pct": -44.44
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.4032,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  }
+ ]
+}

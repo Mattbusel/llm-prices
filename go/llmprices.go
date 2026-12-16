@@ -114,6 +114,8 @@ type Price struct {
 // cache_read_input_tokens, prompt_tokens_details.cached_tokens or cachedContentTokenCount.
 // CacheWrite5m and CacheWrite1h are Anthropic's cache_creation.ephemeral_5m_input_tokens and
 // ephemeral_1h_input_tokens (a bare cache_creation_input_tokens is the 5-minute lifetime).
+// CacheWrite30m and CacheWrite12h are tokens written with OpenAI's 30-minute and 12-hour
+// retention, on the OpenAI rows that list those cache-write prices.
 // Output is output_tokens, completion_tokens, or candidatesTokenCount plus
 // thoughtsTokenCount.
 type Usage struct {
@@ -129,12 +131,16 @@ type Usage struct {
 	CacheWrite1h int64
 	// The request went through the provider's Batch API.
 	Batch bool
+	// Input tokens written to the cache with a 30-minute lifetime (OpenAI rows).
+	CacheWrite30m int64
+	// Input tokens written to the cache with a 12-hour lifetime (OpenAI rows).
+	CacheWrite12h int64
 }
 
 // PromptTokens is uncached input plus cache reads plus cache writes: the number compared
 // against a model's long-context threshold.
 func (u Usage) PromptTokens() int64 {
-	return u.Input + u.CacheRead + u.CacheWrite5m + u.CacheWrite1h
+	return u.Input + u.CacheRead + u.CacheWrite5m + u.CacheWrite1h + u.CacheWrite30m + u.CacheWrite12h
 }
 
 // CostBreakdown is the cost in USD of one response, split by token kind.
@@ -204,14 +210,14 @@ func (p Price) Cost(inputTokens, outputTokens int64) (usd float64, ok bool) {
 //   - Batch: when u.Batch is set, input and output bill at the batch prices; cache reads and
 //     writes get the same discount as input (batch input price over standard input price).
 //   - Cache reads bill at the cache-read price, or as ordinary input when none is listed.
-//   - Cache writes bill at CacheWrite["5m"] and CacheWrite["1h"]. Other lifetimes (the
-//     OpenAI rows' "30m" and "12h") are not priced here: add tokens * CacheWrite["30m"] / 1e6.
+//   - Cache writes bill at CacheWrite["5m"], CacheWrite["1h"], CacheWrite["30m"] and
+//     CacheWrite["12h"].
 //
 // ok is false when a price it needs is not listed (input or output, batch prices for a batch
 // request, long-context prices above the threshold, the cache-write price for a lifetime
 // with a non-zero token count) or when a token count is negative.
 func (p Price) CostUsage(u Usage) (c CostBreakdown, ok bool) {
-	if u.Input < 0 || u.Output < 0 || u.CacheRead < 0 || u.CacheWrite5m < 0 || u.CacheWrite1h < 0 {
+	if u.Input < 0 || u.Output < 0 || u.CacheRead < 0 || u.CacheWrite5m < 0 || u.CacheWrite1h < 0 || u.CacheWrite30m < 0 || u.CacheWrite12h < 0 {
 		return CostBreakdown{}, false
 	}
 	t := tier{p.Input, p.Output, p.CacheRead, p.CacheWrite, p.BatchInput, p.BatchOutput}
@@ -256,7 +262,9 @@ func (p Price) CostUsage(u Usage) (c CostBreakdown, ok bool) {
 	}
 	w5, ok5 := write("5m", u.CacheWrite5m)
 	w1, ok1 := write("1h", u.CacheWrite1h)
-	if !ok5 || !ok1 {
+	w30, ok30 := write("30m", u.CacheWrite30m)
+	w12, ok12 := write("12h", u.CacheWrite12h)
+	if !ok5 || !ok1 || !ok30 || !ok12 {
 		return CostBreakdown{}, false
 	}
 	// Each product is tokens x USD-per-1M; the total adds the products before dividing once,
@@ -265,7 +273,7 @@ func (p Price) CostUsage(u Usage) (c CostBreakdown, ok bool) {
 	// to theirs on every architecture.
 	pInput := float64(float64(u.Input) * inRate)
 	pRead := float64(float64(u.CacheRead) * readRate)
-	pWrite := float64(w5 + w1)
+	pWrite := float64(float64(float64(w5+w1)+w30) + w12)
 	pOutput := float64(float64(u.Output) * outRate)
 	return CostBreakdown{
 		Input:       pInput / perM,

@@ -3,6 +3,18 @@
 All notable changes to the `@mattbusel/llm-prices` npm package. Versions follow the Rust
 crate's: price-data-only updates are patch releases, new API is a minor release.
 
+## [1.12.0] - 2026-12-16
+
+### Added
+- `cache_write_30m` and `cache_write_12h` on `Usage`, priced by `costUsage` and
+  `costUsageExact` and counted by `promptTokens`.
+- OpenAI 30-minute and 12-hour cache writes are now priced. The OpenAI rows that list cache
+  writes (`gpt-6.2-sol`, `gpt-6-sol`, `gpt-5.6-luna` and the rest of the GPT-6 / GPT-5.6
+  families) price them by retention, and until now the cost functions could only bill the
+  5-minute and 1-hour lifetimes, so a request that wrote to the cache came back without those
+  tokens. They bill at `cache_write["30m"]` / `cache_write["12h"]`, batch-discounted like other
+  cache writes, and count toward the 272K long-context threshold.
+
 ## [1.11.1] - 2026-12-14
 
 ### Changed
