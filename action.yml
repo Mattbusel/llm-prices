@@ -1,5 +1,5 @@
 name: 'LLM price drift check'
-description: 'Fails CI when LLM API prices hard-coded in your repo drift from the official Anthropic, OpenAI, Gemini and DeepSeek pages.'
+description: 'Never ship a stale AI price: fail CI when LLM prices hard-coded in your repo drift from the providers'' official pricing'
 author: 'Matthew Busel'
 branding:
   icon: 'dollar-sign'

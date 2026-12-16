@@ -1,11 +1,33 @@
-# llm-prices: a hardcoded price table is a bug on a timer
+# llm-prices: A hardcoded LLM price is a bug on a timer.
 
-Every LLM price pasted into code starts going stale the day it is pasted, and nothing tells you. In one agent workflow tool, 12 rows were wrong, most of them a 2/8 placeholder copied from model to model, so its default model's output was billed at $8 per 1M tokens instead of $12 ([merged fix](https://github.com/microsoft/conductor/pull/645)). In a 9.3K-star agent framework, every model newer than its table fell back to a $1/$3 default, so a gpt-5.5 call was booked at $0.115 instead of $0.65 and the budget saw less than a fifth of the real spend ([merged fix](https://github.com/MervinPraison/PraisonAI/pull/6433)). This repo fails your CI the day the prices in your code drift from the provider's page.
+**Your AI budget is only as good *as its price table.*** Every LLM price pasted into code starts going stale the day it is pasted, and nothing tells you. llm-prices is the dated, source-cited table that eight crates already build on, and a CI gate that fails the build the day the prices in your code drift from the provider's page.
 
-`llm-prices` is two things:
+| **12,667** | **5,394** | **8** | **2** |
+|---|---|---|---|
+| [crates.io downloads](https://crates.io/crates/llm-prices) | [PyPI downloads in the last month](https://pypistats.org/packages/llm-prices) | [crates build on it, from cost tools to token savers](https://crates.io/crates/llm-prices/reverse_dependencies) | [merged price fixes, in Microsoft's conductor and PraisonAI](https://github.com/microsoft/conductor/pull/645) |
 
-1. **A price table** ([prices.json](prices.json), [prices.toml](prices.toml)) for Anthropic, OpenAI, Google Gemini and DeepSeek. Every row names the official pricing page it was read from and the date it was checked. A parser in this repo rebuilds the table from those pages, and a daily job opens a pull request when a number changes.
-2. **A GitHub Action** that scans your code for model ids sitting next to hard-coded prices, compares them with the table, and fails the build when they differ.
+```sh
+pip install llm-prices
+```
+
+Anthropic · OpenAI · Google Gemini · DeepSeek · every row names its official pricing page and the date it was checked
+
+**Already done.**
+
+- **It caught 12 wrong rows in Microsoft's agent tool.** Most were one placeholder copied from model to model, so the default model's output was billed at $8 per 1M tokens instead of $12. [Merged fix.](https://github.com/microsoft/conductor/pull/645)
+- **A 9,300-star framework was seeing a fifth of its spend.** Every newer model fell back to a $1/$3 default, so a gpt-5.5 call was booked at $0.115 instead of $0.65. [Merged fix.](https://github.com/MervinPraison/PraisonAI/pull/6433)
+- **30 agent frameworks checked.** Six booked a current model at the wrong price; one booked every unknown model at $0, so its budget cap never fired. [The report.](https://github.com/Mattbusel/llm-prices/blob/main/reports/2026-11-cost-tracking.md)
+- **Eight crates depend on it.** Cost dashboards, spend caps, proxies, benchmarks and token savers price their calls from this table.
+
+**Where this goes.**
+
+- **Prices as infrastructure.** Built so every budget, router and invoice reads the same dated number.
+- **A failing build, not a surprise invoice.** Price drift caught in CI the day it happens.
+- **The reference table for agent economics.** As agents spend money on their own, the price they believe becomes a control surface.
+
+> **llm-prices Pro:** Live prices, full price history, change alerts and a cost optimizer that tells you which model to move to, over API and MCP. [Get Pro](https://prices.tensorust.com)
+
+Project site: https://mattbusel.github.io/llm-prices/
 
 ## llm-costcheck: fail CI when your cost tracking is wrong
 
@@ -140,14 +162,6 @@ Sources, all read on 2026-10-23:
 
 Left out on purpose: Claude Mythos 5.1 and Mythos 5 (on the page, but with no public API id), image, audio, video, TTS and live models (not priced per text token), fine-tuning prices, and Bedrock or Vertex list prices (those pages differ by region).
 
-### How the table stays current
-
-[.github/workflows/refresh.yml](.github/workflows/refresh.yml) runs every day. It fetches the four pages, parses them with [scripts/update.mjs](scripts/update.mjs), and:
-
-- opens (or updates) a pull request when any price changed, listing each old and new value with its source URL. It never merges anything; a person reviews the diff against the page.
-- opens an issue when a page cannot be fetched or parsed, or when Anthropic lists a model name the parser has no API id for. Rows for that provider are kept from the last good run.
-
-The parser fails loudly instead of guessing: a renamed column, a missing model or an unreadable cell stops the update for that provider.
 
 ## Rust crate
 
