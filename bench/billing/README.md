@@ -89,6 +89,31 @@ A scenario looks like `{"provider": "anthropic", "model": "claude-haiku-5-5", "u
 input/output price per model, cache tokens billed as input, unknown models at $0). It scores
 4 / 26 and 0 / 723.
 
+## Show your result
+
+One command runs all three suites on your cost code and, with `--share`, writes a card you can
+put in your README or post:
+
+```sh
+python score.py --yours path/to/costs.py:cost --share "Your project" [--by "Your team"] [--public-code]
+```
+
+It writes `proofcard/`: `proof.json` (the record), `evidence.json` (every scenario's result,
+never your code), `proofcard.svg`, `proofcard-badge.svg`, and `proofcard.png` when the
+[`proofcard`](https://github.com/Mattbusel/proofcard) CLI is installed (`cargo install
+proofcard`). Your title leads the card; the libraries you were measured against are the bars
+under it; the footer has the command, the evidence hash and the date. Nothing is uploaded, and the
+card says *self-reported* unless your code is public (`--public-code`), because only then can
+anyone rerun it. `proofcard verify proofcard/proof.json` checks the evidence against the hash.
+
+llm-prices' own card, from [examples/llm_prices_cost.py](examples/llm_prices_cost.py):
+
+![llm-prices: 962 / 964 real requests billed correctly](../../docs/proof/proofcard.png)
+
+(962 on the live price lists an hour after release: OpenRouter repriced deepseek-v4-pro by 0.9%
+in between. The free table follows the providers through the daily refresh.)
+[examples/card](examples/card) is the card of the typical hand-written table: 4 / 964.
+
 A library passes a scenario when its total is within 0.5% of the page total. "Cannot express"
 means the library has no way to state that request (no field for the cache lifetime, tier,
 batch or region) or returned no price. Adapter code for each library is in [run.py](run.py);

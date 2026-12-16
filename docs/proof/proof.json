@@ -1,0 +1,42 @@
+{
+ "schema": "proofcard/1",
+ "project": "llm-prices billing conformance",
+ "version": "1.12.1",
+ "project_url": "https://github.com/Mattbusel/llm-prices/tree/main/bench/billing",
+ "title": "llm-prices 1.12.1",
+ "objective": "Bill LLM requests exactly as the provider does",
+ "result": {
+  "headline": "962 / 964",
+  "label": "real requests billed correctly",
+  "score": 0.9979253112033195
+ },
+ "comparisons": [
+  {
+   "name": "genai-prices",
+   "headline": "537",
+   "score": 0.5570539419087137
+  },
+  {
+   "name": "LiteLLM",
+   "headline": "212",
+   "score": 0.21991701244813278
+  },
+  {
+   "name": "tokencost",
+   "headline": "132",
+   "score": 0.13692946058091288
+  }
+ ],
+ "conditions": "964 scenarios from the providers' own price lists (Anthropic, OpenAI, Gemini pages; OpenRouter; AWS Bedrock)",
+ "verification": {
+  "status": "reproducible",
+  "method": "rerun the command on the named cost code"
+ },
+ "artifact": {
+  "uri": "evidence.json",
+  "sha256": "eb8c8da920ba69475a5af58c09233eac53ed1f5cc501f1e6528af5d12b701661"
+ },
+ "timestamp": "2026-12-16T18:04:04Z",
+ "reproduce": "python score.py --yours examples/llm_prices_cost.py:cost",
+ "badge_label": "billing conformance"
+}

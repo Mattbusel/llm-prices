@@ -10,7 +10,9 @@
 pip install llm-prices
 ```
 
-## 964 of 964 real requests billed to the cent. The next best library: 56%.
+## 964 of 964 real requests billed to the cent at release. The next best library: 56%.
+
+[![billing conformance](docs/proof/proofcard-badge.svg)](bench/billing#show-your-result)
 
 A price table is half of cost tracking; the other half is the billing rules. We priced 964 requests the way production traffic sends them (cache writes by lifetime, long prompts that cross a tier through cache reads, batch, flex, priority, peak and off-peak hours, US-only inference) across every OpenRouter and Bedrock model and the Anthropic, OpenAI and Gemini APIs, each bill computed from the provider's own price list, and asked every major library for the same bills:
 
@@ -18,7 +20,7 @@ A price table is half of cost tracking; the other half is the billing rules. We 
 |---|---|---|---|---|
 | Requests billed correctly | **964 / 964** | 537 | 213 | 132 |
 
-genai-prices bills every Bedrock batch and flex request at twice its real cost and Gemini flex the same way, without an error. None of the others can bill OpenAI's 30-minute and 12-hour cache writes. Run the suite on your own cost code with one flag, `--yours`, and see your number: [bench/billing](bench/billing).
+genai-prices bills every Bedrock batch and flex request at twice its real cost and Gemini flex the same way, without an error. None of the others can bill OpenAI's 30-minute and 12-hour cache writes. Score your own cost code with one command and get a card of the result to show: `python score.py --yours costs.py:cost --share "Your project"` ([bench/billing](bench/billing#show-your-result)).
 
 ## llm-costcheck: fail CI when your cost tracking is wrong
 
