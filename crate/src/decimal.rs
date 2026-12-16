@@ -94,7 +94,7 @@ impl Price {
     /// assert_eq!(c.cache_write, Decimal::from_str("0.013125").unwrap());
     /// ```
     pub fn cost_usage_decimal(&self, usage: &Usage) -> Option<DecimalCostBreakdown> {
-        let (rates, lc) = self.rates_for(usage);
+        let (rates, lc) = self.rates_for_prompt(usage.prompt_tokens());
         let dec = |v: Option<f64>| -> Option<Decimal> { exact(v?) };
         let standard_input = dec(rates.input)?;
         // The batch discount as numerator / denominator, applied to cache reads and writes.

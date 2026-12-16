@@ -707,10 +707,6 @@ impl Price {
 
     /// The price set that applies to `usage` (standard or long-context), and whether it is
     /// the long-context one.
-    pub(crate) fn rates_for(&self, usage: &Usage) -> (Rates, bool) {
-        self.rates_for_prompt(usage.prompt_tokens())
-    }
-
     /// The price set for a request whose prompt has `prompt_tokens` tokens.
     pub(crate) fn rates_for_prompt(&self, prompt_tokens: u64) -> (Rates, bool) {
         match self.long_context.filter(|lc| prompt_tokens > lc.threshold_tokens) {
