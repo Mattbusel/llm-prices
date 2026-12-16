@@ -60,12 +60,14 @@ export interface Tier {
  * | `cache_read` | `cache_read_input_tokens` | `prompt_tokens_details.cached_tokens` | `cachedContentTokenCount` |
  * | `cache_write_5m` | `cache_creation.ephemeral_5m_input_tokens` | 0 | 0 |
  * | `cache_write_1h` | `cache_creation.ephemeral_1h_input_tokens` | 0 | 0 |
+ * | `cache_write_30m` | 0 | tokens written with 30-minute retention | 0 |
+ * | `cache_write_12h` | 0 | tokens written with 12-hour retention | 0 |
  * | `output` | `output_tokens` | `completion_tokens` | `candidatesTokenCount + thoughtsTokenCount` |
  *
  * When an Anthropic response only reports the total `cache_creation_input_tokens`, those tokens
- * were written with the default 5-minute lifetime. Cache writes on other lifetimes (the OpenAI
- * rows' `30m` and `12h`) are not priced by `costUsage`, as in the Rust crate: add
- * `tokens * price.cacheWrite('30m') / 1e6` yourself.
+ * were written with the default 5-minute lifetime. The OpenAI rows that list cache writes price
+ * them on 30-minute and 12-hour retention: set `cache_write_30m` and `cache_write_12h` (since
+ * 1.12.0). Every cache-write field counts toward the long-context threshold.
  */
 export interface Usage {
     /** Uncached input tokens, not counting cache reads or cache writes. */
@@ -78,6 +80,10 @@ export interface Usage {
     readonly cache_write_5m?: Tokens;
     /** Input tokens written to the cache with a 1-hour lifetime. */
     readonly cache_write_1h?: Tokens;
+    /** Input tokens written to the cache with a 30-minute lifetime (OpenAI rows). */
+    readonly cache_write_30m?: Tokens;
+    /** Input tokens written to the cache with a 12-hour lifetime (OpenAI rows). */
+    readonly cache_write_12h?: Tokens;
     /** The request went through the provider's Batch API. */
     readonly batch?: boolean;
 }
@@ -204,7 +210,8 @@ export declare class Price implements Tier {
      * - **Batch.** With `batch: true`, input and output bill at the batch prices; cache reads and
      *   writes get the same discount as input (batch input price over standard input price).
      * - **Cache reads** bill at the cache-read price, or as ordinary input when none is listed.
-     * - **Cache writes** bill at `cacheWrite('5m')` and `cacheWrite('1h')`.
+     * - **Cache writes** bill at `cacheWrite('5m')`, `cacheWrite('1h')`, `cacheWrite('30m')` and
+     *   `cacheWrite('12h')`.
      *
      * Returns `null` when a price it needs is not listed: input or output (batch prices with
      * `batch`, long-context prices above the threshold), or the cache-write price for a lifetime

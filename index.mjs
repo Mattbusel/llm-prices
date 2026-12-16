@@ -141,7 +141,8 @@ export class Price {
      * - **Batch.** With `batch: true`, input and output bill at the batch prices; cache reads and
      *   writes get the same discount as input (batch input price over standard input price).
      * - **Cache reads** bill at the cache-read price, or as ordinary input when none is listed.
-     * - **Cache writes** bill at `cacheWrite('5m')` and `cacheWrite('1h')`.
+     * - **Cache writes** bill at `cacheWrite('5m')`, `cacheWrite('1h')`, `cacheWrite('30m')` and
+     *   `cacheWrite('12h')`.
      *
      * Returns `null` when a price it needs is not listed: input or output (batch prices with
      * `batch`, long-context prices above the threshold), or the cache-write price for a lifetime
@@ -177,13 +178,15 @@ export class Price {
         };
         const w5 = write('5m', u.cache_write_5m);
         const w1 = write('1h', u.cache_write_1h);
-        if (w5 === null || w1 === null)
+        const w30 = write('30m', u.cache_write_30m);
+        const w12 = write('12h', u.cache_write_12h);
+        if (w5 === null || w1 === null || w30 === null || w12 === null)
             return null;
         // Same products and the same order of additions as the Rust crate, so the results are
         // bit-for-bit equal.
         const pInput = Number(u.input) * inRate;
         const pRead = Number(u.cache_read) * readRate;
-        const pWrite = w5 + w1;
+        const pWrite = w5 + w1 + w30 + w12;
         const pOutput = Number(u.output) * outRate;
         return {
             input: pInput / M,
@@ -242,10 +245,12 @@ export class Price {
         };
         const w5 = write('5m', u.cache_write_5m);
         const w1 = write('1h', u.cache_write_1h);
-        if (w5 === null || w1 === null)
+        const w30 = write('30m', u.cache_write_30m);
+        const w12 = write('12h', u.cache_write_12h);
+        if (w5 === null || w1 === null || w30 === null || w12 === null)
             return null;
         const pInput = times(u.input, inRate);
-        const pWrite = add(w5, w1);
+        const pWrite = add(add(add(w5, w1), w30), w12);
         const pOutput = times(u.output, outRate);
         const total = add(add(add(pInput, pRead), pWrite), pOutput);
         const perM = (v) => format({ n: v.n, s: v.s + 6 });
@@ -260,7 +265,7 @@ export class Price {
     }
     ratesFor(u) {
         const lc = this.long_context;
-        if (lc && u.input + u.cache_read + u.cache_write_5m + u.cache_write_1h > BigInt(lc.threshold_tokens))
+        if (lc && u.input + u.cache_read + u.cache_write_5m + u.cache_write_1h + u.cache_write_30m + u.cache_write_12h > BigInt(lc.threshold_tokens))
             return [lc, true];
         return [this, false];
     }
@@ -286,6 +291,8 @@ function counts(u) {
         cache_read: tokens(u.cache_read, 'cache_read'),
         cache_write_5m: tokens(u.cache_write_5m, 'cache_write_5m'),
         cache_write_1h: tokens(u.cache_write_1h, 'cache_write_1h'),
+        cache_write_30m: tokens(u.cache_write_30m, 'cache_write_30m'),
+        cache_write_12h: tokens(u.cache_write_12h, 'cache_write_12h'),
         batch: Boolean(u.batch),
     };
 }
@@ -293,7 +300,7 @@ function counts(u) {
  * against a model's long-context threshold. */
 export function promptTokens(usage) {
     const u = counts(usage);
-    return u.input + u.cache_read + u.cache_write_5m + u.cache_write_1h;
+    return u.input + u.cache_read + u.cache_write_5m + u.cache_write_1h + u.cache_write_30m + u.cache_write_12h;
 }
 const ZERO = { n: 0n, s: 0 };
 const ONE = { n: 1n, s: 0 };
