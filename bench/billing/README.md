@@ -13,17 +13,32 @@ the Anthropic, OpenAI and Google pricing pages as they read on 2026-12-16.
 
 ## Result (2026-12-16)
 
-| Library | Version | Correct | Wrong number | Cannot express the request |
-| --- | --- | --- | --- | --- |
-| **llm-prices** | 1.12.0 | **26 / 26** | 0 | 0 |
-| LiteLLM | 1.113.5 | 24 / 26 | 0 | 2 |
-| genai-prices | 0.3.0 | 19 / 26 | 3 | 4 |
-| tokencost | 0.1.26 | 4 / 26 | 2 | 20 |
-| llm-prices (previous release) | 1.11.1 | 24 / 26 | 0 | 2 |
+Three suites, 964 scenarios. The hand-built 26 take their bills from the Anthropic, OpenAI and
+Google pages; the two sweeps build scenarios for every priced model from the provider's own
+machine-readable price list ([OpenRouter's model list](https://openrouter.ai/api/v1/models),
+[AWS's Bedrock offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json))
+at run time.
+
+| Library | Version | Hand-built (26) | OpenRouter (723) | Bedrock (215) | All 964 |
+| --- | --- | --- | --- | --- | --- |
+| **llm-prices** | 1.12.1 | **26** | **723** | **215** | **100%** |
+| genai-prices | 0.3.0 | 19 | 468 | 50 | 55.7% |
+| LiteLLM | 1.113.5 | 24 | 14 | 175 | 22.1% |
+| tokencost | 0.1.26 | 4 | 70 | 58 | 13.7% |
+| llm-prices (morning release) | 1.12.0 | 26 | 587 | 213 | 85.7% |
+| llm-prices | 1.11.1 | 24 | - | - | - |
 
 Each library was given its newest prices first (`tokencost.refresh_prices()`,
-genai-prices' `UpdatePrices`); LiteLLM's map ships with the package. Three consecutive runs gave
-identical results. Full per-scenario output: [results.json](results.json).
+genai-prices' `UpdatePrices`); LiteLLM's map ships with the package. Repeated runs give identical
+results. Per-scenario output: [results.json](results.json),
+[sweep-openrouter.json](sweep-openrouter.json), [sweep-bedrock.json](sweep-bedrock.json); the
+1.12.0 runs are kept next to them. (The 1.12.0 OpenRouter run used a model list fetched an hour
+earlier; two DeepSeek models were repriced in between.)
+
+What 1.12.1 fixed, found by the sweeps: OpenRouter cache writes were not stored (72 scenarios),
+OpenRouter's DeepSeek rows carried the off-peak price as the only price (peak hours billed at
+half), Bedrock's 30-minute cache-write meters were not read, and the Gemini and OpenAI page
+changes of 2026-12-16 had stopped the refresh for those two providers.
 
 What the misses are:
 
@@ -36,6 +51,12 @@ What the misses are:
   twice the real cost (+100%), priority at 44% below it.
 - **US-only inference in genai-prices** (A07, A10). No data-residency multiplier, so Claude 4.6+
   requests pinned to the US are 9% under-billed.
+- **Bedrock tiers in genai-prices.** None of its 130 AWS models has batch, flex or priority
+  prices, so those requests are billed at the standard price: batch and flex at twice the real
+  cost, priority 43% under it. LiteLLM has Bedrock batch prices; it misses flex and priority on
+  some models.
+- **OpenRouter in LiteLLM.** Its map has 21 `openrouter/` entries; the other models have no
+  price (LiteLLM users on OpenRouter usually read the cost OpenRouter returns instead).
 - **Long prompts in tokencost** (A08, G02). It has one price per model, so a 150K-token Haiku 5.5
   prompt is billed at the short-prompt price (-80%), a 250K-token Gemini 3.1 Pro prompt at -49%.
   It has no cache, batch or tier pricing at all.
@@ -44,9 +65,29 @@ What the misses are:
 
 ```sh
 pip install llm-prices genai-prices litellm tokencost
-python run.py              # refreshes the libraries that offer it, writes results.json
-python run.py --no-refresh # each library's bundled table, as installed
+python run.py                    # the hand-built 26, writes results.json
+python sweep.py                  # every OpenRouter model, live, writes sweep-openrouter.json
+python sweep.py --source bedrock # every Bedrock model in AWS's offer file
+python run.py --no-refresh       # each library's bundled table, as installed
 ```
+
+## Score your own cost code
+
+Add it as a fifth column. A Python function gets one scenario and returns the total in USD (or
+`None` when it cannot price it); any other language reads every scenario as a JSON array on stdin
+and prints a JSON array of totals:
+
+```sh
+python run.py   --yours path/to/costs.py:cost
+python sweep.py --yours "cmd:node path/to/costs.mjs"
+```
+
+A scenario looks like `{"provider": "anthropic", "model": "claude-haiku-5-5", "usage": {"input":
+50000, "cache_read": 60000, "output": 1000}, "context": {}}`; `context` may carry `batch`,
+`tier` (`flex`, `priority`, `fast`, `offpeak`), `geo` and `when`.
+[examples/typical_table.py](examples/typical_table.py) is the cost code most projects ship (one
+input/output price per model, cache tokens billed as input, unknown models at $0). It scores
+4 / 26 and 0 / 723.
 
 A library passes a scenario when its total is within 0.5% of the page total. "Cannot express"
 means the library has no way to state that request (no field for the cache lifetime, tier,

@@ -6,6 +6,15 @@
 // lookup_provider("openrouter", "<id>") find OpenRouter's own price. A `:batch` variant becomes
 // the batch price of its base model; `:free` variants, zero-priced and negative-priced (router)
 // entries and models that do not output text are left out.
+//
+// Cache writes: `input_cache_write` is the upstream's default cache write. Its lifetime is only
+// known where the upstream documents it: anthropic/* (5 minutes; `input_cache_write_1h` is the
+// 1-hour write) and openai/* (30 minutes). Other vendors' cache-write prices are named in the
+// row note and not priced.
+//
+// Time-of-day prices (`overrides` with `utc_days`, DeepSeek's peak and off-peak hours): the row's
+// prices are the peak-hour prices and `other_tiers.offpeak` the off-peak ones, as on the
+// deepseek rows, and the note lists the peak windows.
 
 import { SOURCES } from '../meta.mjs';
 import { ParseError, row } from './common.mjs';
@@ -28,6 +37,49 @@ function prices(p) {
     output: perTokenToPer1m(p.completion),
     cache_read: p.input_cache_read === undefined ? null : perTokenToPer1m(p.input_cache_read),
   };
+}
+
+/** Cache-write prices keyed by lifetime, for vendors whose default lifetime is documented. */
+function cacheWrites(id, p) {
+  const vendor = id.replace(/^~/, '').split('/')[0];
+  const w = p.input_cache_write === undefined ? null : perTokenToPer1m(p.input_cache_write);
+  const w1h = p.input_cache_write_1h === undefined ? null : perTokenToPer1m(p.input_cache_write_1h);
+  const out = {};
+  if (vendor === 'anthropic') {
+    if (w !== null) out['5m'] = w;
+    if (w1h !== null) out['1h'] = w1h;
+  } else if (vendor === 'openai') {
+    if (w !== null) out['30m'] = w;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+const DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+const hhmm = (v) => `${String(Math.floor(v / 100)).padStart(2, '0')}:${String(v % 100).padStart(2, '0')}`;
+
+/** Peak and off-peak price sets from `utc_days` overrides, or null when there are not exactly two. */
+function timeOfDay(p) {
+  const timed = (p.overrides || []).filter((o) => Array.isArray(o.utc_days));
+  if (!timed.length) return null;
+  const sets = new Map();
+  for (const o of timed) {
+    const pr = prices({
+      prompt: o.prompt ?? p.prompt,
+      completion: o.completion ?? p.completion,
+      input_cache_read: o.input_cache_read ?? p.input_cache_read,
+    });
+    const key = JSON.stringify(pr);
+    if (!sets.has(key)) sets.set(key, { pr, windows: [] });
+    const days = o.utc_days.map((d) => String(d).toLowerCase());
+    const dayText = DAYS.slice(0, 5).every((d) => days.includes(d)) && days.length === 5 ? 'Monday-Friday'
+      : days.length === 2 && days.includes('saturday') && days.includes('sunday') ? 'Saturday-Sunday' : days.join(', ');
+    const span = Number.isInteger(o.utc_start) ? `${hhmm(o.utc_start)}-${hhmm(o.utc_end === 0 ? 2400 : o.utc_end)} UTC` : 'all day';
+    sets.get(key).windows.push(`${dayText} ${span}`);
+  }
+  if (sets.size !== 2) return null;
+  const [a, b] = [...sets.values()].sort((x, y) => y.pr.input - x.pr.input);
+  if (a.pr.input === null || a.pr.output === null || b.pr.input === null || b.pr.output === null) return null;
+  return { peak: a.pr, offpeak: b.pr, peakWindows: a.windows };
 }
 
 /**
@@ -53,8 +105,11 @@ export function parseOpenRouter(text, checked) {
     if (typeof id !== 'string' || !m.pricing || id.includes(':') || seen.has(id)) continue;
     const outputs = (m.architecture && m.architecture.output_modalities) || ['text'];
     if (!outputs.includes('text')) continue;
-    const base = prices(m.pricing);
+    let base = prices(m.pricing);
     if (base.input === null || base.output === null) continue;
+    const tod = timeOfDay(m.pricing);
+    if (tod) base = tod.peak;
+    const writes = cacheWrites(id, m.pricing);
     seen.add(id);
     const b = batch.get(id);
     let longContext = null;
@@ -62,13 +117,14 @@ export function parseOpenRouter(text, checked) {
     if (ov.length === 1) {
       const o = ov[0];
       const lc = prices({ prompt: o.prompt ?? m.pricing.prompt, completion: o.completion ?? m.pricing.completion, input_cache_read: o.input_cache_read });
+      const lcWrites = cacheWrites(id, { input_cache_write: o.input_cache_write, input_cache_write_1h: o.input_cache_write_1h });
       if (lc.input !== null && lc.output !== null) {
         longContext = {
           threshold_tokens: o.min_prompt_tokens - 1,
           applies_when: `prompts of ${o.min_prompt_tokens} tokens or more (OpenRouter pricing.overrides min_prompt_tokens)`,
           input: lc.input,
           output: lc.output,
-          cache_write: null,
+          cache_write: lcWrites,
           cache_read: lc.cache_read,
           batch_input: null,
           batch_output: null,
@@ -84,8 +140,9 @@ export function parseOpenRouter(text, checked) {
         aliases: typeof m.canonical_slug === 'string' && m.canonical_slug !== id ? [m.canonical_slug] : [],
         input: base.input,
         output: base.output,
-        cache_write: null,
+        cache_write: writes,
         cache_read: base.cache_read,
+        other_tiers: tod ? { offpeak: tod.offpeak } : null,
         batch_input: b ? b.input : null,
         batch_output: b ? b.output : null,
         long_context: longContext,
@@ -95,6 +152,8 @@ export function parseOpenRouter(text, checked) {
           `OpenRouter's price for this model (pricing field of ${SOURCES.openrouter.fetch})` +
           (b ? `; batch prices are the ${id}:batch entry` : '') +
           (ov.length > 1 ? '; the model has several prompt-length price overrides, only the base price is kept' : '') +
+          (tod ? `; input/output/cache_read are the peak-hour prices (${tod.peakWindows.join('; ')}); other_tiers.offpeak is the price at every other time` : '') +
+          (m.pricing.input_cache_write !== undefined && !writes ? '; the API lists an input_cache_write price whose cache lifetime this vendor does not document, so it is not priced' : '') +
           (fees.length ? `; the API also lists ${fees.join(', ')} prices, which are not per-token and are left out` : ''),
       }),
     );

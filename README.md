@@ -10,34 +10,15 @@
 pip install llm-prices
 ```
 
-## 26 of 26 request shapes billed to the cent. The next best library: 24.
+## 964 of 964 real requests billed to the cent. The next best library: 56%.
 
-A price table is half of cost tracking; the other half is the billing rules. We took 26 request shapes production traffic actually sends (cache writes by lifetime, long prompts that cross a tier through cache reads, batch, flex, priority, fast mode, US-only inference), computed each bill from the provider's own page, and priced the same requests with every major library:
+A price table is half of cost tracking; the other half is the billing rules. We priced 964 requests the way production traffic sends them (cache writes by lifetime, long prompts that cross a tier through cache reads, batch, flex, priority, peak and off-peak hours, US-only inference) across every OpenRouter and Bedrock model and the Anthropic, OpenAI and Gemini APIs, each bill computed from the provider's own price list, and asked every major library for the same bills:
 
-| | llm-prices 1.12 | LiteLLM | genai-prices | tokencost |
+| | llm-prices 1.12.1 | genai-prices | LiteLLM | tokencost |
 |---|---|---|---|---|
-| Requests billed correctly | **26 / 26** | 24 / 26 | 19 / 26 | 4 / 26 |
+| Requests billed correctly | **964 / 964** | 537 | 213 | 132 |
 
-genai-prices bills Gemini flex at twice the real cost and priority 44% under it, without an error. None of the other three can bill OpenAI's 30-minute and 12-hour cache writes. The suite, every expected bill with the page sentence it comes from, and the losing rows are in [bench/billing](bench/billing): run it, or add the request shape your bills disagree on.
-
-Anthropic · OpenAI · Google Gemini · DeepSeek · every row names its official pricing page and the date it was checked
-
-**Already done.**
-
-- **It caught 12 wrong rows in Microsoft's agent tool.** Most were one placeholder copied from model to model, so the default model's output was billed at $8 per 1M tokens instead of $12. [Merged fix.](https://github.com/microsoft/conductor/pull/645)
-- **A 9,300-star framework was seeing a fifth of its spend.** Every newer model fell back to a $1/$3 default, so a gpt-5.5 call was booked at $0.115 instead of $0.65. [Merged fix.](https://github.com/MervinPraison/PraisonAI/pull/6433)
-- **30 agent frameworks checked.** Six booked a current model at the wrong price; one booked every unknown model at $0, so its budget cap never fired. [The report.](https://github.com/Mattbusel/llm-prices/blob/main/reports/2026-11-cost-tracking.md)
-- **Eight crates depend on it.** Cost dashboards, spend caps, proxies, benchmarks and token savers price their calls from this table.
-
-**Where this goes.**
-
-- **Prices as infrastructure.** Built so every budget, router and invoice reads the same dated number.
-- **A failing build, not a surprise invoice.** Price drift caught in CI the day it happens.
-- **The reference table for agent economics.** As agents spend money on their own, the price they believe becomes a control surface.
-
-> **llm-prices Pro:** Live prices, full price history, change alerts and a cost optimizer that tells you which model to move to, over API and MCP. [Get Pro](https://prices.tensorust.com)
-
-Project site: https://mattbusel.github.io/llm-prices/
+genai-prices bills every Bedrock batch and flex request at twice its real cost and Gemini flex the same way, without an error. None of the others can bill OpenAI's 30-minute and 12-hour cache writes. Run the suite on your own cost code with one flag, `--yours`, and see your number: [bench/billing](bench/billing).
 
 ## llm-costcheck: fail CI when your cost tracking is wrong
 

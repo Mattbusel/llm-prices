@@ -1,2355 +1,5447 @@
-<!-- Excerpt of https://ai.google.dev/gemini-api/docs/pricing fetched 2026-12-14, kept only for parser tests. -->
+<!-- Excerpt of https://ai.google.dev/gemini-api/docs/pricing fetched 2026-12-16, kept only for parser tests. -->
 
-## Gemini 4 Carbon  {% id="gemini-4-carbon" %}
+## Gemini 4 Carbon {#gemini-4-carbon}
 
-{% two-column-layout %}
-  {% left-column class="center-vertically" %}
-  *[`gemini-4-carbon`](/docs/models/gemini-4-carbon)*
+*[`gemini-4-carbon`](/docs/models/gemini-4-carbon)*
 
-  {% /left-column %}
-
-  {% right-column class="center-vertically right-align" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon" variant="ais" %}
-  Try it in Google AI Studio
-
-  {% /button %}
-
-  {% /right-column %}
-
-{% /two-column-layout %}
-
-{% hr /%}
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon)
 
 Our most capable reasoning model, built for complex software engineering, deep
 mathematical and scientific problem solving, high factual accuracy, autonomous
 multi-step agents, and long-decode generation up to 1M tokens.
 
-{% callout type="note" %}
-  Gemini 4 Carbon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
+> **Note:**
+> 
+> Gemini 4 Carbon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
 
-{% /callout %}
+Standard
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Feature
 
-  * Input price
-  * Not available
-  * $4.00
+</th>
+<th>
 
-  ---
+Free Tier
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $20.00
+</th>
+<th>
 
-  ---
+Paid Tier, per 1M tokens in USD
 
-  * Context caching price
-  * Not available
-  * $0.20   
-  Implicit caching only (explicit caching is not supported).
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Input price
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+</th>
+<th>
 
-  ---
+Not available
 
-  * Grounding with Google Maps
-  * Not available
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+</th>
+<th>
 
-  ---
+$4.00
 
-  * Used to improve our products
-  * Not available
-  * [No](/docs/terms)
-  {% /table %}
+</th>
+</tr>
+<tr>
+<td>
 
-  {% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
-    more queries to Google Search. You will be charged for each individual search
-    query performed.
-    
+Output price (including thinking tokens)
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Not available
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Not available
-  * $2.00
+$20.00
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $10.00
+Context caching price
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.10   
-  Implicit caching only (explicit caching is not supported).
+Not available
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * Not available
-  * [No](/docs/terms)
-  {% /table %}
+$0.20   
+Implicit caching only (explicit caching is not supported).
 
-  {% /tab %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Grounding with Google Search*
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Not available
-  * $2.00
+Not available
 
-  ---
+</td>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $10.00
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.10   
-  Implicit caching only (explicit caching is not supported).
+Grounding with Google Maps
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * Not available
-  * [No](/docs/terms)
-  {% /table %}
+Not available
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Input price
-  * Not available
-  * $7.20
+Used to improve our products
 
-  ---
+</td>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $36.00
+Not available
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.36   
-  Implicit caching only (explicit caching is not supported).
+[No](/docs/terms)
 
-  ---
+</td>
+</tr>
+</tbody>
+</table>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+* A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
 
-  ---
 
-  * Grounding with Google Maps
-  * Not available
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+Batch
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Used to improve our products
-  * Not available
-  * [No](/docs/terms)
-  {% /table %}
+Feature
 
-  {% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
-    more queries to Google Search. You will be charged for each individual search
-    query performed.
-    
+</th>
+<th>
 
-  {% /tab %}
+Free Tier
 
-{% /tabs %}
+</th>
+<th>
 
-## Gemini 4 Hydrogen  {% id="gemini-4-hydrogen" %}
+Paid Tier, per 1M tokens in USD
 
-{% two-column-layout %}
-  {% left-column class="center-vertically" %}
-  *[`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen)*
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  {% /left-column %}
+Input price
 
-  {% right-column class="center-vertically right-align" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen" variant="ais" %}
-  Try it in Google AI Studio
+</th>
+<th>
 
-  {% /button %}
+Not available
 
-  {% /right-column %}
+</th>
+<th>
 
-{% /two-column-layout %}
+$2.00
 
-{% hr /%}
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$10.00
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.10   
+Implicit caching only (explicit caching is not supported).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Flex
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$2.00
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$10.00
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.10   
+Implicit caching only (explicit caching is not supported).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Priority
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$7.20
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$36.00
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.36   
+Implicit caching only (explicit caching is not supported).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
+
+
+Contributor
+
+> **Note:**
+> 
+> The Gemini API Contributor Tier is invite-only and gives you 50% off Standard
+> token rates. In exchange, Google may use your prompts and responses on
+> participating models to improve our products. Speed and reliability match
+> [Standard Tier inference](/docs/optimization). If you're eligible, you'll
+> receive an email invite and see a banner in Google AI Studio.
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD*
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$2.00
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$10.00
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.10   
+Implicit caching only (explicit caching is not supported).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[Yes](/docs/logs-policy#contributor-tier)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Discounts and model availability are subject to change.
+
+
+## Gemini 4 Neon {#gemini-4-neon}
+
+*[`gemini-4-neon`](/docs/models/gemini-4-neon)*
+
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon)
+
+Brings frontier-level intelligence with fast end-to-end task completion across
+complex software engineering, knowledge work, and science workflows, featuring a
+unified 1M-token context window and long-decode generation up to 1M tokens.
+
+> **Note:**
+> 
+> Gemini 4 Neon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
+
+Standard
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$3.00
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$15.00
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.15   
+Implicit caching only (explicit caching is not supported).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
+
+
+Batch
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$1.50
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$7.50
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.075   
+Implicit caching only (explicit caching is not supported).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Flex
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$1.50
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$7.50
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.075   
+Implicit caching only (explicit caching is not supported).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Priority
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$5.40
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$27.00
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.27   
+Implicit caching only (explicit caching is not supported).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
+
+
+Contributor
+
+> **Note:**
+> 
+> The Gemini API Contributor Tier is invite-only and gives you 50% off Standard
+> token rates. In exchange, Google may use your prompts and responses on
+> participating models to improve our products. Speed and reliability match
+> [Standard Tier inference](/docs/optimization). If you're eligible, you'll
+> receive an email invite and see a banner in Google AI Studio.
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD*
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$1.50
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$7.50
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.075   
+Implicit caching only (explicit caching is not supported).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[Yes](/docs/logs-policy#contributor-tier)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Discounts and model availability are subject to change.
+
+
+## Gemini 4 Hydrogen {#gemini-4-hydrogen}
+
+*[`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen)*
+
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen)
 
 Brings cutting-edge intelligence to everyone, with speed and efficiency for
 everyday coding and agentic workflows, featuring a unified 1M-token context
 window and long-decode generation up to 1M tokens.
 
-{% callout type="note" %}
-  Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
+> **Note:**
+> 
+> Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
 
-{% /callout %}
+Standard
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Feature
 
-  * Input price
-  * Free of charge
-  * $1.50
+</th>
+<th>
 
-  ---
+Free Tier
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $7.50
+</th>
+<th>
 
-  ---
+Paid Tier, per 1M tokens in USD
 
-  * Context caching price
-  * Free of charge
-  * $0.075   
-  Implicit caching only (explicit caching is not supported).
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Input price
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+</th>
+<th>
 
-  ---
+Free of charge
 
-  * Grounding with Google Maps
-  * Not available
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+</th>
+<th>
 
-  ---
+$1.50
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+</th>
+</tr>
+<tr>
+<td>
 
-  {% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
-    more queries to Google Search. You will be charged for each individual search
-    query performed.
-    
+Output price (including thinking tokens)
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Free of charge
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Not available
-  * $0.75
+$7.50
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $3.75
+Context caching price
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.0375   
-  Implicit caching only (explicit caching is not supported).
+Free of charge
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+$0.075   
+Implicit caching only (explicit caching is not supported).
 
-  {% /tab %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Grounding with Google Search*
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Not available
-  * $0.75
+Not available
 
-  ---
+</td>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $3.75
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.0375   
-  Implicit caching only (explicit caching is not supported).
+Grounding with Google Maps
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Not available
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Input price
-  * Free of charge
-  * $2.70
+Used to improve our products
 
-  ---
+</td>
+<td>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $13.50
+[Yes](/docs/terms)
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Free of charge
-  * $0.135   
-  Implicit caching only (explicit caching is not supported).
+[No](/docs/terms)
 
-  ---
+</td>
+</tr>
+</tbody>
+</table>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+* A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
 
-  ---
 
-  * Grounding with Google Maps
-  * Not available
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+Batch
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Feature
 
-  {% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
-    more queries to Google Search. You will be charged for each individual search
-    query performed.
-    
+</th>
+<th>
 
-  {% /tab %}
+Free Tier
 
-  {% tab title="Contributor" %}
-  {% callout type="note" %}
-  The Gemini API Contributor Tier is offered as a private preview on an
-      invite-only basis. Speed and reliability are equivalent to
-      [Standard Tier inference](/docs/optimization). Eligible users will be invited by
-      email and see a callout in AI Studio.
+</th>
+<th>
 
-  {% /callout %}
+Paid Tier, per 1M tokens in USD
 
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD{% sup %}*{% /sup %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Input price
 
-  * Input price
-  * Free of charge
-  * $0.75
+</th>
+<th>
 
-  ---
+Not available
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $3.75
+</th>
+<th>
 
-  ---
+$0.75
 
-  * Context caching price
-  * Free of charge
-  * $0.0375   
-  Implicit caching only (explicit caching is not supported).
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+Output price (including thinking tokens)
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [Yes](/docs/logs-policy#contributor-tier)
-  {% /table %}
+</td>
+<td>
 
-  {% sup %}*{% /sup %} Discounts and model availability are subject to change.
-    
+Not available
 
-  {% /tab %}
+</td>
+<td>
 
-{% /tabs %}
+$3.75
 
-## Gemini 4 Argon  {% id="gemini-4-argon" %}
+</td>
+</tr>
+<tr>
+<td>
 
-*[`gemini-4-argon`](/docs/models/gemini-4-argon)*
+Context caching price
 
-{% hr /%}
+</td>
+<td>
 
-{% callout type="caution" %}
-  Gemini 4 Argon (`gemini-4-argon`) is
-  [deprecated](/docs/deprecations#gemini-4-models). Effective December 15, 2026,
-  it will no longer be available to select in Google AI Studio. API requests to
-  `gemini-4-argon` will automatically route to
-  [Gemini 4 Carbon (`gemini-4-carbon`)](/docs/models/gemini-4-carbon) at
-  [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). For faster responses and
-  lower per-turn token spend, consider
-  [Gemini 4 Neon (`gemini-4-neon`)](/docs/pricing#gemini-4-neon).
+Not available
 
-  [Contributor Tier](/docs/logs-policy#contributor-tier) eligibility is managed
-  separately and does not transfer automatically through the redirect.
+</td>
+<td>
 
-{% /callout %}
+$0.0375   
+Implicit caching only (explicit caching is not supported).
 
-Gemini 4 Argon is a deprecated Gemini 4 frontier reasoning model. Starting
-December 15, 2026, requests automatically route to
-[Gemini 4 Carbon](/docs/pricing#gemini-4-carbon).
+</td>
+</tr>
+<tr>
+<td>
 
-{% callout type="note" %}
-  Gemini 4 Argon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
+Used to improve our products
 
-{% /callout %}
+</td>
+<td>
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+[Yes](/docs/terms)
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Not available
-  * $4.00
+[No](/docs/terms)
 
-  ---
+</td>
+</tr>
+</tbody>
+</table>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $20.00
+Flex
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Context caching price
-  * Not available
-  * $0.20   
-  Implicit caching only (explicit caching is not supported).
+Feature
 
-  ---
+</th>
+<th>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+Free Tier
 
-  ---
+</th>
+<th>
 
-  * Grounding with Google Maps
-  * Not available
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+Paid Tier, per 1M tokens in USD
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * Used to improve our products
-  * Not available
-  * [No](/docs/terms)
-  {% /table %}
+Input price
 
-  {% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
-    more queries to Google Search. You will be charged for each individual search
-    query performed.
-    
+</th>
+<th>
 
-  {% /tab %}
+Not available
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+</th>
+<th>
 
-  ---
+$0.75
 
-  * Input price
-  * Not available
-  * $2.00
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+Output price (including thinking tokens)
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $10.00
+</td>
+<td>
 
-  ---
+Not available
 
-  * Context caching price
-  * Not available
-  * $0.10   
-  Implicit caching only (explicit caching is not supported).
+</td>
+<td>
 
-  ---
+$3.75
 
-  * Used to improve our products
-  * Not available
-  * [No](/docs/terms)
-  {% /table %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /tab %}
+Context caching price
 
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+</td>
+<td>
 
-  ---
+Not available
 
-  * Input price
-  * Not available
-  * $2.00
+</td>
+<td>
 
-  ---
+$0.0375   
+Implicit caching only (explicit caching is not supported).
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $10.00
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Used to improve our products
 
-  * Context caching price
-  * Not available
-  * $0.10   
-  Implicit caching only (explicit caching is not supported).
+</td>
+<td>
 
-  ---
+[Yes](/docs/terms)
 
-  * Used to improve our products
-  * Not available
-  * [No](/docs/terms)
-  {% /table %}
+</td>
+<td>
 
-  {% /tab %}
+[No](/docs/terms)
 
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+</td>
+</tr>
+</tbody>
+</table>
 
-  ---
+Priority
 
-  * Input price
-  * Not available
-  * $7.20
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Feature
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $36.00
+</th>
+<th>
 
-  ---
+Free Tier
 
-  * Context caching price
-  * Not available
-  * $0.36   
-  Implicit caching only (explicit caching is not supported).
+</th>
+<th>
 
-  ---
+Paid Tier, per 1M tokens in USD
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Input price
 
-  * Grounding with Google Maps
-  * Not available
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+</th>
+<th>
 
-  ---
+Free of charge
 
-  * Used to improve our products
-  * Not available
-  * [No](/docs/terms)
-  {% /table %}
+</th>
+<th>
 
-  {% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
-    more queries to Google Search. You will be charged for each individual search
-    query performed.
-    
+$2.70
 
-  {% /tab %}
+</th>
+</tr>
+<tr>
+<td>
 
-  {% tab title="Contributor" %}
-  {% callout type="note" %}
-  The Gemini API Contributor Tier is offered as a private preview on an
-      invite-only basis. Speed and reliability are equivalent to
-      [Standard Tier inference](/docs/optimization). Eligible users will be invited by
-      email and see a callout in AI Studio.
+Output price (including thinking tokens)
 
-  {% /callout %}
+</td>
+<td>
 
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD{% sup %}*{% /sup %}
+Free of charge
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Not available
-  * $2.00
+$13.50
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $10.00
+Context caching price
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.10   
-  Implicit caching only (explicit caching is not supported).
+Free of charge
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * Not available
-  * [Yes](/docs/logs-policy#contributor-tier)
-  {% /table %}
+$0.135   
+Implicit caching only (explicit caching is not supported).
 
-  {% sup %}*{% /sup %} Discounts and model availability are subject to change.
-    
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /tab %}
+Grounding with Google Search*
 
-{% /tabs %}
+</td>
+<td>
 
-## Gemini 3.8 Flash  {% id="gemini-3.8-flash" %}
+Not available
 
-{% two-column-layout %}
-  {% left-column class="center-vertically" %}
-  *[`gemini-3.8-flash`](/docs/models/gemini-3.8-flash)*
+</td>
+<td>
 
-  {% /left-column %}
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
 
-  {% right-column class="center-vertically right-align" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-3.8-flash" variant="ais" %}
-  Try it in Google AI Studio
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /button %}
+Grounding with Google Maps
 
-  {% /right-column %}
+</td>
+<td>
 
-{% /two-column-layout %}
+Not available
 
-{% hr /%}
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
+
+
+## Gemini 3.8 Flash {#gemini-3.8-flash}
+
+*[`gemini-3.8-flash`](/docs/models/gemini-3.8-flash)*
+
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.8-flash)
 
 Our most intelligent Flash model, engineered for long-horizon software
 engineering, autonomous agents, and complex enterprise workflows.
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Standard
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Input price
-  * Free of charge
-  * $0.75 through December 31, 2026.   
-  $1.50 starting January 1, 2027.
+Feature
 
-  ---
+</th>
+<th>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $3.75 through December 31, 2026.   
-  $7.50 starting January 1, 2027.
+Free Tier
 
-  ---
+</th>
+<th>
 
-  * Context caching price
-  * Free of charge
-  * $0.075 through December 31, 2026.   
-  $0.15 starting January 1, 2027.   
-  $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
-  $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+Paid Tier, per 1M tokens in USD
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * Grounding with Google Search
-  * Not available
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+Input price
 
-  ---
+</th>
+<th>
 
-  * Grounding with Google Maps
-  * Not available
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+Free of charge
 
-  ---
+</th>
+<th>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+$0.75 through December 31, 2026.   
+$1.50 starting January 1, 2027.
 
-  {% /tab %}
+</th>
+</tr>
+<tr>
+<td>
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Output price (including thinking tokens)
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Not available
-  * $0.375 through December 31, 2026.   
-  $0.75 starting January 1, 2027.
+Free of charge
 
-  ---
+</td>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $1.875 through December 31, 2026.   
-  $3.75 starting January 1, 2027.
+$3.75 through December 31, 2026.   
+$7.50 starting January 1, 2027.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.0375 through December 31, 2026.   
-  $0.075 starting January 1, 2027.   
-  $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
-  $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+Context caching price
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Free of charge
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+$0.075 through December 31, 2026.   
+$0.15 starting January 1, 2027.   
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Input price
-  * Not available
-  * $0.375 through December 31, 2026.   
-  $0.75 starting January 1, 2027.
+Grounding with Google Search
 
-  ---
+</td>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $1.875 through December 31, 2026.   
-  $3.75 starting January 1, 2027.
+Not available
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.0375 through December 31, 2026.   
-  $0.075 starting January 1, 2027.   
-  $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
-  $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Grounding with Google Maps
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Not available
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Free of charge
-  * $1.35 through December 31, 2026.   
-  $2.70 starting January 1, 2027.
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $6.75 through December 31, 2026.   
-  $13.50 starting January 1, 2027.
+Used to improve our products
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Free of charge
-  * $0.135 through December 31, 2026.   
-  $0.27 starting January 1, 2027.   
-  $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
-  $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+[Yes](/docs/terms)
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+[No](/docs/terms)
 
-  ---
+</td>
+</tr>
+</tbody>
+</table>
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+Batch
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Feature
 
-  {% /tab %}
+</th>
+<th>
 
-{% /tabs %}
+Free Tier
 
-{% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.375 through December 31, 2026.   
+$0.75 starting January 1, 2027.
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$1.875 through December 31, 2026.   
+$3.75 starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.0375 through December 31, 2026.   
+$0.075 starting January 1, 2027.   
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Flex
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.375 through December 31, 2026.   
+$0.75 starting January 1, 2027.
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$1.875 through December 31, 2026.   
+$3.75 starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.0375 through December 31, 2026.   
+$0.075 starting January 1, 2027.   
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Priority
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Free of charge
+
+</th>
+<th>
+
+$1.35 through December 31, 2026.   
+$2.70 starting January 1, 2027.
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$6.75 through December 31, 2026.   
+$13.50 starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$0.135 through December 31, 2026.   
+$0.27 starting January 1, 2027.   
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
 more queries to Google Search. You will be charged for each individual search
 query performed.
 
-{% sup %}**{% /sup %} Can be tested in Google AI Studio.
+** Can be tested in Google AI Studio.
 
-## Gemini 3.6 Flash  {% id="gemini-3.6-flash" %}
+## Gemini 3.6 Flash {#gemini-3.6-flash}
 
-{% two-column-layout %}
-  {% left-column %}
-  *[`gemini-3.6-flash`](/docs/models/gemini-3.6-flash)*
+*[`gemini-3.6-flash`](/docs/models/gemini-3.6-flash)*
 
-  {% /left-column %}
-
-  {% right-column class="center-vertically right-align" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-3.6-flash" variant="ais" %}
-  Try it in Google AI Studio
-
-  {% /button %}
-
-  {% /right-column %}
-
-{% /two-column-layout %}
-
-{% hr /%}
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.6-flash)
 
 Our previous generation Flash model, balancing speed and multimodal capabilities
 across general agentic and everyday tasks.
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Standard
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Input price
-  * Free of charge
-  * $0.75 through December 31, 2026.   
-  $1.50 starting January 1, 2027.
+Feature
 
-  ---
+</th>
+<th>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $3.75 through December 31, 2026.   
-  $7.50 starting January 1, 2027.
+Free Tier
 
-  ---
+</th>
+<th>
 
-  * Context caching price
-  * Free of charge
-  * $0.075 through December 31, 2026.   
-  $0.15 starting January 1, 2027.   
-  $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
-  $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+Paid Tier, per 1M tokens in USD
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+Input price
 
-  ---
+</th>
+<th>
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+Free of charge
 
-  ---
+</th>
+<th>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+$0.75 through December 31, 2026.   
+$1.50 starting January 1, 2027.
 
-  {% /tab %}
+</th>
+</tr>
+<tr>
+<td>
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Output price (including thinking tokens)
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Not available
-  * $0.375 through December 31, 2026.   
-  $0.75 starting January 1, 2027.
+Free of charge
 
-  ---
+</td>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $1.875 through December 31, 2026.   
-  $3.75 starting January 1, 2027.
+$3.75 through December 31, 2026.   
+$7.50 starting January 1, 2027.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.0375 through December 31, 2026.   
-  $0.075 starting January 1, 2027.   
-  $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
-  $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+Context caching price
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+Free of charge
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+$0.075 through December 31, 2026.   
+$0.15 starting January 1, 2027.   
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Grounding with Google Search*
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Not available**
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Not available
-  * $0.375 through December 31, 2026.   
-  $0.75 starting January 1, 2027.
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $1.875 through December 31, 2026.   
-  $3.75 starting January 1, 2027.
+Grounding with Google Maps
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.0375 through December 31, 2026.   
-  $0.075 starting January 1, 2027.   
-  $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
-  $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+Not available**
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+Used to improve our products
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+[Yes](/docs/terms)
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+[No](/docs/terms)
 
-  ---
+</td>
+</tr>
+</tbody>
+</table>
 
-  * Input price
-  * Free of charge
-  * $1.35 through December 31, 2026.   
-  $2.70 starting January 1, 2027.
+Batch
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $6.75 through December 31, 2026.   
-  $13.50 starting January 1, 2027.
+Feature
 
-  ---
+</th>
+<th>
 
-  * Context caching price
-  * Free of charge
-  * $0.135 through December 31, 2026.   
-  $0.27 starting January 1, 2027.   
-  $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
-  $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+Free Tier
 
-  ---
+</th>
+<th>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+Paid Tier, per 1M tokens in USD
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+Input price
 
-  ---
+</th>
+<th>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Not available
 
-  {% /tab %}
+</th>
+<th>
 
-{% /tabs %}
+$0.375 through December 31, 2026.   
+$0.75 starting January 1, 2027.
 
-{% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$1.875 through December 31, 2026.   
+$3.75 starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.0375 through December 31, 2026.   
+$0.075 starting January 1, 2027.   
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Flex
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.375 through December 31, 2026.   
+$0.75 starting January 1, 2027.
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$1.875 through December 31, 2026.   
+$3.75 starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.0375 through December 31, 2026.   
+$0.075 starting January 1, 2027.   
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Priority
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Free of charge
+
+</th>
+<th>
+
+$1.35 through December 31, 2026.   
+$2.70 starting January 1, 2027.
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$6.75 through December 31, 2026.   
+$13.50 starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$0.135 through December 31, 2026.   
+$0.27 starting January 1, 2027.   
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
 more queries to Google Search. You will be charged for each individual search
 query performed.
 
-{% sup %}**{% /sup %} Can be tested in Google AI Studio.
+** Can be tested in Google AI Studio.
 
-## Gemini 3.5 Flash-Lite  {% id="gemini-3.5-flash-lite" %}
+## Gemini 3.5 Flash-Lite {#gemini-3.5-flash-lite}
 
-{% two-column-layout %}
-  {% left-column %}
-  *[`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite)*
+*[`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite)*
 
-  {% /left-column %}
-
-  {% right-column class="center-vertically right-align" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-3.5-flash-lite" variant="ais" %}
-  Try it in Google AI Studio
-
-  {% /button %}
-
-  {% /right-column %}
-
-{% /two-column-layout %}
-
-{% hr /%}
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.5-flash-lite)
 
 A cost-efficient model, optimized for high-volume agentic tasks, translation,
 and simple data processing.
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Standard
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Input price
-  * Free of charge
-  * $0.30 (text / image / video / audio)
+Feature
 
-  ---
+</th>
+<th>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $2.50
+Free Tier
 
-  ---
+</th>
+<th>
 
-  * Context caching price
-  * Not available
-  * $0.03    
-  $1.00 / 1,000,000 tokens per hour (storage price)
+Paid Tier, per 1M tokens in USD
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+Input price
 
-  ---
+</th>
+<th>
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+Free of charge
 
-  ---
+</th>
+<th>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+$0.30 (text / image / video / audio)
 
-  {% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
-    more queries to Google Search. You will be charged for each individual search
-    query performed.
+</th>
+</tr>
+<tr>
+<td>
 
-  {% sup %}**{% /sup %} Can be tested in Google AI Studio.
-    
+Output price (including thinking tokens)
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Free of charge
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Free of charge
-  * $0.15 (text / image / video / audio)
+$2.50
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $1.25
+Context caching price
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.015    
-  $1.00 / 1,000,000 tokens per hour (storage price)
+Not available
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+$0.03    
+$1.00 / 1,000,000 tokens per hour (storage price)
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+Grounding with Google Search*
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Not available**
 
-  {% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
-    more queries to Google Search. You will be charged for each individual search
-    query performed.
+</td>
+<td>
 
-  {% sup %}**{% /sup %} Can be tested in Google AI Studio.
-    
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
 
-  {% /tab %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Grounding with Google Maps
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Not available
-  * $0.15 (text / image / video / audio)
+Not available**
 
-  ---
+</td>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $1.25
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.02    
-  $1.00 / 1,000,000 tokens per hour (storage price)
+Used to improve our products
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+[Yes](/docs/terms)
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+[No](/docs/terms)
 
-  ---
+</td>
+</tr>
+</tbody>
+</table>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+* A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
 
-  {% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
-    more queries to Google Search. You will be charged for each individual search
-    query performed.
+** Can be tested in Google AI Studio.
 
-  {% sup %}**{% /sup %} Can be tested in Google AI Studio.
-    
 
-  {% /tab %}
+Batch
 
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Feature
 
-  * Input price
-  * Free of charge
-  * $0.54 (text / image / video / audio)
+</th>
+<th>
 
-  ---
+Free Tier
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $4.50
+</th>
+<th>
 
-  ---
+Paid Tier, per 1M tokens in USD
 
-  * Context caching price
-  * Not available
-  * $0.05    
-  $1.00 / 1,000,000 tokens per hour (storage price)
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Input price
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+</th>
+<th>
 
-  ---
+Free of charge
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+</th>
+<th>
 
-  ---
+$0.15 (text / image / video / audio)
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+</th>
+</tr>
+<tr>
+<td>
 
-  {% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
-    more queries to Google Search. You will be charged for each individual search
-    query performed.
+Output price (including thinking tokens)
 
-  {% sup %}**{% /sup %} Can be tested in Google AI Studio.
-    
+</td>
+<td>
 
-  {% /tab %}
+Free of charge
 
-{% /tabs %}
+</td>
+<td>
 
-## Gemini 3.1 Flash-Lite  {% id="gemini-3.1-flash-lite" %}
+$1.25
 
-{% two-column-layout %}
-  {% left-column class="center-vertically" %}
-  *[`gemini-3.1-flash-lite`](/docs/models/gemini-3.1-flash-lite)*
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /left-column %}
+Context caching price
 
-  {% right-column class="center-vertically right-align" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-3.1-flash-lite" variant="ais" %}
-  Try it in Google AI Studio
+</td>
+<td>
 
-  {% /button %}
+Not available
 
-  {% /right-column %}
+</td>
+<td>
 
-{% /two-column-layout %}
+$0.015    
+$1.00 / 1,000,000 tokens per hour (storage price)
 
-{% hr /%}
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
+
+** Can be tested in Google AI Studio.
+
+
+Flex
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.15 (text / image / video / audio)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$1.25
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.02    
+$1.00 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
+
+** Can be tested in Google AI Studio.
+
+
+Priority
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Free of charge
+
+</th>
+<th>
+
+$0.54 (text / image / video / audio)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$4.50
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.05    
+$1.00 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
+
+** Can be tested in Google AI Studio.
+
+
+## Gemini 3.1 Flash-Lite {#gemini-3.1-flash-lite}
+
+*[`gemini-3.1-flash-lite`](/docs/models/gemini-3.1-flash-lite)*
+
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.1-flash-lite)
 
 A cost-efficient model, optimized for high-volume agentic tasks, translation,
 and simple data processing.
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Standard
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Input price
-  * Free of charge
-  * $0.25 (text / image / video)    
-  $0.50 (audio)
+Feature
 
-  ---
+</th>
+<th>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $1.50
+Free Tier
 
-  ---
+</th>
+<th>
 
-  * Context caching price
-  * Not available
-  * $0.025 (text / image / video)    
-  $0.05 (audio)    
-  $1.00 / 1,000,000 tokens per hour (storage price)
+Paid Tier, per 1M tokens in USD
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+Input price
 
-  ---
+</th>
+<th>
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+Free of charge
 
-  ---
+</th>
+<th>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+$0.25 (text / image / video)    
+$0.50 (audio)
 
-  {% /tab %}
+</th>
+</tr>
+<tr>
+<td>
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Output price (including thinking tokens)
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Free of charge
-  * $0.125 (text / image / video)    
-  $0.25 (audio)
+Free of charge
 
-  ---
+</td>
+<td>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $0.75
+$1.50
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.0125 (text / image / video)    
-  $0.025 (audio)    
-  $0.50 / 1,000,000 tokens per hour (storage price)
+Context caching price
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+Not available
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+$0.025 (text / image / video)    
+$0.05 (audio)    
+$1.00 / 1,000,000 tokens per hour (storage price)
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Grounding with Google Search*
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Not available**
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Free of charge
-  * $0.125 (text / image / video)    
-  $0.25 (audio)
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $0.75
+Grounding with Google Maps
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.0125 (text / image / video)    
-  $0.025 (audio)    
-  $0.50 / 1,000,000 tokens per hour (storage price)
+Not available**
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+Used to improve our products
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+[Yes](/docs/terms)
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+[No](/docs/terms)
 
-  ---
+</td>
+</tr>
+</tbody>
+</table>
 
-  * Input price
-  * Free of charge
-  * $0.45 (text / image / video)    
-  $0.90 (audio)
+Batch
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $2.70
+Feature
 
-  ---
+</th>
+<th>
 
-  * Context caching price
-  * Not available
-  * $0.045 (text / image / video)    
-  $0.09 (audio)    
-  $1.80 / 1,000,000 tokens per hour (storage price)
+Free Tier
 
-  ---
+</th>
+<th>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+Paid Tier, per 1M tokens in USD
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+Input price
 
-  ---
+</th>
+<th>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Free of charge
 
-  {% /tab %}
+</th>
+<th>
 
-{% /tabs %}
+$0.125 (text / image / video)    
+$0.25 (audio)
 
-{% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$0.75
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.0125 (text / image / video)    
+$0.025 (audio)    
+$0.50 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Flex
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Free of charge
+
+</th>
+<th>
+
+$0.125 (text / image / video)    
+$0.25 (audio)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$0.75
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.0125 (text / image / video)    
+$0.025 (audio)    
+$0.50 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Priority
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Free of charge
+
+</th>
+<th>
+
+$0.45 (text / image / video)    
+$0.90 (audio)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$2.70
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.045 (text / image / video)    
+$0.09 (audio)    
+$1.80 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
 more queries to Google Search. You will be charged for each individual search
 query performed.
 
-{% sup %}**{% /sup %} Can be tested in Google AI Studio.
+** Can be tested in Google AI Studio.
 
-## Gemini 3.1 Pro Preview  {% id="gemini-3.1-pro-preview" %}
+## Gemini 3.1 Pro Preview {#gemini-3.1-pro-preview}
 
-{% two-column-layout %}
-  {% left-column class="center-vertically" %}
-  *[`gemini-3.1-pro-preview`](/docs/models/gemini-3.1-pro-preview) and
-    [`gemini-3.1-pro-preview-customtools`](/docs/models/gemini-3.1-pro-preview#gemini-31-pro-preview-customtools)*
+*[`gemini-3.1-pro-preview`](/docs/models/gemini-3.1-pro-preview) and
+[`gemini-3.1-pro-preview-customtools`](/docs/models/gemini-3.1-pro-preview#gemini-31-pro-preview-customtools)*
 
-  {% /left-column %}
-
-  {% right-column class="center-vertically right-align" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-3.1-pro-preview" variant="ais" %}
-  Try it in Google AI Studio
-
-  {% /button %}
-
-  {% /right-column %}
-
-{% /two-column-layout %}
-
-{% hr /%}
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.1-pro-preview)
 
 Our 3rd generation Pro model, built for multimodal understanding, agentic
 capabilities, and vibe-coding.
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Standard
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Input price
-  * Not available
-  * $2.00, prompts <= 200k tokens    
-  $4.00, prompts > 200k tokens
+Feature
 
-  ---
+</th>
+<th>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $12.00, prompts <= 200k tokens    
-  $18.00, prompts > 200k
+Free Tier
 
-  ---
+</th>
+<th>
 
-  * Context caching price
-  * Not available
-  * $0.20, prompts <= 200k tokens    
-  $0.40, prompts > 200k    
-  $4.50 / 1,000,000 tokens per hour (storage price)
+Paid Tier, per 1M tokens in USD
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+Input price
 
-  ---
+</th>
+<th>
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+Not available
 
-  ---
+</th>
+<th>
 
-  * Used to improve our products
-  * Not available
-  * [No](/docs/terms)
-  {% /table %}
+$2.00, prompts <= 200k tokens    
+$4.00, prompts > 200k tokens
 
-  {% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
-    more queries to Google Search. You will be charged for each individual search
-    query performed.
+</th>
+</tr>
+<tr>
+<td>
 
-  {% sup %}**{% /sup %} Can be tested in Google AI Studio.
-    
+Output price (including thinking tokens)
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Not available
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Not available
-  * $1.00, prompts <= 200k tokens    
-  $2.00, prompts > 200k tokens
+$12.00, prompts <= 200k tokens    
+$18.00, prompts > 200k
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $6.00, prompts <= 200k tokens    
-  $9.00, prompts > 200k
+Context caching price
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Not available
-  * *Same as Standard*    
-  $0.20, prompts <= 200k tokens    
-  $0.40, prompts > 200k    
-  $4.50 / 1,000,000 tokens per hour (storage price)
+Not available
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+$0.20, prompts <= 200k tokens    
+$0.40, prompts > 200k    
+$4.50 / 1,000,000 tokens per hour (storage price)
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+Grounding with Google Search*
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * Not available
-  * [No](/docs/terms)
-  {% /table %}
+Not available**
 
-  {% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
-    more queries to Google Search. You will be charged for each individual search
-    query performed.
+</td>
+<td>
 
-  {% sup %}**{% /sup %} Can be tested in Google AI Studio.
-    
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
 
-  {% /tab %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Grounding with Google Maps
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Not available
-  * $1.00, prompts <= 200k tokens    
-  $2.00, prompts > 200k tokens
+Not available**
 
-  ---
+</td>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $6.00, prompts <= 200k tokens    
-  $9.00, prompts > 200k
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Context caching price
-  * Not available
-  * *Same as Standard*    
-  $0.20, prompts <= 200k tokens    
-  $0.40, prompts > 200k    
-  $4.50 / 1,000,000 tokens per hour (storage price)
+Used to improve our products
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+Not available
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+[No](/docs/terms)
 
-  ---
+</td>
+</tr>
+</tbody>
+</table>
 
-  * Used to improve our products
-  * Not available
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
-    more queries to Google Search. You will be charged for each individual search
-    query performed.
-
-  {% sup %}**{% /sup %} Can be tested in Google AI Studio.
-    
-
-  {% /tab %}
-
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Not available
-  * $3.60, prompts <= 200k tokens    
-  $7.20, prompts > 200k tokens
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Not available
-  * $21.60, prompts <= 200k tokens    
-  $32.40, prompts > 200k
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.36, prompts <= 200k tokens    
-  $0.72, prompts > 200k    
-  $8.10 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
-
-  ---
-
-  * Used to improve our products
-  * Not available
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
-    more queries to Google Search. You will be charged for each individual search
-    query performed.
-
-  {% sup %}**{% /sup %} Can be tested in Google AI Studio.
-    
-
-  {% /tab %}
-
-{% /tabs %}
-
-## Gemini 3 Flash Preview  {% id="gemini-3-flash-preview" %}
-
-{% two-column-layout %}
-  {% left-column class="center-vertically" %}
-  *[`gemini-3-flash-preview`](/docs/models/gemini-3-flash-preview)*
-
-  {% /left-column %}
-
-  {% right-column class="center-vertically right-align" %}
-  {% button href="https://aistudio.google.com?model=gemini-3-flash-preview" variant="ais" %}
-  Try it in Google AI Studio
-
-  {% /button %}
-
-  {% /right-column %}
-
-{% /two-column-layout %}
-
-{% hr /%}
-
-Our legacy Flash model, providing baseline speed and intelligence.
-
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Free of charge
-  * $0.50 (text / image / video)    
-  $1.00 (audio)
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $3.00
-
-  ---
-
-  * Context caching price
-  * Free of charge
-  * $0.05 (text / image / video)    
-  $0.10 (audio)    
-  $1.00 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Not available
-  * $0.25 (text / image / video)    
-  $0.50 (audio)
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Not available
-  * $1.50
-
-  ---
-
-  * Context caching price
-  * Not available
-  * *Same as Standard*    
-  $0.05 (text / image / video)    
-  $0.10 (audio)    
-  $1.00 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Not available
-  * $0.25 (text / image / video)    
-  $0.50 (audio)
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Not available
-  * $1.50
-
-  ---
-
-  * Context caching price
-  * Not available
-  * *Same as Standard*    
-  $0.05 (text / image / video)    
-  $0.10 (audio)    
-  $1.00 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Free of charge
-  * $0.90 (text / image / video)    
-  $1.80 (audio)
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $5.40
-
-  ---
-
-  * Context caching price
-  * Free of charge
-  * $0.09 (text / image / video)    
-  $0.18 (audio)    
-  $1.80 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-{% /tabs %}
-
-{% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
 more queries to Google Search. You will be charged for each individual search
 query performed.
 
-{% sup %}**{% /sup %} Can be tested in Google AI Studio.
+** Can be tested in Google AI Studio.
 
-## Gemini 2.5 Flash-Lite  {% id="gemini-2.5-flash-lite" %}
 
-{% two-column-layout %}
-  {% left-column class="center-vertically" %}
-  *[`gemini-2.5-flash-lite`](/docs/models/gemini-2.5-flash-lite)*
+Batch
 
-  {% /left-column %}
+<table>
+<thead>
+<tr>
+<th>
 
-  {% right-column class="center-vertically right-align" %}
-  {% button href="https://aistudio.google.com?model=gemini-2.5-flash-lite" variant="ais" %}
-  Try it in Google AI Studio
+Feature
 
-  {% /button %}
+</th>
+<th>
 
-  {% /right-column %}
+Free Tier
 
-{% /two-column-layout %}
+</th>
+<th>
 
-{% hr /%}
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$1.00, prompts <= 200k tokens    
+$2.00, prompts > 200k tokens
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$6.00, prompts <= 200k tokens    
+$9.00, prompts > 200k
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+*Same as Standard*    
+$0.20, prompts <= 200k tokens    
+$0.40, prompts > 200k    
+$4.50 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
+
+** Can be tested in Google AI Studio.
+
+
+Flex
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$1.00, prompts <= 200k tokens    
+$2.00, prompts > 200k tokens
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$6.00, prompts <= 200k tokens    
+$9.00, prompts > 200k
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+*Same as Standard*    
+$0.20, prompts <= 200k tokens    
+$0.40, prompts > 200k    
+$4.50 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
+
+** Can be tested in Google AI Studio.
+
+
+Priority
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$3.60, prompts <= 200k tokens    
+$7.20, prompts > 200k tokens
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$21.60, prompts <= 200k tokens    
+$32.40, prompts > 200k
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.36, prompts <= 200k tokens    
+$0.72, prompts > 200k    
+$8.10 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
+
+** Can be tested in Google AI Studio.
+
+
+## Gemini 3 Flash Preview {#gemini-3-flash-preview}
+
+*[`gemini-3-flash-preview`](/docs/models/gemini-3-flash-preview)*
+
+[Try it in Google AI Studio](https://aistudio.google.com?model=gemini-3-flash-preview)
+
+Our legacy Flash model, providing baseline speed and intelligence.
+
+Standard
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Free of charge
+
+</th>
+<th>
+
+$0.50 (text / image / video)    
+$1.00 (audio)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$3.00
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$0.05 (text / image / video)    
+$0.10 (audio)    
+$1.00 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Batch
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.25 (text / image / video)    
+$0.50 (audio)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$1.50
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+*Same as Standard*    
+$0.05 (text / image / video)    
+$0.10 (audio)    
+$1.00 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Flex
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.25 (text / image / video)    
+$0.50 (audio)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$1.50
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+*Same as Standard*    
+$0.05 (text / image / video)    
+$0.10 (audio)    
+$1.00 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Priority
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Free of charge
+
+</th>
+<th>
+
+$0.90 (text / image / video)    
+$1.80 (audio)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$5.40
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$0.09 (text / image / video)    
+$0.18 (audio)    
+$1.80 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
+
+** Can be tested in Google AI Studio.
+
+## Gemini 2.5 Flash-Lite {#gemini-2.5-flash-lite}
+
+*[`gemini-2.5-flash-lite`](/docs/models/gemini-2.5-flash-lite)*
+
+[Try it in Google AI Studio](https://aistudio.google.com?model=gemini-2.5-flash-lite)
 
 A small and cost effective model, built for at scale usage.
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Standard
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Input price (text, image, video)
-  * Free of charge
-  * $0.10 (text / image / video)    
-  $0.30 (audio)
+Feature
 
-  ---
+</th>
+<th>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $0.40
+Free Tier
 
-  ---
+</th>
+<th>
 
-  * Context caching price
-  * Not available
-  * $0.01 (text / image / video)    
-  $0.03 (audio)    
-  $1.00 / 1,000,000 tokens per hour (storage price)
+Paid Tier, per 1M tokens in USD
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * Grounding with Google Search
-  * Free of charge, up to 500 RPD (limit shared with Flash RPD)
-  * 1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
-  prompts
+Input price (text, image, video)
 
-  ---
+</th>
+<th>
 
-  * Grounding with Google Maps
-  * 500 RPD
-  * 1,500 RPD (free), then $25 / 1,000 grounded prompts
+Free of charge
 
-  ---
+</th>
+<th>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+$0.10 (text / image / video)    
+$0.30 (audio)
 
-  {% /tab %}
+</th>
+</tr>
+<tr>
+<td>
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Output price (including thinking tokens)
 
-  ---
+</td>
+<td>
 
-  * Input price (text, image, video)
-  * Not available
-  * $0.05 (text / image / video)    
-  $0.15 (audio)
+Free of charge
 
-  ---
+</td>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $0.20
+$0.40
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.01 (text / image / video)    
-  $0.03 (audio)    
-  $1.00 / 1,000,000 tokens per hour (storage price)
+Context caching price
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Search
-  * Not available
-  * 1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
-  prompts
+Not available
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Maps
-  * Not available
-  * Not available
+$0.01 (text / image / video)    
+$0.03 (audio)    
+$1.00 / 1,000,000 tokens per hour (storage price)
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Grounding with Google Search
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Free of charge, up to 500 RPD (limit shared with Flash RPD)
 
-  ---
+</td>
+<td>
 
-  * Input price (text, image, video)
-  * Not available
-  * $0.05 (text / image / video)    
-  $0.15 (audio)
+1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
+prompts
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $0.20
+Grounding with Google Maps
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.01 (text / image / video)    
-  $0.03 (audio)    
-  $1.00 / 1,000,000 tokens per hour (storage price)
+500 RPD
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Search
-  * Not available
-  * 1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
-  prompts
+1,500 RPD (free), then $25 / 1,000 grounded prompts
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Grounding with Google Maps
-  * Not available
-  * Not available
+Used to improve our products
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+[Yes](/docs/terms)
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+[No](/docs/terms)
 
-  ---
+</td>
+</tr>
+</tbody>
+</table>
 
-  * Input price (text, image, video)
-  * Free of charge
-  * $0.18 (text / image / video)    
-  $0.54 (audio)
+Batch
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $0.72
+Feature
 
-  ---
+</th>
+<th>
 
-  * Context caching price
-  * Not available
-  * $0.018 (text / image / video)    
-  $0.054 (audio)    
-  $1.80 / 1,000,000 tokens per hour (storage price)
+Free Tier
 
-  ---
+</th>
+<th>
 
-  * Grounding with Google Search
-  * Free of charge, up to 500 RPD (limit shared with Flash RPD)
-  * 1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
-  prompts
+Paid Tier, per 1M tokens in USD
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * Grounding with Google Maps
-  * 500 RPD
-  * 1,500 RPD (free), then $25 / 1,000 grounded prompts
+Input price (text, image, video)
 
-  ---
+</th>
+<th>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Not available
 
-  {% /tab %}
+</th>
+<th>
 
-{% /tabs %}
+$0.05 (text / image / video)    
+$0.15 (audio)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.20
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.01 (text / image / video)    
+$0.03 (audio)    
+$1.00 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
+prompts
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+Not available
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Flex
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price (text, image, video)
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.05 (text / image / video)    
+$0.15 (audio)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.20
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.01 (text / image / video)    
+$0.03 (audio)    
+$1.00 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
+prompts
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+Not available
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Priority
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price (text, image, video)
+
+</th>
+<th>
+
+Free of charge
+
+</th>
+<th>
+
+$0.18 (text / image / video)    
+$0.54 (audio)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$0.72
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.018 (text / image / video)    
+$0.054 (audio)    
+$1.80 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search
+
+</td>
+<td>
+
+Free of charge, up to 500 RPD (limit shared with Flash RPD)
+
+</td>
+<td>
+
+1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
+prompts
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+500 RPD
+
+</td>
+<td>
+
+1,500 RPD (free), then $25 / 1,000 grounded prompts
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>

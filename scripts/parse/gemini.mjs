@@ -99,8 +99,45 @@ export function fromMarkdoc(md) {
   return out.join('\n');
 }
 
+// From 2026-12-16 the page source has HTML tables (<table><tr><th>/<td> cells, blank lines
+// inside cells) under a bare tier line ("Standard", "Batch", "Flex", "Priority"). This turns
+// that into the same "### <tier>" headings and "| a | b | c |" rows. Other input passes through.
+// "Contributor" (from 2026-12-16): invite-only, 50% off Standard for training on your data; given its
+// own heading so its table is not read as part of Priority, and not priced.
+const TIER_LINES = new Set(['Standard', 'Batch', 'Flex', 'Priority', 'Contributor']);
+export function fromHtmlTables(md) {
+  if (!/<table>/i.test(md)) return md;
+  const text = (h) =>
+    h
+      .replace(/<br\s*\/?>/gi, ' ')
+      // only real tags: cell text has "prompts <= 200k tokens ... prompts > 200k", which a
+      // generic /<[^>]+>/ would eat
+      .replace(/<\/?(?:a|b|i|p|em|strong|code|span|sup|sub|ul|ol|li|div)(?:\s[^>]*)?>/gi, ' ')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&amp;/g, '&')
+      .replace(/\s+/g, ' ')
+      .replace(/\|/g, '/')
+      .trim();
+  let out = md.replace(/<table>([\s\S]*?)<\/table>/gi, (_, body) => {
+    const rows = [...body.matchAll(/<tr>([\s\S]*?)<\/tr>/gi)].map((r) =>
+      [...r[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi)].map((c) => text(c[1])),
+    );
+    if (!rows.length) return '';
+    const [header, ...rest] = rows;
+    return ['', `| ${header.join(' | ')} |`, `|${' --- |'.repeat(header.length)}`, ...rest.map((r) => `| ${r.join(' | ')} |`), ''].join('\n');
+  });
+  out = out
+    .split('\n')
+    .map((line) => (TIER_LINES.has(line.trim()) ? `### ${line.trim()}` : line))
+    .join('\n')
+    // "## Gemini 4 Carbon {#gemini-4-carbon}" -> "## Gemini 4 Carbon"
+    .replace(/^(## .*?)\s*\{#[^}]*\}\s*$/gm, '$1');
+  return out;
+}
+
 export function parseGemini(md, checked) {
-  md = fromMarkdoc(md);
+  md = fromHtmlTables(fromMarkdoc(md));
   const src = SOURCES.google.page;
   const sections = md.split(/\n## /).slice(1);
   const found = new Map();
@@ -190,5 +227,12 @@ export function parseGemini(md, checked) {
       }),
     );
   }
-  return { rows, unknown: [] };
+  // A new id on the page that looks like a text model (not image, audio, speech, live, video,
+  // embedding or robotics) and is not in GEMINI_TEXT_MODELS is reported in the refresh summary
+  // instead of being skipped silently (gemini-4-neon was, on 2026-12-16).
+  const NOT_TEXT = /(image|banana|tts|audio|live|transcribe|embedding|robotics|omni|decision|customtools|veo|imagen|lyria)/;
+  const unknown = [...new Set([...md.matchAll(/\[`(gemini-[^`]+)`\]/g)].map((m) => m[1]))].filter(
+    (id) => !GEMINI_TEXT_MODELS.includes(id) && !NOT_TEXT.test(id),
+  );
+  return { rows, unknown };
 }

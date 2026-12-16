@@ -1,0 +1,5674 @@
+{
+ "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json",
+ "fetched": "2026-12-16T12:46:55",
+ "scenarios": 215,
+ "models": 65,
+ "tolerance": 0.005,
+ "refresh": {
+  "tokencost": "refresh_prices() called",
+  "genai-prices": "UpdatePrices().start(wait=60) called"
+ },
+ "versions": {
+  "llm-prices": "1.12.1",
+  "genai-prices": "0.3.0",
+  "litellm": "1.113.5",
+  "tokencost": "0.1.26"
+ },
+ "summary": {
+  "llm-prices": {
+   "pass": 215
+  },
+  "genai-prices": {
+   "pass": 50,
+   "unsupported": 86,
+   "wrong": 79
+  },
+  "litellm": {
+   "unsupported": 27,
+   "wrong": 14,
+   "pass": 174
+  },
+  "tokencost": {
+   "unsupported": 156,
+   "wrong": 1,
+   "pass": 58
+  }
+ },
+ "by_shape": {
+  "llm-prices": {
+   "plain": {
+    "pass": 65
+   },
+   "cache read": {
+    "pass": 4
+   },
+   "cache write 30m": {
+    "pass": 2
+   },
+   "batch": {
+    "pass": 53
+   },
+   "flex": {
+    "pass": 46
+   },
+   "priority": {
+    "pass": 45
+   }
+  },
+  "genai-prices": {
+   "plain": {
+    "pass": 44,
+    "unsupported": 21
+   },
+   "cache read": {
+    "pass": 4
+   },
+   "cache write 30m": {
+    "unsupported": 2
+   },
+   "batch": {
+    "pass": 1,
+    "unsupported": 21,
+    "wrong": 31
+   },
+   "flex": {
+    "pass": 1,
+    "unsupported": 21,
+    "wrong": 24
+   },
+   "priority": {
+    "unsupported": 21,
+    "wrong": 24
+   }
+  },
+  "litellm": {
+   "plain": {
+    "unsupported": 6,
+    "wrong": 2,
+    "pass": 57
+   },
+   "cache read": {
+    "unsupported": 3,
+    "pass": 1
+   },
+   "cache write 30m": {
+    "unsupported": 2
+   },
+   "batch": {
+    "unsupported": 5,
+    "wrong": 2,
+    "pass": 46
+   },
+   "flex": {
+    "unsupported": 6,
+    "wrong": 6,
+    "pass": 34
+   },
+   "priority": {
+    "wrong": 4,
+    "pass": 36,
+    "unsupported": 5
+   }
+  },
+  "tokencost": {
+   "plain": {
+    "unsupported": 6,
+    "wrong": 1,
+    "pass": 58
+   },
+   "cache read": {
+    "unsupported": 4
+   },
+   "cache write 30m": {
+    "unsupported": 2
+   },
+   "batch": {
+    "unsupported": 53
+   },
+   "flex": {
+    "unsupported": 46
+   },
+   "priority": {
+    "unsupported": 45
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "amazon.ergo-1.0|plain",
+   "shape": "plain",
+   "expected_usd": 0.0176,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0176,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0176,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "'Model amazon.ergo-1.0 is not implemented.\\n            Double-check your spelli"
+    }
+   }
+  },
+  {
+   "id": "amazon.ergo-1.0|cache read",
+   "shape": "cache read",
+   "expected_usd": 0.01892,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.01892,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.01892,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "amazon.ergo-1.0|cache write 30m",
+   "shape": "cache write 30m",
+   "expected_usd": 0.0319,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0319,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "no 30m/12h cache-write fields"
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "no 30m/12h cache-write fields"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "amazon.ergo-1.0|batch",
+   "shape": "batch",
+   "expected_usd": 0.0176,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0176,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0176,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "amazon.ergo-1.0|flex",
+   "shape": "flex",
+   "expected_usd": 0.0176,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0176,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0176,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "amazon.nova-2-lite-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.0088,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0088,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='amazon.nova-2-lite-v1:0' in aws"
+    },
+    "litellm": {
+     "status": "wrong",
+     "usd": 0.008,
+     "error_pct": -9.09
+    },
+    "tokencost": {
+     "status": "wrong",
+     "usd": 0.008,
+     "error_pct": -9.09
+    }
+   }
+  },
+  {
+   "id": "amazon.nova-2-lite-v1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.0044,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0044,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='amazon.nova-2-lite-v1:0' in aws"
+    },
+    "litellm": {
+     "status": "wrong",
+     "usd": 0.004,
+     "error_pct": -9.09
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "amazon.nova-2-lite-v1:0|flex",
+   "shape": "flex",
+   "expected_usd": 0.0044,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0044,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='amazon.nova-2-lite-v1:0' in aws"
+    },
+    "litellm": {
+     "status": "wrong",
+     "usd": 0.008,
+     "error_pct": 81.82
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "amazon.nova-2-lite-v1:0|priority",
+   "shape": "priority",
+   "expected_usd": 0.0154,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0154,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='amazon.nova-2-lite-v1:0' in aws"
+    },
+    "litellm": {
+     "status": "wrong",
+     "usd": 0.014,
+     "error_pct": -9.09
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "amazon.nova-lite-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.00108,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00108,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.00108,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00108,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00108,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "amazon.nova-lite-v1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.00054,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00054,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00108,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00054,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "amazon.nova-micro-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.00063,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00063,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.00063,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00063,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00063,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "amazon.nova-micro-v1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.000315,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.000315,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00063,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.000315,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "amazon.nova-pro-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.0144,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0144,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0144,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0144,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0144,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "amazon.nova-pro-v1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.0072,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0072,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0144,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0072,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "amazon.nova-pro-v1:0|flex",
+   "shape": "flex",
+   "expected_usd": 0.0072,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0072,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0144,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0072,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "amazon.nova-pro-v1:0|priority",
+   "shape": "priority",
+   "expected_usd": 0.0252,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0252,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0144,
+     "error_pct": -42.86
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0252,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "deepseek.r1-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.0243,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0243,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0243,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0243,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0243,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "deepseek.v3-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.00916,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00916,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='deepseek.v3-v1:0' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00916,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00916,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "deepseek.v3-v1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.00458,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00458,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='deepseek.v3-v1:0' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00458,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "deepseek.v3-v1:0|flex",
+   "shape": "flex",
+   "expected_usd": 0.00458,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00458,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='deepseek.v3-v1:0' in aws"
+    },
+    "litellm": {
+     "status": "wrong",
+     "usd": 0.00916,
+     "error_pct": 100.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "deepseek.v3-v1:0|priority",
+   "shape": "priority",
+   "expected_usd": 0.01603,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.01603,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='deepseek.v3-v1:0' in aws"
+    },
+    "litellm": {
+     "status": "wrong",
+     "usd": 0.00916,
+     "error_pct": -42.86
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "deepseek.v3.2|plain",
+   "shape": "plain",
+   "expected_usd": 0.0099,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0099,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='deepseek.v3.2' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0099,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0099,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "deepseek.v3.2|batch",
+   "shape": "batch",
+   "expected_usd": 0.00495,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00495,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='deepseek.v3.2' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00495,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "deepseek.v3.2|flex",
+   "shape": "flex",
+   "expected_usd": 0.00495,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00495,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='deepseek.v3.2' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00495,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "deepseek.v3.2|priority",
+   "shape": "priority",
+   "expected_usd": 0.017325,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.017325,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='deepseek.v3.2' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.017325,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-3-12b-it|plain",
+   "shape": "plain",
+   "expected_usd": 0.00148,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00148,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.00148,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00148,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00148,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "google.gemma-3-12b-it|batch",
+   "shape": "batch",
+   "expected_usd": 0.0008,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0008,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00148,
+     "error_pct": 85.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0008,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-3-12b-it|flex",
+   "shape": "flex",
+   "expected_usd": 0.0008,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0008,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00148,
+     "error_pct": 85.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0008,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-3-12b-it|priority",
+   "shape": "priority",
+   "expected_usd": 0.00262,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00262,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00148,
+     "error_pct": -43.51
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00262,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-3-27b-it|plain",
+   "shape": "plain",
+   "expected_usd": 0.00306,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00306,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.00306,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00306,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00306,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "google.gemma-3-27b-it|batch",
+   "shape": "batch",
+   "expected_usd": 0.00158,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00158,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00306,
+     "error_pct": 93.67
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00158,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-3-27b-it|flex",
+   "shape": "flex",
+   "expected_usd": 0.00158,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00158,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00306,
+     "error_pct": 93.67
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00158,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-3-27b-it|priority",
+   "shape": "priority",
+   "expected_usd": 0.00534,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00534,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00306,
+     "error_pct": -42.7
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00534,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-3-4b-it|plain",
+   "shape": "plain",
+   "expected_usd": 0.00056,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00056,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.00056,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00056,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00056,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "google.gemma-3-4b-it|batch",
+   "shape": "batch",
+   "expected_usd": 0.00028,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00028,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00056,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00028,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-3-4b-it|flex",
+   "shape": "flex",
+   "expected_usd": 0.00028,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00028,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00056,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00028,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-3-4b-it|priority",
+   "shape": "priority",
+   "expected_usd": 0.00098,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00098,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00056,
+     "error_pct": -42.86
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00098,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-4-26b-a4b|plain",
+   "shape": "plain",
+   "expected_usd": 0.0021,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0021,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='google.gemma-4-26b-a4b' in aws"
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "'Model google.gemma-4-26b-a4b is not implemented.\\n            Double-check your"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-4-26b-a4b|batch",
+   "shape": "batch",
+   "expected_usd": 0.00105,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00105,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='google.gemma-4-26b-a4b' in aws"
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-4-26b-a4b|flex",
+   "shape": "flex",
+   "expected_usd": 0.00105,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00105,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='google.gemma-4-26b-a4b' in aws"
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-4-26b-a4b|priority",
+   "shape": "priority",
+   "expected_usd": 0.003675,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.003675,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='google.gemma-4-26b-a4b' in aws"
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-4-31b|plain",
+   "shape": "plain",
+   "expected_usd": 0.0022,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0022,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='google.gemma-4-31b' in aws"
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "'Model google.gemma-4-31b is not implemented.\\n            Double-check your spe"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-4-31b|batch",
+   "shape": "batch",
+   "expected_usd": 0.0011,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0011,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='google.gemma-4-31b' in aws"
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-4-31b|flex",
+   "shape": "flex",
+   "expected_usd": 0.0011,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0011,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='google.gemma-4-31b' in aws"
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-4-31b|priority",
+   "shape": "priority",
+   "expected_usd": 0.00385,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00385,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='google.gemma-4-31b' in aws"
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-4-e2b|plain",
+   "shape": "plain",
+   "expected_usd": 0.00056,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00056,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='google.gemma-4-e2b' in aws"
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "'Model google.gemma-4-e2b is not implemented.\\n            Double-check your spe"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-4-e2b|batch",
+   "shape": "batch",
+   "expected_usd": 0.00028,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00028,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='google.gemma-4-e2b' in aws"
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-4-e2b|flex",
+   "shape": "flex",
+   "expected_usd": 0.00028,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00028,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='google.gemma-4-e2b' in aws"
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "google.gemma-4-e2b|priority",
+   "shape": "priority",
+   "expected_usd": 0.00098,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00098,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='google.gemma-4-e2b' in aws"
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "meta.llama3-1-70b-instruct-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.00864,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00864,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.00864,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00864,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00864,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "meta.llama3-1-70b-instruct-v1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.00432,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00432,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00864,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00432,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "meta.llama3-1-8b-instruct-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.00264,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00264,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.00264,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00264,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00264,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "meta.llama3-1-8b-instruct-v1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.00132,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00132,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00264,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00132,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "meta.llama3-2-11b-instruct-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.00192,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00192,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.00192,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00192,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00192,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "meta.llama3-2-1b-instruct-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.0012,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0012,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0012,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0012,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0012,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "meta.llama3-2-3b-instruct-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.0018,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0018,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0018,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0018,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0018,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "meta.llama3-2-90b-instruct-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.00864,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00864,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.00864,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00864,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00864,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "meta.llama3-3-70b-instruct-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.00864,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00864,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.00864,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00864,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00864,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "meta.llama3-3-70b-instruct-v1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.00432,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00432,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00864,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00432,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "meta.llama3-70b-instruct-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.0335,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0335,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0335,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0335,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0335,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "meta.llama3-8b-instruct-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.0042,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0042,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0042,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0042,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0042,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "meta.llama4-maverick-17b-instruct-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.00434,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00434,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.00434,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00434,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00434,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "meta.llama4-maverick-17b-instruct-v1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.00217,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00217,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00434,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00217,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "meta.llama4-scout-17b-instruct-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.00302,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00302,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.00302,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00302,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00302,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "meta.llama4-scout-17b-instruct-v1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.00151,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00151,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00302,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00151,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "minimax.minimax-m2|plain",
+   "shape": "plain",
+   "expected_usd": 0.0054,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0054,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='minimax.minimax-m2' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0054,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0054,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "minimax.minimax-m2|batch",
+   "shape": "batch",
+   "expected_usd": 0.0027,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='minimax.minimax-m2' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "minimax.minimax-m2|flex",
+   "shape": "flex",
+   "expected_usd": 0.0027,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='minimax.minimax-m2' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "minimax.minimax-m2|priority",
+   "shape": "priority",
+   "expected_usd": 0.0094,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0094,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='minimax.minimax-m2' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0094,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "minimax.minimax-m2.1|plain",
+   "shape": "plain",
+   "expected_usd": 0.0054,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0054,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='minimax.minimax-m2.1' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0054,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0054,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "minimax.minimax-m2.1|batch",
+   "shape": "batch",
+   "expected_usd": 0.0027,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='minimax.minimax-m2.1' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "minimax.minimax-m2.1|flex",
+   "shape": "flex",
+   "expected_usd": 0.0027,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='minimax.minimax-m2.1' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "minimax.minimax-m2.1|priority",
+   "shape": "priority",
+   "expected_usd": 0.00945,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00945,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='minimax.minimax-m2.1' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00945,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "minimax.minimax-m2.5|plain",
+   "shape": "plain",
+   "expected_usd": 0.0054,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0054,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='minimax.minimax-m2.5' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0054,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0054,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "minimax.minimax-m2.5|batch",
+   "shape": "batch",
+   "expected_usd": 0.0027,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='minimax.minimax-m2.5' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "minimax.minimax-m2.5|flex",
+   "shape": "flex",
+   "expected_usd": 0.0027,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='minimax.minimax-m2.5' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "minimax.minimax-m2.5|priority",
+   "shape": "priority",
+   "expected_usd": 0.00945,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00945,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='minimax.minimax-m2.5' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00945,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.devstral-2-123b|plain",
+   "shape": "plain",
+   "expected_usd": 0.008,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.008,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.008,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.008,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.008,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "mistral.devstral-2-123b|batch",
+   "shape": "batch",
+   "expected_usd": 0.004,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.004,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.008,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.004,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.devstral-2-123b|flex",
+   "shape": "flex",
+   "expected_usd": 0.004,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.004,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.008,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.004,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.devstral-2-123b|priority",
+   "shape": "priority",
+   "expected_usd": 0.014,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.014,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.008,
+     "error_pct": -42.86
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.014,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.magistral-small-2509|plain",
+   "shape": "plain",
+   "expected_usd": 0.008,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.008,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.008,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.008,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.008,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "mistral.magistral-small-2509|batch",
+   "shape": "batch",
+   "expected_usd": 0.004,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.004,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.008,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.004,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.magistral-small-2509|flex",
+   "shape": "flex",
+   "expected_usd": 0.004,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.004,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.008,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.004,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.magistral-small-2509|priority",
+   "shape": "priority",
+   "expected_usd": 0.01406,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.01406,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.008,
+     "error_pct": -43.1
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.01406,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.ministral-3-14b-instruct|plain",
+   "shape": "plain",
+   "expected_usd": 0.0024,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0024,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0024,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0024,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0024,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "mistral.ministral-3-14b-instruct|batch",
+   "shape": "batch",
+   "expected_usd": 0.0012,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0012,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0024,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0012,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.ministral-3-14b-instruct|flex",
+   "shape": "flex",
+   "expected_usd": 0.0012,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0012,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0024,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0012,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.ministral-3-14b-instruct|priority",
+   "shape": "priority",
+   "expected_usd": 0.0042,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0042,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0024,
+     "error_pct": -42.86
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0042,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.ministral-3-3b-instruct|plain",
+   "shape": "plain",
+   "expected_usd": 0.0012,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0012,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0012,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0012,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0012,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "mistral.ministral-3-3b-instruct|batch",
+   "shape": "batch",
+   "expected_usd": 0.0006,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0006,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0012,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0006,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.ministral-3-3b-instruct|flex",
+   "shape": "flex",
+   "expected_usd": 0.0006,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0006,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0012,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0006,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.ministral-3-3b-instruct|priority",
+   "shape": "priority",
+   "expected_usd": 0.00204,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00204,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0012,
+     "error_pct": -41.18
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00204,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.ministral-3-8b-instruct|plain",
+   "shape": "plain",
+   "expected_usd": 0.0018,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0018,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0018,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0018,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0018,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "mistral.ministral-3-8b-instruct|batch",
+   "shape": "batch",
+   "expected_usd": 0.00084,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00084,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0018,
+     "error_pct": 114.29
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00084,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.ministral-3-8b-instruct|flex",
+   "shape": "flex",
+   "expected_usd": 0.00084,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00084,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0018,
+     "error_pct": 114.29
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00084,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.ministral-3-8b-instruct|priority",
+   "shape": "priority",
+   "expected_usd": 0.00312,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00312,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0018,
+     "error_pct": -42.31
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00312,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.mistral-7b-instruct-v0:2|plain",
+   "shape": "plain",
+   "expected_usd": 0.0019,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0019,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0019,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0019,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0019,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "mistral.mistral-large-2402-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.064,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.064,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.064,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.064,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.064,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "mistral.mistral-large-3-675b-instruct|plain",
+   "shape": "plain",
+   "expected_usd": 0.008,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.008,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.008,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.008,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.008,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "mistral.mistral-large-3-675b-instruct|batch",
+   "shape": "batch",
+   "expected_usd": 0.004,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.004,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.008,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.004,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.mistral-large-3-675b-instruct|flex",
+   "shape": "flex",
+   "expected_usd": 0.004,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.004,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.008,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.004,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.mistral-large-3-675b-instruct|priority",
+   "shape": "priority",
+   "expected_usd": 0.01406,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.01406,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.008,
+     "error_pct": -43.1
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.01406,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.mistral-small-2402-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.016,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.016,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.016,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.016,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.016,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "mistral.mistral-small-2402-v1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.008,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.008,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.016,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.008,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.mixtral-8x7b-instruct-v0:1|plain",
+   "shape": "plain",
+   "expected_usd": 0.0059,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0059,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0059,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0059,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0059,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "mistral.pixtral-large-2502-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.032,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.032,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.032,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.032,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.032,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "mistral.voxtral-mini-3b-2507|plain",
+   "shape": "plain",
+   "expected_usd": 0.00048,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00048,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.00048,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00048,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00048,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "mistral.voxtral-mini-3b-2507|batch",
+   "shape": "batch",
+   "expected_usd": 0.00024,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00024,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00048,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00024,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.voxtral-mini-3b-2507|flex",
+   "shape": "flex",
+   "expected_usd": 0.00024,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00024,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00048,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00024,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.voxtral-mini-3b-2507|priority",
+   "shape": "priority",
+   "expected_usd": 0.00084,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00084,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00048,
+     "error_pct": -42.86
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00084,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.voxtral-small-24b-2507|plain",
+   "shape": "plain",
+   "expected_usd": 0.0016,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0016,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0016,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0016,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0016,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "mistral.voxtral-small-24b-2507|batch",
+   "shape": "batch",
+   "expected_usd": 0.0008,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0008,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0016,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0008,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.voxtral-small-24b-2507|flex",
+   "shape": "flex",
+   "expected_usd": 0.0008,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0008,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0016,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0008,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "mistral.voxtral-small-24b-2507|priority",
+   "shape": "priority",
+   "expected_usd": 0.00274,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00274,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0016,
+     "error_pct": -41.61
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00274,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "moonshot.kimi-k2-thinking|plain",
+   "shape": "plain",
+   "expected_usd": 0.011,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.011,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='moonshot.kimi-k2-thinking' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.011,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.011,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "moonshot.kimi-k2-thinking|batch",
+   "shape": "batch",
+   "expected_usd": 0.0055,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0055,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='moonshot.kimi-k2-thinking' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0055,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "moonshot.kimi-k2-thinking|flex",
+   "shape": "flex",
+   "expected_usd": 0.0055,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0055,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='moonshot.kimi-k2-thinking' in aws"
+    },
+    "litellm": {
+     "status": "wrong",
+     "usd": 0.011,
+     "error_pct": 100.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "moonshot.kimi-k2-thinking|priority",
+   "shape": "priority",
+   "expected_usd": 0.01926,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.01926,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='moonshot.kimi-k2-thinking' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.01926,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "moonshotai.kimi-k2.5|plain",
+   "shape": "plain",
+   "expected_usd": 0.012,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.012,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='moonshotai.kimi-k2.5' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.012,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.012,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "moonshotai.kimi-k2.5|batch",
+   "shape": "batch",
+   "expected_usd": 0.006,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.006,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='moonshotai.kimi-k2.5' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.006,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "moonshotai.kimi-k2.5|flex",
+   "shape": "flex",
+   "expected_usd": 0.006,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.006,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='moonshotai.kimi-k2.5' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.006,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "moonshotai.kimi-k2.5|priority",
+   "shape": "priority",
+   "expected_usd": 0.021,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.021,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='moonshotai.kimi-k2.5' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.021,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "moonshotai.kimi-k3|plain",
+   "shape": "plain",
+   "expected_usd": 0.066,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.066,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.066,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.066,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.066,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "moonshotai.kimi-k3|cache read",
+   "shape": "cache read",
+   "expected_usd": 0.0792,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0792,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0792,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0792,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "moonshotai.kimi-k3|cache write 30m",
+   "shape": "cache write 30m",
+   "expected_usd": 0.1023,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.1023,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "no 30m/12h cache-write fields"
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "no 30m/12h cache-write fields"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "moonshotai.kimi-k3|batch",
+   "shape": "batch",
+   "expected_usd": 0.033,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.033,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.066,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.033,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "moonshotai.kimi-k3|flex",
+   "shape": "flex",
+   "expected_usd": 0.033,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.033,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.066,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.033,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "moonshotai.kimi-k3|priority",
+   "shape": "priority",
+   "expected_usd": 0.1155,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.1155,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.066,
+     "error_pct": -42.86
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.1155,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "nvidia.nemotron-nano-12b-v2|plain",
+   "shape": "plain",
+   "expected_usd": 0.0032,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0032,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='nvidia.nemotron-nano-12b-v2' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0032,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0032,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "nvidia.nemotron-nano-12b-v2|batch",
+   "shape": "batch",
+   "expected_usd": 0.0016,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0016,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='nvidia.nemotron-nano-12b-v2' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0016,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "nvidia.nemotron-nano-12b-v2|flex",
+   "shape": "flex",
+   "expected_usd": 0.0016,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0016,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='nvidia.nemotron-nano-12b-v2' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0016,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "nvidia.nemotron-nano-12b-v2|priority",
+   "shape": "priority",
+   "expected_usd": 0.0056,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0056,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='nvidia.nemotron-nano-12b-v2' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0056,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "nvidia.nemotron-nano-3-30b|plain",
+   "shape": "plain",
+   "expected_usd": 0.00108,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00108,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.00108,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00108,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00108,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "nvidia.nemotron-nano-3-30b|batch",
+   "shape": "batch",
+   "expected_usd": 0.00054,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00054,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00108,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00054,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "nvidia.nemotron-nano-3-30b|flex",
+   "shape": "flex",
+   "expected_usd": 0.00054,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00054,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00108,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00054,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "nvidia.nemotron-nano-3-30b|priority",
+   "shape": "priority",
+   "expected_usd": 0.00194,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00194,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00108,
+     "error_pct": -44.33
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00194,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "nvidia.nemotron-nano-9b-v2|plain",
+   "shape": "plain",
+   "expected_usd": 0.00106,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00106,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.00106,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00106,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00106,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "nvidia.nemotron-nano-9b-v2|batch",
+   "shape": "batch",
+   "expected_usd": 0.00054,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00054,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00106,
+     "error_pct": 96.3
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00054,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "nvidia.nemotron-nano-9b-v2|flex",
+   "shape": "flex",
+   "expected_usd": 0.00054,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00054,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00106,
+     "error_pct": 96.3
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00054,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "nvidia.nemotron-nano-9b-v2|priority",
+   "shape": "priority",
+   "expected_usd": 0.0019,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0019,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.00106,
+     "error_pct": -44.21
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0019,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "nvidia.nemotron-super-3-120b|plain",
+   "shape": "plain",
+   "expected_usd": 0.0028,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0028,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0028,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0028,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0028,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "nvidia.nemotron-super-3-120b|batch",
+   "shape": "batch",
+   "expected_usd": 0.0014,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0014,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0028,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0014,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "nvidia.nemotron-super-3-120b|flex",
+   "shape": "flex",
+   "expected_usd": 0.0014,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0014,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0028,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0014,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "nvidia.nemotron-super-3-120b|priority",
+   "shape": "priority",
+   "expected_usd": 0.0049,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0049,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0028,
+     "error_pct": -42.86
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0049,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "openai.gpt-oss-120b-1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.0027,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "openai.gpt-oss-120b-1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.00135,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00135,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0027,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00135,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "openai.gpt-oss-120b-1:0|flex",
+   "shape": "flex",
+   "expected_usd": 0.00135,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00135,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0027,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00135,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "openai.gpt-oss-120b-1:0|priority",
+   "shape": "priority",
+   "expected_usd": 0.004725,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.004725,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0027,
+     "error_pct": -42.86
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.004725,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "openai.gpt-oss-20b-1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.0013,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0013,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0013,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0013,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0013,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "openai.gpt-oss-20b-1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.00065,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00065,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0013,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00065,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "openai.gpt-oss-20b-1:0|flex",
+   "shape": "flex",
+   "expected_usd": 0.00065,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00065,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0013,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00065,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "openai.gpt-oss-20b-1:0|priority",
+   "shape": "priority",
+   "expected_usd": 0.002275,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.002275,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0013,
+     "error_pct": -42.86
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.002275,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "openai.gpt-oss-safeguard-120b|plain",
+   "shape": "plain",
+   "expected_usd": 0.0027,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='openai.gpt-oss-safeguard-120b' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "openai.gpt-oss-safeguard-120b|batch",
+   "shape": "batch",
+   "expected_usd": 0.0013,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0013,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='openai.gpt-oss-safeguard-120b' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0013,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "openai.gpt-oss-safeguard-120b|flex",
+   "shape": "flex",
+   "expected_usd": 0.0013,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0013,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='openai.gpt-oss-safeguard-120b' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0013,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "openai.gpt-oss-safeguard-120b|priority",
+   "shape": "priority",
+   "expected_usd": 0.0047,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0047,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='openai.gpt-oss-safeguard-120b' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0047,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "openai.gpt-oss-safeguard-20b|plain",
+   "shape": "plain",
+   "expected_usd": 0.0011,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0011,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='openai.gpt-oss-safeguard-20b' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0011,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0011,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "openai.gpt-oss-safeguard-20b|batch",
+   "shape": "batch",
+   "expected_usd": 0.0005,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0005,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='openai.gpt-oss-safeguard-20b' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0005,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "openai.gpt-oss-safeguard-20b|flex",
+   "shape": "flex",
+   "expected_usd": 0.0005,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0005,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='openai.gpt-oss-safeguard-20b' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0005,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "openai.gpt-oss-safeguard-20b|priority",
+   "shape": "priority",
+   "expected_usd": 0.0019,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0019,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='openai.gpt-oss-safeguard-20b' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0019,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-235b-a22b-2507-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.00396,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00396,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='qwen.qwen3-235b-a22b-2507-v1:0' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00396,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.00396,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-235b-a22b-2507-v1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.00198,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00198,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='qwen.qwen3-235b-a22b-2507-v1:0' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00198,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-235b-a22b-2507-v1:0|flex",
+   "shape": "flex",
+   "expected_usd": 0.00198,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00198,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='qwen.qwen3-235b-a22b-2507-v1:0' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00198,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-235b-a22b-2507-v1:0|priority",
+   "shape": "priority",
+   "expected_usd": 0.00693,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00693,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='qwen.qwen3-235b-a22b-2507-v1:0' in aws"
+    },
+    "litellm": {
+     "status": "wrong",
+     "usd": 0.00396,
+     "error_pct": -42.86
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-32b-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.0027,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-32b-v1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.00135,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00135,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0027,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00135,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-32b-v1:0|flex",
+   "shape": "flex",
+   "expected_usd": 0.00135,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00135,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0027,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00135,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-32b-v1:0|priority",
+   "shape": "priority",
+   "expected_usd": 0.004725,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.004725,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0027,
+     "error_pct": -42.86
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.004725,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-coder-30b-a3b-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.0027,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-coder-30b-a3b-v1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.00135,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00135,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0027,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00135,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-coder-30b-a3b-v1:0|flex",
+   "shape": "flex",
+   "expected_usd": 0.00135,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00135,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0027,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "wrong",
+     "usd": 0.0027,
+     "error_pct": 100.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-coder-30b-a3b-v1:0|priority",
+   "shape": "priority",
+   "expected_usd": 0.004725,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.004725,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0027,
+     "error_pct": -42.86
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.004725,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-coder-480b-a35b-v1:0|plain",
+   "shape": "plain",
+   "expected_usd": 0.0081,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0081,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0081,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0081,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0081,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-coder-480b-a35b-v1:0|batch",
+   "shape": "batch",
+   "expected_usd": 0.00405,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00405,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0081,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00405,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-coder-480b-a35b-v1:0|flex",
+   "shape": "flex",
+   "expected_usd": 0.00405,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00405,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0081,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "wrong",
+     "usd": 0.0081,
+     "error_pct": 100.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-coder-480b-a35b-v1:0|priority",
+   "shape": "priority",
+   "expected_usd": 0.014175,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.014175,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0081,
+     "error_pct": -42.86
+    },
+    "litellm": {
+     "status": "wrong",
+     "usd": 0.0081,
+     "error_pct": -42.86
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-coder-next|plain",
+   "shape": "plain",
+   "expected_usd": 0.0074,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0074,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='qwen.qwen3-coder-next' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0074,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0074,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-coder-next|batch",
+   "shape": "batch",
+   "expected_usd": 0.0037,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0037,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='qwen.qwen3-coder-next' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0037,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-coder-next|flex",
+   "shape": "flex",
+   "expected_usd": 0.0037,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0037,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='qwen.qwen3-coder-next' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0037,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-coder-next|priority",
+   "shape": "priority",
+   "expected_usd": 0.01295,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.01295,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='qwen.qwen3-coder-next' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.01295,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-next-80b-a3b|plain",
+   "shape": "plain",
+   "expected_usd": 0.0038,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0038,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='qwen.qwen3-next-80b-a3b' in aws"
+    },
+    "litellm": {
+     "status": "wrong",
+     "usd": 0.0039,
+     "error_pct": 2.63
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0038,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-next-80b-a3b|batch",
+   "shape": "batch",
+   "expected_usd": 0.0019,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0019,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='qwen.qwen3-next-80b-a3b' in aws"
+    },
+    "litellm": {
+     "status": "wrong",
+     "usd": 0.00195,
+     "error_pct": 2.63
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-next-80b-a3b|flex",
+   "shape": "flex",
+   "expected_usd": 0.0019,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0019,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='qwen.qwen3-next-80b-a3b' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0019,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-next-80b-a3b|priority",
+   "shape": "priority",
+   "expected_usd": 0.0068,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0068,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='qwen.qwen3-next-80b-a3b' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0068,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-vl-235b-a22b|plain",
+   "shape": "plain",
+   "expected_usd": 0.01062,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.01062,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.01062,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.01062,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.01062,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-vl-235b-a22b|batch",
+   "shape": "batch",
+   "expected_usd": 0.00526,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00526,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.01062,
+     "error_pct": 101.9
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00526,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-vl-235b-a22b|flex",
+   "shape": "flex",
+   "expected_usd": 0.00526,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00526,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.01062,
+     "error_pct": 101.9
+    },
+    "litellm": {
+     "status": "wrong",
+     "usd": 0.01062,
+     "error_pct": 101.9
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "qwen.qwen3-vl-235b-a22b|priority",
+   "shape": "priority",
+   "expected_usd": 0.01862,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.01862,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.01062,
+     "error_pct": -42.96
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.01862,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "writer.palmyra-vision-7b|plain",
+   "shape": "plain",
+   "expected_usd": 0.0027,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='writer.palmyra-vision-7b' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0027,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "writer.palmyra-vision-7b|batch",
+   "shape": "batch",
+   "expected_usd": 0.00135,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00135,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='writer.palmyra-vision-7b' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00135,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "writer.palmyra-vision-7b|flex",
+   "shape": "flex",
+   "expected_usd": 0.00135,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00135,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='writer.palmyra-vision-7b' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00135,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "writer.palmyra-vision-7b|priority",
+   "shape": "priority",
+   "expected_usd": 0.004725,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.004725,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='writer.palmyra-vision-7b' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.004725,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "xai.grok-4.6|plain",
+   "shape": "plain",
+   "expected_usd": 0.0352,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0352,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0352,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "'Model xai.grok-4.6 is not implemented.\\n            Double-check your spelling,"
+    }
+   }
+  },
+  {
+   "id": "xai.grok-4.6|cache read",
+   "shape": "cache read",
+   "expected_usd": 0.0572,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0572,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0572,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "xai.grok-4.6|flex",
+   "shape": "flex",
+   "expected_usd": 0.0176,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0176,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0352,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "xai.grok-4.6|priority",
+   "shape": "priority",
+   "expected_usd": 0.0616,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0616,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0352,
+     "error_pct": -42.86
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "xai.grok-4.7|plain",
+   "shape": "plain",
+   "expected_usd": 0.0352,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0352,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0352,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "'Model xai.grok-4.7 is not implemented.\\n            Double-check your spelling,"
+    }
+   }
+  },
+  {
+   "id": "xai.grok-4.7|cache read",
+   "shape": "cache read",
+   "expected_usd": 0.0572,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0572,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "pass",
+     "usd": 0.0572,
+     "error_pct": 0.0
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "xai.grok-4.7|batch",
+   "shape": "batch",
+   "expected_usd": 0.0176,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0176,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0352,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "xai.grok-4.7|flex",
+   "shape": "flex",
+   "expected_usd": 0.0176,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0176,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0352,
+     "error_pct": 100.0
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "xai.grok-4.7|priority",
+   "shape": "priority",
+   "expected_usd": 0.0616,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0616,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "wrong",
+     "usd": 0.0352,
+     "error_pct": -42.86
+    },
+    "litellm": {
+     "status": "unsupported",
+     "why": "model not in model_cost"
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "zai.glm-4.7|plain",
+   "shape": "plain",
+   "expected_usd": 0.0104,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0104,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='zai.glm-4.7' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0104,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0104,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "zai.glm-4.7|batch",
+   "shape": "batch",
+   "expected_usd": 0.0052,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0052,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='zai.glm-4.7' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0052,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "zai.glm-4.7|flex",
+   "shape": "flex",
+   "expected_usd": 0.0052,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0052,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='zai.glm-4.7' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0052,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "zai.glm-4.7|priority",
+   "shape": "priority",
+   "expected_usd": 0.0182,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0182,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='zai.glm-4.7' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0182,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "zai.glm-4.7-flash|plain",
+   "shape": "plain",
+   "expected_usd": 0.0015,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0015,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='zai.glm-4.7-flash' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0015,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0015,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "zai.glm-4.7-flash|batch",
+   "shape": "batch",
+   "expected_usd": 0.00075,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00075,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='zai.glm-4.7-flash' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00075,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "zai.glm-4.7-flash|flex",
+   "shape": "flex",
+   "expected_usd": 0.00075,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.00075,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='zai.glm-4.7-flash' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.00075,
+     "error_pct": 0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "zai.glm-4.7-flash|priority",
+   "shape": "priority",
+   "expected_usd": 0.002625,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.002625,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='zai.glm-4.7-flash' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.002625,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "zai.glm-5|plain",
+   "shape": "plain",
+   "expected_usd": 0.0164,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0164,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='zai.glm-5' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0164,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "pass",
+     "usd": 0.0164,
+     "error_pct": 0.0
+    }
+   }
+  },
+  {
+   "id": "zai.glm-5|batch",
+   "shape": "batch",
+   "expected_usd": 0.0082,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0082,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='zai.glm-5' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0082,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "zai.glm-5|flex",
+   "shape": "flex",
+   "expected_usd": 0.0082,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0082,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='zai.glm-5' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0082,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  },
+  {
+   "id": "zai.glm-5|priority",
+   "shape": "priority",
+   "expected_usd": 0.0287,
+   "libs": {
+    "llm-prices": {
+     "status": "pass",
+     "usd": 0.0287,
+     "error_pct": 0.0
+    },
+    "genai-prices": {
+     "status": "unsupported",
+     "why": "Unable to find model with model_ref='zai.glm-5' in aws"
+    },
+    "litellm": {
+     "status": "pass",
+     "usd": 0.0287,
+     "error_pct": -0.0
+    },
+    "tokencost": {
+     "status": "unsupported",
+     "why": "prices input and output tokens only"
+    }
+   }
+  }
+ ]
+}

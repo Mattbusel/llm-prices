@@ -1,11 +1,15 @@
-<!-- Excerpt of https://developers.openai.com/api/docs/pricing fetched 2026-12-14, kept only for parser tests. -->
-
-
-  
-
+<!-- Excerpt of https://developers.openai.com/api/docs/pricing fetched 2026-12-16, kept only for parser tests. -->
     
 
 Flagship models
+
+
+    
+
+
+Use **Short** for up to 272,000 input tokens. Above that, use **Long** where available. For [GPT‑6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), Long rates apply to the entire request.
+
+    
 
 
   
@@ -55,6 +59,8 @@ Standard
 | gpt-4o | $2.50 | $10.00 | $1.25 |
 | gpt-4o-mini | $0.15 | $0.60 | $0.075 |
 
+
+<a id="background-completion-windows"></a>
       
 
 
@@ -122,8 +128,6 @@ Ultrafast
 | gpt-6.2-sol | $6.00 | $30.00 | $0.30 | $7.50 | $15.00 | $12.00 | $45.00 | $0.60 | $15.00 | $30.00 |
 | gpt-6-astra | $60.00 | $300.00 | $6.00 | $75.00 | $150.00 | $120.00 | $450.00 | $12.00 | $150.00 | $300.00 |
 | gpt-6.1-sol | $12.00 | $60.00 | $0.60 | $15.00 | $30.00 | $24.00 | $90.00 | $1.20 | $30.00 | $60.00 |
-
-Short context: ≤272K input tokens. Long context: >272K input tokens.
 
 
       
@@ -213,14 +217,17 @@ For GPT‑6.3 Astra, GPT‑6.2 Astra, and GPT‑6.2 Sol, these rates apply only 
 
 Regional processing (data residency) adds 10% for models released on or after March 5, 2026. FedRAMP adds 10%. For GPT‑6.3 Astra, the total premium is 10% when both apply. [Private Inference](https://openai.com/business/private-intelligence/) (alpha) adds 40% to standard token rates and uses confidential computing to help protect prompts and responses during processing.
 
-Multimodal models
-
-
-
-
-
-
   
+
+
+
+
+
+
+
+<a id="image-tokens"></a>
+
+Multimodal models
 
     
 
@@ -317,5 +324,13 @@ Fast
 | Codex | gpt-5.3-codex | $3.50 | $28.00 | $0.35 |
 
 Regional processing (data residency) endpoints are charged a 10% uplift for models released on or after March 5, 2026.
+
+
+
+
+
+
+
+<a id="built-in-tools"></a>
 
 Tools

@@ -81,6 +81,7 @@ export const ANTHROPIC_SKIP = ['Claude Mythos 5.2', 'Claude Mythos 5.1', 'Claude
 // Image, audio, TTS, live, music and embedding sections are skipped.
 export const GEMINI_TEXT_MODELS = [
   'gemini-4-carbon',
+  'gemini-4-neon',
   'gemini-4-argon',
   'gemini-4-hydrogen',
   'gemini-3.8-flash',

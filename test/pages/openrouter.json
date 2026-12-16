@@ -2,6 +2,95 @@
  "note": "Excerpt of https://openrouter.ai/api/v1/models, kept only for parser tests.",
  "data": [
   {
+   "id": "google/lyria-4",
+   "canonical_slug": "google/lyria-4-20261215",
+   "name": "Google: Lyria 4",
+   "architecture": {
+    "output_modalities": [
+     "text",
+     "audio"
+    ]
+   },
+   "pricing": {
+    "prompt": "0",
+    "completion": "0",
+    "request": "0.1"
+   }
+  },
+  {
+   "id": "juice/juice-1",
+   "canonical_slug": "juice/juice-1-20261215",
+   "name": "MagicPath: Juice 1",
+   "architecture": {
+    "output_modalities": [
+     "text"
+    ]
+   },
+   "pricing": {
+    "prompt": "0.000004",
+    "completion": "0.000022"
+   }
+  },
+  {
+   "id": "qwen/qwen3.8-flash-next",
+   "canonical_slug": "qwen/qwen3.8-flash-next-20260826",
+   "name": "Qwen: Qwen3.8 Flash Next",
+   "architecture": {
+    "output_modalities": [
+     "text"
+    ]
+   },
+   "pricing": {
+    "prompt": "0.00000015",
+    "completion": "0.0000005",
+    "input_cache_read": "0.00000003"
+   }
+  },
+  {
+   "id": "scaledown/toolcall-fast:free",
+   "canonical_slug": "scaledown/toolcall-fast-20261215",
+   "name": "ScaleDown: Toolcall Fast (free)",
+   "architecture": {
+    "output_modalities": [
+     "text"
+    ]
+   },
+   "pricing": {
+    "prompt": "0",
+    "completion": "0"
+   }
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash-1214",
+   "canonical_slug": "deepseek/deepseek-v4.1-flash-20261214",
+   "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+   "architecture": {
+    "output_modalities": [
+     "text"
+    ]
+   },
+   "pricing": {
+    "prompt": "0.000000036",
+    "completion": "0.0000005",
+    "input_cache_read": "0.00000001"
+   }
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+   "canonical_slug": "deepseek/deepseek-v4.1-flash-20261214",
+   "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
+   "architecture": {
+    "output_modalities": [
+     "text"
+    ]
+   },
+   "pricing": {
+    "prompt": "0.00000005",
+    "completion": "0.0000002",
+    "input_cache_read": "0.000000002"
+   }
+  },
+  {
    "id": "openai/gpt-6.3-astra",
    "canonical_slug": "openai/gpt-6.3-astra-20261211",
    "name": "OpenAI: GPT-6.3 Astra",
@@ -71,17 +160,18 @@
    }
   },
   {
-   "id": "meta/muse-ember-1.1:free",
+   "id": "meta/muse-ember-1.1",
    "canonical_slug": "meta/muse-ember-1.1-20261208",
-   "name": "Meta: Muse Ember 1.1 (free)",
+   "name": "Meta: Muse Ember 1.1",
    "architecture": {
     "output_modalities": [
      "text"
     ]
    },
    "pricing": {
-    "prompt": "0",
-    "completion": "0"
+    "prompt": "0.00000007",
+    "completion": "0.00000035",
+    "input_cache_read": "0.000000002"
    }
   },
   {
@@ -290,7 +380,7 @@
     ]
    },
    "pricing": {
-    "prompt": "0.00000023",
+    "prompt": "0.00000021",
     "completion": "0.0000081",
     "input_cache_read": "0.00000018"
    }
@@ -350,9 +440,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.00000001",
-    "completion": "0.00000004",
-    "input_cache_read": "0.000000001"
+    "prompt": "0.00000003",
+    "completion": "0.00000012",
+    "input_cache_read": "0.000000003"
    }
   },
   {
@@ -864,8 +954,8 @@
     ]
    },
    "pricing": {
-    "prompt": "0.0000003",
-    "completion": "0.000001",
+    "prompt": "0.00000015",
+    "completion": "0.0000005",
     "input_cache_read": "0.00000003"
    }
   },
@@ -917,9 +1007,7 @@
    "pricing": {
     "prompt": "0.0000001",
     "completion": "0.0000005",
-    "web_search": "0.0025",
-    "input_cache_read": "0.000000004",
-    "input_cache_write": "0.000000125"
+    "input_cache_read": "0.000000004"
    }
   },
   {
@@ -1267,7 +1355,7 @@
     ]
    },
    "pricing": {
-    "prompt": "0.00000023",
+    "prompt": "0.00000021",
     "completion": "0.0000081",
     "input_cache_read": "0.00000018"
    }
@@ -1297,9 +1385,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.00000015",
-    "completion": "0.0000006",
-    "input_cache_read": "0.000000015",
+    "prompt": "0.000000075",
+    "completion": "0.0000003",
+    "input_cache_read": "0.0000000075",
     "overrides": [
      {
       "utc_start": 1500,
@@ -1328,90 +1416,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.0000003",
-    "completion": "0.0000012",
-    "input_cache_read": "0.000000006",
-    "overrides": [
-     {
-      "utc_days": [
-       "saturday",
-       "sunday"
-      ],
-      "prompt": "0.00000015",
-      "completion": "0.0000006",
-      "input_cache_read": "0.000000003"
-     },
-     {
-      "utc_days": [
-       "monday",
-       "tuesday",
-       "wednesday",
-       "thursday",
-       "friday"
-      ],
-      "utc_start": 0,
-      "utc_end": 100,
-      "prompt": "0.00000015",
-      "completion": "0.0000006",
-      "input_cache_read": "0.000000003"
-     },
-     {
-      "utc_days": [
-       "monday",
-       "tuesday",
-       "wednesday",
-       "thursday",
-       "friday"
-      ],
-      "utc_start": 100,
-      "utc_end": 400,
-      "prompt": "0.0000003",
-      "completion": "0.0000012",
-      "input_cache_read": "0.000000006"
-     },
-     {
-      "utc_days": [
-       "monday",
-       "tuesday",
-       "wednesday",
-       "thursday",
-       "friday"
-      ],
-      "utc_start": 400,
-      "utc_end": 600,
-      "prompt": "0.00000015",
-      "completion": "0.0000006",
-      "input_cache_read": "0.000000003"
-     },
-     {
-      "utc_days": [
-       "monday",
-       "tuesday",
-       "wednesday",
-       "thursday",
-       "friday"
-      ],
-      "utc_start": 600,
-      "utc_end": 1000,
-      "prompt": "0.0000003",
-      "completion": "0.0000012",
-      "input_cache_read": "0.000000006"
-     },
-     {
-      "utc_days": [
-       "monday",
-       "tuesday",
-       "wednesday",
-       "thursday",
-       "friday"
-      ],
-      "utc_start": 1000,
-      "utc_end": 0,
-      "prompt": "0.00000015",
-      "completion": "0.0000006",
-      "input_cache_read": "0.000000003"
-     }
-    ]
+    "prompt": "0.000000045",
+    "completion": "0.00000025",
+    "input_cache_read": "0.0000000025"
    }
   },
   {
@@ -1469,9 +1476,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.00000025",
+    "prompt": "0.0000003",
     "completion": "0.000001",
-    "input_cache_read": "0.00000005"
+    "input_cache_read": "0.00000004"
    }
   },
   {
@@ -1764,9 +1771,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.0000003",
-    "completion": "0.0000009",
-    "input_cache_read": "0.00000006"
+    "prompt": "0.000000075",
+    "completion": "0.000000225",
+    "input_cache_read": "0.000000015"
    }
   },
   {
@@ -2405,9 +2412,90 @@
     ]
    },
    "pricing": {
-    "prompt": "0.00000054912",
-    "completion": "0.00000164736",
-    "input_cache_read": "0.000000017472"
+    "prompt": "0.00000066",
+    "completion": "0.00000198",
+    "input_cache_read": "0.000000022",
+    "overrides": [
+     {
+      "utc_days": [
+       "saturday",
+       "sunday"
+      ],
+      "prompt": "0.00000066",
+      "completion": "0.00000198",
+      "input_cache_read": "0.000000022"
+     },
+     {
+      "utc_days": [
+       "monday",
+       "tuesday",
+       "wednesday",
+       "thursday",
+       "friday"
+      ],
+      "utc_start": 0,
+      "utc_end": 100,
+      "prompt": "0.00000066",
+      "completion": "0.00000198",
+      "input_cache_read": "0.000000022"
+     },
+     {
+      "utc_days": [
+       "monday",
+       "tuesday",
+       "wednesday",
+       "thursday",
+       "friday"
+      ],
+      "utc_start": 100,
+      "utc_end": 400,
+      "prompt": "0.00000132",
+      "completion": "0.00000396",
+      "input_cache_read": "0.000000044"
+     },
+     {
+      "utc_days": [
+       "monday",
+       "tuesday",
+       "wednesday",
+       "thursday",
+       "friday"
+      ],
+      "utc_start": 400,
+      "utc_end": 600,
+      "prompt": "0.00000066",
+      "completion": "0.00000198",
+      "input_cache_read": "0.000000022"
+     },
+     {
+      "utc_days": [
+       "monday",
+       "tuesday",
+       "wednesday",
+       "thursday",
+       "friday"
+      ],
+      "utc_start": 600,
+      "utc_end": 1000,
+      "prompt": "0.00000132",
+      "completion": "0.00000396",
+      "input_cache_read": "0.000000044"
+     },
+     {
+      "utc_days": [
+       "monday",
+       "tuesday",
+       "wednesday",
+       "thursday",
+       "friday"
+      ],
+      "utc_start": 1000,
+      "utc_end": 0,
+      "prompt": "0.00000066",
+      "completion": "0.00000198",
+      "input_cache_read": "0.000000022"
+     }
+    ]
    }
   },
   {
@@ -2420,9 +2508,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.000000026",
-    "completion": "0.00000026",
-    "input_cache_read": "0.0000000013"
+    "prompt": "0.000000036",
+    "completion": "0.0000005",
+    "input_cache_read": "0.00000001"
    }
   },
   {
@@ -2508,6 +2596,7 @@
    "pricing": {
     "prompt": "0.000002",
     "completion": "0.00001",
+    "web_search": "0.01",
     "input_cache_read": "0.0000001",
     "input_cache_write": "0.0000025",
     "overrides": [
@@ -2533,6 +2622,7 @@
    "pricing": {
     "prompt": "0.000001",
     "completion": "0.000005",
+    "web_search": "0.01",
     "input_cache_read": "0.00000005",
     "input_cache_write": "0.00000125",
     "overrides": [
@@ -2558,6 +2648,7 @@
    "pricing": {
     "prompt": "0.0000001",
     "completion": "0.0000005",
+    "web_search": "0.01",
     "input_cache_read": "0.00000001",
     "input_cache_write": "0.000000125",
     "overrides": [
@@ -2612,21 +2703,6 @@
    }
   },
   {
-   "id": "inclusionai/ling-3.0-flash-vl",
-   "canonical_slug": "inclusionai/ling-3.0-flash-vl-20260910",
-   "name": "inclusionAI: Ling 3.0 Flash VL",
-   "architecture": {
-    "output_modalities": [
-     "text"
-    ]
-   },
-   "pricing": {
-    "prompt": "0.00000006",
-    "completion": "0.00000018",
-    "input_cache_read": "0.000000012"
-   }
-  },
-  {
    "id": "deepseek/deepseek-v4.1-flash",
    "canonical_slug": "deepseek/deepseek-v4.1-flash-20260910",
    "name": "DeepSeek: DeepSeek V4.1 Flash",
@@ -2636,9 +2712,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.0000000498",
-    "completion": "0.0000001992",
-    "input_cache_read": "0.000000000996"
+    "prompt": "0.00000005",
+    "completion": "0.00000048",
+    "input_cache_read": "0.000000018"
    }
   },
   {
@@ -2924,9 +3000,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.0000000356",
-    "completion": "0.0000000815",
-    "input_cache_read": "0.00000003"
+    "prompt": "0.000000074",
+    "completion": "0.00000024",
+    "input_cache_read": "0.00000002"
    }
   },
   {
@@ -3074,9 +3150,23 @@
     ]
    },
    "pricing": {
-    "prompt": "0.0000012",
-    "completion": "0.000004",
-    "input_cache_read": "0.00000022"
+    "prompt": "0.0000014",
+    "completion": "0.0000044",
+    "input_cache_read": "0.00000026"
+   }
+  },
+  {
+   "id": "~z-ai/glm-latest:free",
+   "canonical_slug": "~z-ai/glm-latest",
+   "name": "Z.ai: GLM Latest (free)",
+   "architecture": {
+    "output_modalities": [
+     "text"
+    ]
+   },
+   "pricing": {
+    "prompt": "0",
+    "completion": "0"
    }
   },
   {
@@ -3124,6 +3214,20 @@
    }
   },
   {
+   "id": "z-ai/glm-5.3:free",
+   "canonical_slug": "z-ai/glm-5.3-20260816",
+   "name": "Z.ai: GLM 5.3 (free)",
+   "architecture": {
+    "output_modalities": [
+     "text"
+    ]
+   },
+   "pricing": {
+    "prompt": "0",
+    "completion": "0"
+   }
+  },
+  {
    "id": "qwen/qwen3.8-27b",
    "canonical_slug": "qwen/qwen3.8-27b-20260814",
    "name": "Qwen: Qwen3.8 27B",
@@ -3133,9 +3237,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.00000045",
-    "completion": "0.000003",
-    "input_cache_read": "0.0000001"
+    "prompt": "0.000000035",
+    "completion": "0.0000015",
+    "input_cache_read": "0.0000000175"
    }
   },
   {
@@ -3249,9 +3353,90 @@
     ]
    },
    "pricing": {
-    "prompt": "0.00000055",
-    "completion": "0.000002",
-    "input_cache_read": "0.0000003"
+    "prompt": "0.00000066",
+    "completion": "0.00000198",
+    "input_cache_read": "0.000000022",
+    "overrides": [
+     {
+      "utc_days": [
+       "saturday",
+       "sunday"
+      ],
+      "prompt": "0.00000066",
+      "completion": "0.00000198",
+      "input_cache_read": "0.000000022"
+     },
+     {
+      "utc_days": [
+       "monday",
+       "tuesday",
+       "wednesday",
+       "thursday",
+       "friday"
+      ],
+      "utc_start": 0,
+      "utc_end": 100,
+      "prompt": "0.00000066",
+      "completion": "0.00000198",
+      "input_cache_read": "0.000000022"
+     },
+     {
+      "utc_days": [
+       "monday",
+       "tuesday",
+       "wednesday",
+       "thursday",
+       "friday"
+      ],
+      "utc_start": 100,
+      "utc_end": 400,
+      "prompt": "0.00000132",
+      "completion": "0.00000396",
+      "input_cache_read": "0.000000044"
+     },
+     {
+      "utc_days": [
+       "monday",
+       "tuesday",
+       "wednesday",
+       "thursday",
+       "friday"
+      ],
+      "utc_start": 400,
+      "utc_end": 600,
+      "prompt": "0.00000066",
+      "completion": "0.00000198",
+      "input_cache_read": "0.000000022"
+     },
+     {
+      "utc_days": [
+       "monday",
+       "tuesday",
+       "wednesday",
+       "thursday",
+       "friday"
+      ],
+      "utc_start": 600,
+      "utc_end": 1000,
+      "prompt": "0.00000132",
+      "completion": "0.00000396",
+      "input_cache_read": "0.000000044"
+     },
+     {
+      "utc_days": [
+       "monday",
+       "tuesday",
+       "wednesday",
+       "thursday",
+       "friday"
+      ],
+      "utc_start": 1000,
+      "utc_end": 0,
+      "prompt": "0.00000066",
+      "completion": "0.00000198",
+      "input_cache_read": "0.000000022"
+     }
+    ]
    }
   },
   {
@@ -3312,9 +3497,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.00000002",
-    "completion": "0.00000009",
-    "input_cache_read": "0.000000005"
+    "prompt": "0.00000003",
+    "completion": "0.00000015",
+    "input_cache_read": "0.000000006"
    }
   },
   {
@@ -3418,9 +3603,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.0000000458",
-    "completion": "0.00000027",
-    "input_cache_read": "0.000000035"
+    "prompt": "0.00000006",
+    "completion": "0.00000018",
+    "input_cache_read": "0.000000015"
    }
   },
   {
@@ -3674,9 +3859,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.0000015",
-    "completion": "0.0000075",
-    "input_cache_read": "0.00000015"
+    "prompt": "0.000000192",
+    "completion": "0.0000159",
+    "input_cache_read": "0.000000182"
    }
   },
   {
@@ -3980,18 +4165,18 @@
     ]
    },
    "pricing": {
-    "prompt": "0.0000055",
-    "completion": "0.000033",
+    "prompt": "0.000005",
+    "completion": "0.00003",
     "web_search": "0.01",
-    "input_cache_read": "0.00000055",
-    "input_cache_write": "0.000006875",
+    "input_cache_read": "0.0000005",
+    "input_cache_write": "0.00000625",
     "overrides": [
      {
       "min_prompt_tokens": 272000,
-      "prompt": "0.000011",
-      "completion": "0.0000495",
-      "input_cache_read": "0.0000011",
-      "input_cache_write": "0.00001375"
+      "prompt": "0.00001",
+      "completion": "0.000045",
+      "input_cache_read": "0.000001",
+      "input_cache_write": "0.0000125"
      }
     ]
    }
@@ -4058,15 +4243,14 @@
    "pricing": {
     "prompt": "0.000002",
     "completion": "0.000006",
+    "web_search": "0.005",
     "input_cache_read": "0.0000005",
-    "input_cache_write": "0",
     "overrides": [
      {
       "min_prompt_tokens": 200000,
       "prompt": "0.000004",
       "completion": "0.000012",
-      "input_cache_read": "0.000001",
-      "input_cache_write": "0"
+      "input_cache_read": "0.000001"
      }
     ]
    }
@@ -4331,9 +4515,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.0000003",
-    "completion": "0.0000012",
-    "input_cache_read": "0.00000006"
+    "prompt": "0.0000005",
+    "completion": "0.0000022",
+    "input_cache_read": "0.0000001"
    }
   },
   {
@@ -4360,17 +4544,17 @@
     ]
    },
    "pricing": {
-    "prompt": "0.0000002208",
-    "completion": "0.0000008808",
-    "input_cache_read": "0.0000000448",
-    "input_cache_write": "0.0000002752",
+    "prompt": "0.00000032",
+    "completion": "0.00000128",
+    "input_cache_read": "0.000000064",
+    "input_cache_write": "0.0000004",
     "overrides": [
      {
       "min_prompt_tokens": 256000,
-      "prompt": "0.0000006608",
-      "completion": "0.0000026408",
-      "input_cache_read": "0.0000001328",
-      "input_cache_write": "0.0000008256"
+      "prompt": "0.00000096",
+      "completion": "0.00000384",
+      "input_cache_read": "0.000000192",
+      "input_cache_write": "0.0000012"
      }
     ]
    }
@@ -4728,6 +4912,7 @@
    "pricing": {
     "prompt": "0.00000075",
     "completion": "0.0000045",
+    "web_search": "0.01",
     "input_cache_read": "0.000000075"
    }
   },
@@ -4998,8 +5183,8 @@
     ]
    },
    "pricing": {
-    "prompt": "0.00000089",
-    "completion": "0.0000015069",
+    "prompt": "0.00000079613",
+    "completion": "0.0000015594",
     "input_cache_read": "0.0000002"
    }
   },
@@ -5145,9 +5330,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.0000000675",
-    "completion": "0.0000002025",
-    "input_cache_read": "0.00000003375"
+    "prompt": "0.00000009",
+    "completion": "0.00000027",
+    "input_cache_read": "0.000000045"
    }
   },
   {
@@ -5320,7 +5505,8 @@
    },
    "pricing": {
     "prompt": "0",
-    "completion": "0"
+    "completion": "0",
+    "request": "0.08"
    }
   },
   {
@@ -5335,7 +5521,8 @@
    },
    "pricing": {
     "prompt": "0",
-    "completion": "0"
+    "completion": "0",
+    "request": "0.04"
    }
   },
   {
@@ -5686,9 +5873,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.00000014",
-    "completion": "0.000001",
-    "input_cache_read": "0.00000005"
+    "prompt": "0.000000065",
+    "completion": "0.00000075",
+    "input_cache_read": "0.0000000325"
    }
   },
   {
@@ -6122,9 +6309,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.0000006",
-    "completion": "0.0000022",
-    "input_cache_read": "0.00000011"
+    "prompt": "0.0000004",
+    "completion": "0.00000175",
+    "input_cache_read": "0.00000008"
    }
   },
   {
@@ -6762,9 +6949,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.0000002",
-    "completion": "0.00000088",
-    "input_cache_read": "0.00000011"
+    "prompt": "0.00000021",
+    "completion": "0.0000019",
+    "input_cache_read": "0.0000001"
    }
   },
   {
@@ -6823,8 +7010,9 @@
     ]
    },
    "pricing": {
-    "prompt": "0.00000009",
-    "completion": "0.0000011"
+    "prompt": "0.0000001",
+    "completion": "0.0000011",
+    "input_cache_read": "0.00000007"
    }
   },
   {
@@ -7737,8 +7925,8 @@
     ]
    },
    "pricing": {
-    "prompt": "0.00000032",
-    "completion": "0.00000089"
+    "prompt": "0.0000002574",
+    "completion": "0.0000010287"
    }
   },
   {

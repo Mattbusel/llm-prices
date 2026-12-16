@@ -10,6 +10,20 @@ The `v1` tag moves to every 1.x release.
 
 - Docs: new project site at https://mattbusel.github.io/llm-prices/ ("A hardcoded LLM price is a bug on a timer."), with install box, linked proof numbers and structured data; new social preview card.
 
+## [1.12.1] - 2026-12-16
+
+- Packages 1.12.1 and Go `go/v0.5.1`: the 2026-12-16 table (see the package changelogs).
+- Parsers: OpenRouter keeps `input_cache_write` / `input_cache_write_1h` where the upstream's
+  cache lifetime is documented, and reads `utc_days` overrides as peak and off-peak prices;
+  Bedrock reads cache-write meters by lifetime; Gemini reads the page's new HTML tables (and keeps
+  the new invite-only Contributor tier out of Priority) and reports new text models it does not
+  price instead of skipping them; OpenAI reads the reworded short/long context sentence. The
+  Gemini and OpenAI changes are why the 2026-12-16 refresh failed for those two providers.
+- bench/billing: `sweep.py` builds scenarios for every OpenRouter model from OpenRouter's price
+  list and for Bedrock models from AWS's offer file (964 scenarios with the hand-built 26), and
+  `--yours` adds your own cost code as a column (a Python function, or any program that reads
+  scenarios as JSON on stdin).
+
 ## [1.12.0] - 2026-12-16
 
 - Packages 1.12.0 and Go module `go/v0.5.0` (`Usage.CacheWrite30m`, `Usage.CacheWrite12h`):

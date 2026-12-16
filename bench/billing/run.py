@@ -30,7 +30,7 @@ def prompt_total(u):
 # ---------------------------------------------------------------- llm-prices
 def run_llm_prices(s):
     import llm_prices as L
-    p = L.lookup(s["model"])
+    p = L.lookup_provider(s["provider"], s["model"]) if s["provider"] in ("openrouter", "bedrock") else L.lookup(s["model"])
     if p is None:
         raise Unsupported("model not in table")
     u, ctx = s["usage"], s.get("context", {})
@@ -62,7 +62,11 @@ def run_genai(s):
     pc = {}
     if ctx.get("batch"):
         pc["processing"] = "batch"
-    if ctx.get("tier"):
+    when = None
+    if ctx.get("when"):
+        from datetime import datetime
+        when = datetime.fromisoformat(ctx["when"].replace("Z", "+00:00"))
+    if ctx.get("tier") and ctx["tier"] != "offpeak":
         pc["speed" if (s["provider"] == "anthropic" and ctx["tier"] == "fast") else "service_tier"] = ctx["tier"]
     w = (u.get("cache_write_5m", 0) + u.get("cache_write_1h", 0)) or None
     usage = Usage(input_tokens=prompt_total(u), output_tokens=u.get("output", 0),
@@ -70,7 +74,8 @@ def run_genai(s):
                   cache_write_5m_tokens=u.get("cache_write_5m") or None,
                   cache_write_1h_tokens=u.get("cache_write_1h") or None)
     try:
-        r = calc_price(usage, s["model"], provider_id=s["provider"], price_context=pc or None)
+        r = calc_price(usage, s["model"], provider_id={"bedrock": "aws"}.get(s["provider"], s["provider"]),
+                       price_context=pc or None, genai_request_timestamp=when)
     except LookupError as e:
         raise Unsupported(str(e)[:80])
     return float(r.total_price)
@@ -80,7 +85,12 @@ def run_genai(s):
 def _litellm_model(s):
     import litellm
     m = s["model"]
-    cands = [m, f"{s['provider'] if s['provider'] != 'google' else 'gemini'}/{m}", m.replace("-5-5", "-5.5")]
+    if s["provider"] == "openrouter":
+        cands = [f"openrouter/{m}"]
+    elif s["provider"] == "bedrock":
+        cands = [m, f"bedrock/{m}"]
+    else:
+        cands = [m, f"{s['provider'] if s['provider'] != 'google' else 'gemini'}/{m}", m.replace("-5-5", "-5.5")]
     for c in cands:
         if c in litellm.model_cost:
             return c
@@ -93,6 +103,8 @@ def run_litellm(s):
     u, ctx = s["usage"], s.get("context", {})
     if u.get("cache_write_30m") or u.get("cache_write_12h"):
         raise Unsupported("no 30m/12h cache-write fields")
+    if ctx.get("tier") == "offpeak":
+        raise Unsupported("no time-of-day pricing")
     model = _litellm_model(s)
     w5, w1 = u.get("cache_write_5m", 0), u.get("cache_write_1h", 0)
     details = {"cached_tokens": u.get("cache_read", 0)}
@@ -129,7 +141,7 @@ def run_tokencost(s):
     u, ctx = s["usage"], s.get("context", {})
     if ctx or any(u.get(k) for k in ("cache_read",) + CACHE_KEYS):
         raise Unsupported("prices input and output tokens only")
-    m = s["model"]
+    m = f"openrouter/{s['model']}" if s["provider"] == "openrouter" else s["model"]
     try:
         return float(tokencost.calculate_cost_by_tokens(u["input"], m, "input")
                      + tokencost.calculate_cost_by_tokens(u["output"], m, "output"))
@@ -138,6 +150,50 @@ def run_tokencost(s):
 
 
 LIBS = {"llm-prices": run_llm_prices, "genai-prices": run_genai, "litellm": run_litellm, "tokencost": run_tokencost}
+
+
+# ---------------------------------------------------------------- your cost code
+def add_yours(spec, scenarios):
+    """Register your own cost code as the "yours" column.
+
+    spec is either
+      path/to/file.py:function   called as function(scenario) for each scenario, or
+      cmd:<command>              run once; gets every scenario as a JSON array on stdin and must
+                                 print a JSON array of the same length on stdout
+    A scenario is {"provider", "model", "usage": {"input", "output", "cache_read",
+    "cache_write_5m" | "_1h" | "_30m" | "_12h"}, "context": {"batch", "tier", "geo", "when"}}.
+    Return the total cost in USD, or None/null when your code cannot price that request.
+    """
+    public = lambda s: {k: s[k] for k in ("id", "provider", "model", "shape", "usage", "context") if k in s}
+    if spec.startswith("cmd:"):
+        import subprocess
+        payload = json.dumps([public(s) for s in scenarios])
+        r = subprocess.run(spec[4:], input=payload, capture_output=True, text=True, shell=True, timeout=600)
+        if r.returncode != 0:
+            raise SystemExit(f"--yours command failed ({r.returncode}): {r.stderr.strip()[:500]}")
+        answers = json.loads(r.stdout)
+        if len(answers) != len(scenarios):
+            raise SystemExit(f"--yours command returned {len(answers)} answers for {len(scenarios)} scenarios")
+        table = {s["id"]: v for s, v in zip(scenarios, answers)}
+        call = lambda s: table[s["id"]]
+    else:
+        import importlib.util
+        path, _, fn = spec.rpartition(":")
+        if not path or not fn:
+            raise SystemExit("--yours takes path/to/file.py:function or cmd:<command>")
+        mod_spec = importlib.util.spec_from_file_location("your_cost_code", path)
+        mod = importlib.util.module_from_spec(mod_spec)
+        mod_spec.loader.exec_module(mod)
+        f = getattr(mod, fn)
+        call = lambda s: f(public(s))
+
+    def run_yours(s):
+        v = call(s)
+        if v is None:
+            raise Unsupported("your code returned no price")
+        return float(v)
+
+    LIBS["yours"] = run_yours
 
 
 def version(dist):
@@ -173,9 +229,12 @@ def main():
     ap.add_argument("--out", default=os.path.join(HERE, "results.json"))
     ap.add_argument("--libs", default=",".join(LIBS))
     ap.add_argument("--no-refresh", action="store_true", help="use each library's bundled table as installed")
+    ap.add_argument("--yours", help="your cost code as a 5th column: file.py:function or cmd:<command> (see add_yours)")
     a = ap.parse_args()
     suite = json.load(open(os.path.join(HERE, "scenarios.json"), encoding="utf-8"))
-    libs = [l for l in a.libs.split(",") if l in LIBS]
+    if a.yours:
+        add_yours(a.yours, suite["scenarios"])
+    libs = [l for l in a.libs.split(",") if l in LIBS] + (["yours"] if a.yours else [])
     notes = {} if a.no_refresh else refresh(libs)
     rows, summary = [], {}
     for lib in libs:

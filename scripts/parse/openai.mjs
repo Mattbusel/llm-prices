@@ -116,7 +116,16 @@ export function parseOpenAI(md, checked) {
     'Finetuning',
     'Fine-tuning',
   ];
-  const thr = md.match(/Short context:\s*≤\s*([0-9]+)K input tokens/);
+  // Up to 2026-12-15: "Short context: ≤272K input tokens. Long context: >272K input tokens."
+  // From 2026-12-16: "Use **Short** for up to 272,000 input tokens. Above that, use **Long** ..."
+  let thr = md.match(/Short context:\s*≤\s*([0-9]+)K input tokens/);
+  if (!thr) {
+    const t = md.match(/Use \**Short\** for up to ([0-9][0-9,]*) input tokens/);
+    if (t) {
+      const n = Number(t[1].replace(/,/g, ''));
+      if (n % 1000 === 0) thr = [t[0], String(n / 1000)];
+    }
+  }
   if (!thr) throw new ParseError('openai: short/long context threshold sentence not found');
   const threshold = Number(thr[1]) * 1000;
   // "... Ultrafast costs 3 times the Standard rate through February 28, 2027, and 6 times the

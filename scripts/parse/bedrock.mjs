@@ -33,7 +33,12 @@ function meter(usagetype, feature) {
   if (/audio|image|video|speech/.test(u)) return null;
   let kind = null;
   if (/cache-read/.test(u)) kind = 'cache_read';
-  else if (/cache-write/.test(u)) return null;
+  else if (/cache-write/.test(u)) {
+    // "...-cache-write-tokens-30m-standard": the lifetime follows "tokens" (2026-12 meters)
+    const ttl = u.match(/cache-write-tokens?-([0-9]+[mh])(-|$)/);
+    if (!ttl) return null;
+    kind = `cache_write_${ttl[1]}`;
+  }
   else if (/input-tokens?(-count)?(-|$)/.test(u)) kind = 'input';
   else if (/output-tokens?(-count)?(-|$)/.test(u)) kind = 'output';
   if (!kind) return null;
@@ -103,6 +108,11 @@ export function parseBedrock(text, checked) {
         if (g(`${tier}.cache_read`) !== null) other[tier].cache_read = g(`${tier}.cache_read`);
       }
     }
+    const writes = {};
+    for (const k of Object.keys(t)) {
+      const w = k.match(/^standard\.cache_write_([0-9]+[mh])$/);
+      if (w) writes[w[1]] = g(k);
+    }
     rows.push(
       row({
         provider: 'bedrock',
@@ -111,7 +121,7 @@ export function parseBedrock(text, checked) {
         aliases: id.aliases,
         input: g('standard.input'),
         output: g('standard.output'),
-        cache_write: null,
+        cache_write: Object.keys(writes).length ? writes : null,
         cache_read: g('standard.cache_read'),
         batch_input: g('batch.input'),
         batch_output: g('batch.output'),

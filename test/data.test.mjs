@@ -176,7 +176,7 @@ test('openai parser reads both tier heading spellings and the Ultrafast promotio
 });
 
 test('gemini parser reads promos, tiers and the 200k threshold', () => {
-  const { rows } = parseGemini(page('gemini.md'), '2026-10-23');
+  const { rows } = parseGemini(page('gemini-markdoc.md'), '2026-10-23');
   // Argon's promo ended on 2026-12-01: the page lists the full rate and no scheduled change.
   const argon = rows.find((r) => r.model === 'gemini-4-argon');
   assert.deepEqual([argon.input, argon.output, argon.cache_read], [4, 20, 0.2]);
@@ -191,6 +191,56 @@ test('gemini parser reads promos, tiers and the 200k threshold', () => {
   const hydrogen = rows.find((r) => r.model === 'gemini-4-hydrogen');
   assert.equal(hydrogen.name, 'Gemini 4 Hydrogen');
   assert.deepEqual([hydrogen.input, hydrogen.output, hydrogen.cache_read], [1.5, 7.5, 0.075]);
+});
+
+test('gemini parser reads the 2026-12-16 HTML-table page: new models, Contributor tier kept out of Priority', () => {
+  const { rows, unknown } = parseGemini(page('gemini.md'), '2026-12-16');
+  assert.deepEqual(unknown, []);
+  const at = (id) => rows.find((r) => r.model === id);
+  const carbon = at('gemini-4-carbon');
+  assert.deepEqual([carbon.input, carbon.output, carbon.cache_read, carbon.batch_input, carbon.batch_output], [4, 20, 0.2, 2, 10]);
+  assert.deepEqual(carbon.other_tiers.priority, { input: 7.2, output: 36, cache_read: 0.36 });
+  assert.deepEqual(carbon.other_tiers.flex, { input: 2, output: 10, cache_read: 0.1 });
+  const neon = at('gemini-4-neon');
+  assert.deepEqual([neon.input, neon.output, neon.cache_read], [3, 15, 0.15]);
+  assert.equal(neon.name, 'Gemini 4 Neon');
+  // "prompts <= 200k tokens ... prompts > 200k" inside an HTML cell is text, not a tag.
+  const pro = at('gemini-3.1-pro-preview');
+  assert.deepEqual([pro.long_context.threshold_tokens, pro.long_context.input, pro.long_context.output], [200000, 4, 18]);
+  assert.deepEqual([pro.other_tiers.priority.long_context.input, pro.other_tiers.priority.long_context.output], [7.2, 32.4]);
+  assert.equal(at('gemini-3.8-flash').scheduled[0].effective, '2027-01-01');
+  assert.ok(!at('gemini-4-argon'));
+});
+
+test('gemini parser reports a new text model it does not price', () => {
+  const md = page('gemini.md').replace(/gemini-4-neon/g, 'gemini-5-xenon');
+  assert.deepEqual(parseGemini(md, 'X').unknown, ['gemini-5-xenon']);
+});
+
+test('openrouter parser keeps cache writes by documented lifetime and DeepSeek peak/off-peak hours', () => {
+  const { rows } = parseOpenRouter(page('openrouter.json'), '2026-12-16');
+  const at = (id) => rows.find((r) => r.model === id);
+  // anthropic/*: input_cache_write is the 5-minute write, input_cache_write_1h the 1-hour one.
+  assert.deepEqual(at('anthropic/claude-fable-5.2').cache_write, { '5m': 10, '1h': 16 });
+  // openai/*: the 30-minute write; the long-context override carries its own.
+  const astra = at('openai/gpt-6.3-astra');
+  assert.deepEqual(astra.cache_write, { '30m': 10 });
+  assert.deepEqual(astra.long_context.cache_write, { '30m': 20 });
+  // Other vendors: the lifetime is not documented, so not priced, and the note says so.
+  const qwen = rows.find((r) => r.model.startsWith('qwen/') && /input_cache_write price/.test(r.note));
+  assert.ok(qwen && qwen.cache_write === null);
+  // Time-of-day overrides: peak prices on the row, off-peak in other_tiers, windows in the note.
+  const ds = at('deepseek/deepseek-v4-pro-0813');
+  assert.deepEqual([ds.input, ds.output, ds.cache_read], [1.32, 3.96, 0.044]);
+  assert.deepEqual(ds.other_tiers.offpeak, { input: 0.66, output: 1.98, cache_read: 0.022 });
+  assert.match(ds.note, /Monday-Friday 01:00-04:00 UTC; Monday-Friday 06:00-10:00 UTC/);
+});
+
+test('bedrock parser prices 30-minute cache-write meters', () => {
+  const { rows } = parseBedrock(page('bedrock.json'), '2026-12-16');
+  const withWrites = rows.filter((r) => r.cache_write);
+  assert.ok(withWrites.length >= 1);
+  for (const r of withWrites) assert.deepEqual(Object.keys(r.cache_write), ['30m']);
 });
 
 test('deepseek parser reads peak and off-peak', () => {

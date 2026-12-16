@@ -3,6 +3,16 @@
 All notable changes to the `@mattbusel/llm-prices` npm package. Versions follow the Rust
 crate's: price-data-only updates are patch releases, new API is a minor release.
 
+## [1.12.1] - 2026-12-16
+
+### Changed
+- Prices from the 2026-12-16 refresh. OpenRouter rows now carry cache-write prices
+  (anthropic/* 5m and 1h, openai/* 30m, long-context overrides included) and, for models priced
+  by time of day (DeepSeek), the peak-hour price on the row and `other_tiers.offpeak`; before,
+  those rows had no cache-write price and the off-peak price as the only price. Bedrock rows
+  with 30-minute cache-write meters (amazon.ergo-1.0, moonshotai.kimi-k3) carry them. New:
+  `google/gemini-4-neon` and four OpenRouter models; `gemini-4-argon` retired.
+
 ## [1.12.0] - 2026-12-16
 
 ### Added
