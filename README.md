@@ -10,6 +10,16 @@
 pip install llm-prices
 ```
 
+## 26 of 26 request shapes billed to the cent. The next best library: 24.
+
+A price table is half of cost tracking; the other half is the billing rules. We took 26 request shapes production traffic actually sends (cache writes by lifetime, long prompts that cross a tier through cache reads, batch, flex, priority, fast mode, US-only inference), computed each bill from the provider's own page, and priced the same requests with every major library:
+
+| | llm-prices 1.12 | LiteLLM | genai-prices | tokencost |
+|---|---|---|---|---|
+| Requests billed correctly | **26 / 26** | 24 / 26 | 19 / 26 | 4 / 26 |
+
+genai-prices bills Gemini flex at twice the real cost and priority 44% under it, without an error. None of the other three can bill OpenAI's 30-minute and 12-hour cache writes. The suite, every expected bill with the page sentence it comes from, and the losing rows are in [bench/billing](bench/billing): run it, or add the request shape your bills disagree on.
+
 Anthropic · OpenAI · Google Gemini · DeepSeek · every row names its official pricing page and the date it was checked
 
 **Already done.**
