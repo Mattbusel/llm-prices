@@ -6,6 +6,10 @@ repository as a whole. The packages have their own changelogs:
 The Go module is tagged `go/vX.Y.Z` and listed here.
 The `v1` tag moves to every 1.x release.
 
+## Unreleased
+
+- Docs: new project site at https://mattbusel.github.io/llm-prices/ ("A hardcoded LLM price is a bug on a timer."), with install box, linked proof numbers and structured data; new social preview card.
+
 ## [genaicostprocessor 0.3.0] - 2026-12-14
 
 `otel/genaicostprocessor` v0.3.0 (Go module, tag `otel/genaicostprocessor/v0.3.0`) and Go module
