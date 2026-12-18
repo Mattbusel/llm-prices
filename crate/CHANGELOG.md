@@ -3,6 +3,10 @@
 All notable changes to the `llm-prices` crate. Versions follow semver: price-data-only
 updates are patch releases, new API is a minor release.
 
+## [1.12.2] - 2026-12-18
+
+- Estimate per-customer model costs offline with `chargeback`. Convert usage rows into CSV with list prices and a negotiated discount in basis points. Unknown models fail before the program writes the report.
+
 ## [1.12.1] - 2026-12-16
 
 ### Changed
