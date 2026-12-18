@@ -1,0 +1,41 @@
+name: Verify chargeback action
+on:
+  push:
+    paths:
+      - 'actions/chargeback/action.yml'
+      - '.github/workflows/verify-action.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: |
+          printf 'acme openai gpt-4o 1000 200\n' > usage.txt
+          printf 'acme openai missing 1 1\n' > unknown.txt
+      - uses: ./actions/chargeback/
+        id: good
+        with:
+          usage: 'usage.txt'
+          discount_bps: '1000'
+      - name: Verify output
+        env:
+          REPORT: ${{ steps.good.outputs.report }}
+        run: |
+          set -euo pipefail
+          test -s "$REPORT"
+          grep -F '0.004050000' "$REPORT"
+      - uses: ./actions/chargeback/
+        id: bad
+        continue-on-error: true
+        with:
+          usage: 'unknown.txt'
+          discount_bps: '1000'
+      - name: Reject a false pass
+        if: steps.bad.outcome != 'failure'
+        run: exit 1

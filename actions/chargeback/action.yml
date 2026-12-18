@@ -1,0 +1,53 @@
+name: 'LLM cost allocation by customer'
+description: 'Allocate token costs by customer, model and negotiated discount'
+branding:
+  icon: 'dollar-sign'
+  color: 'green'
+inputs:
+  usage:
+    description: 'Space separated account provider model input output rows'
+    required: true
+  discount_bps:
+    description: 'Discount in basis points from 0 to 10000'
+    required: false
+    default: '0'
+outputs:
+  report:
+    description: 'Absolute path to the local CSV file for the next step in this job'
+    value: ${{ steps.run.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - name: LLM cost allocation by customer
+      id: run
+      shell: bash
+      env:
+        USAGE: ${{ inputs.usage }}
+        DISCOUNT_BPS: ${{ inputs.discount_bps }}
+      run: |
+        set -euo pipefail
+        if [[ "$RUNNER_OS" != Linux || "$RUNNER_ARCH" != X64 ]]; then
+          echo "Use a Linux x64 runner with glibc 2.35 or later."
+          exit 2
+        fi
+        dir=$(mktemp -d "$RUNNER_TEMP/chargeback.XXXXXXXX")
+        tool="$dir/chargeback"
+        report="$dir/report.csv"
+        trap 'rm -f -- "$tool"' EXIT
+        curl -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 90 \
+          'https://github.com/Mattbusel/llm-prices/releases/download/chargeback-v1.12.2/chargeback-linux-x64' -o "$tool"
+        printf '%s  %s\n' 'bb429365c1a2a4315fa2f2d1d51224f17ef7faa86880a66cb3987190ba20709f' "$tool" | sha256sum --check --status
+        chmod 700 "$tool"
+        check_file() {
+          local p
+          p=$(realpath -e -- "$1" 2>/dev/null) || { echo "Input file missing"; exit 2; }
+          [[ "$p" == "$GITHUB_WORKSPACE/"* && -f "$p" && -s "$p" ]] || { echo "Expected a nonempty file in the workspace"; exit 2; }
+        }
+        rc=0
+        check_file "$USAGE"
+        "$tool" "$DISCOUNT_BPS" < "$USAGE" > "$report" || rc=$?
+        if (( rc == 0 )); then
+          awk -F, 'NR>1{s+=$7}END{printf "**Estimated cost** · $%.6f across %d groups\n",s,NR-1}' "$report" >> "$GITHUB_STEP_SUMMARY"
+        fi
+        if [[ -s "$report" ]]; then printf 'report=%s\n' "$report" >> "$GITHUB_OUTPUT"; fi
+        exit "$rc"
