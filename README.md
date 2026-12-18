@@ -8,7 +8,9 @@ Turn OpenAI and Anthropic token usage into customer-level cost estimates. Compar
 echo 'acme openai gpt-4o 1000 200' | cargo run --manifest-path crate/Cargo.toml --example chargeback -- 1000
 ```
 
-**Sample result** — The December 16 sample costs $0.004500 at list and $0.004050 after a 10% discount.
+**Sample result**
+
+The December 16 sample costs $0.004500 at list and $0.004050 after a 10% discount.
 
 Pass a uniform discount in basis points (0 to 10000). Each whitespace-delimited line has account, exact provider, exact model, uncached input and output tokens. Use letters, digits and underscores for accounts. Unknown keys fail before CSV output. Use the library for cache, tier and regional pricing. Treat floating-point totals as estimates.
 
