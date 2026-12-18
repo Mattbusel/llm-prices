@@ -1,0 +1,90 @@
+name: Ship chargeback tools
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ship-tool.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ship-chargeback
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'Mattbusel/llm-prices' && github.actor == 'Mattbusel' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      CARGO_PROFILE_RELEASE_LTO: "false"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+      CARGO_PROFILE_RELEASE_STRIP: symbols
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compile, check success and failure cases, stage a standalone executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --manifest-path crate/Cargo.toml --release --example chargeback
+          exe=target/release/examples/chargeback
+          asset=chargeback-linux-x64
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            exe+=.exe
+            asset=chargeback-windows-x64.exe
+          fi
+          echo 'acme openai gpt-4o 1000 200' | "$exe" 1000 > results
+          grep -F '0.004050000' results
+          if echo 'acme openai invalid 1 1' | "$exe" 1000; then exit 1; fi
+          mkdir -p dist
+          cp "$exe" "dist/$asset"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: binary-${{ runner.os }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: binary-*
+          merge-multiple: true
+          path: dist
+      - name: Publish versioned tools without replacing the main release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd dist
+          test -s chargeback-linux-x64
+          test -s chargeback-windows-x64.exe
+          sha256sum * > SHA256SUMS
+          cat SHA256SUMS
+          cat > ../notes.md <<'END_NOTES'
+          Calculate per-customer costs from usage rows. A discount of 1000 basis points takes 10% off list prices. Use account, provider, model, uncached input tokens and output tokens separated by spaces.
+
+          Download the x86-64 executable for your platform and check its hash against SHA256SUMS. On Linux, use `chmod +x chargeback-linux-x64`. Windows binaries are unsigned.
+
+          ```sh
+          ./chargeback-linux-x64 1000 < usage.txt > costs.csv
+          ```
+
+          [Input format and sample](https://github.com/Mattbusel/llm-prices#readme) · [Get hosted rates and price change alerts](https://prices.tensorust.com/?utm_source=chargeback&utm_medium=github_release#pricing)
+          END_NOTES
+          gh release create chargeback-v1.12.2 --target "$GITHUB_SHA" --latest=false --title "LLM chargeback CSV 1.12.2" --notes-file ../notes.md ./*
+          gh release view chargeback-v1.12.2 --json url,assets --jq '{url,files:[.assets[].name]}'
