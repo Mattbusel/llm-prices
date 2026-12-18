@@ -2,6 +2,10 @@
 
 Turn OpenAI and Anthropic token usage into customer-level cost estimates. Compare list prices and negotiated discounts offline with a dated Rust price table.
 
+**Run `chargeback` without Rust** · [Linux x64](https://github.com/Mattbusel/llm-prices/releases/download/chargeback-v1.12.2/chargeback-linux-x64) · [Windows x64, unsigned](https://github.com/Mattbusel/llm-prices/releases/download/chargeback-v1.12.2/chargeback-windows-x64.exe) · [SHA-256](https://github.com/Mattbusel/llm-prices/releases/download/chargeback-v1.12.2/SHA256SUMS)
+
+[GitHub Actions workflow](#github-actions) · [Homebrew and Scoop](#prebuilt-cli) · [Price drift on GitHub Marketplace](https://github.com/marketplace/actions/llm-price-drift-check)
+
 **Try it locally** with stable Rust and Cargo from [the repository](https://github.com/Mattbusel/llm-prices). Run these commands from the repository root.
 
 ```sh
@@ -17,6 +21,63 @@ Pass a uniform discount in basis points (0 to 10000). Each whitespace-delimited 
 Langfuse tracks trace costs. Use this offline export to allocate recorded usage without uploading prompts or operating a tracing server.
 
 [Get live prices and change alerts](https://prices.tensorust.com/?utm_source=llm-prices&utm_campaign=chargeback#pricing)
+
+## GitHub Actions
+
+Write one row per request using an alphanumeric or underscore account ID, provider, model, uncached input count and output count. The table is a snapshot. Unknown models fail the job. A 10% discount is 1000 basis points.
+
+Save [the workflow](https://github.com/Mattbusel/llm-prices/blob/main/examples/chargeback.yml) as `.github/workflows/chargeback.yml` on your default branch. Select **Actions → LLM cost allocation by customer → Run workflow**. The action verifies the Linux x64 executable against a pinned SHA-256 before running it. The CSV includes account IDs and rates. Remove the upload step for sensitive reports. You can read the file in the same job with `${{ steps.check.outputs.report }}`.
+
+```yaml
+name: LLM cost allocation by customer
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  chargeback:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: |
+          printf 'acme openai gpt-4o 1000 200\n' > usage.txt
+      - uses: Mattbusel/llm-prices/actions/chargeback@83ef71dce8c3019ea3b35f4e723ef95a79a928d2
+        id: check
+        with:
+          usage: 'usage.txt'
+          discount_bps: '1000'
+      - name: Save CSV
+        if: always() && steps.check.outputs.report != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: chargeback
+          path: ${{ steps.check.outputs.report }}
+          retention-days: 3
+```
+
+## Prebuilt CLI
+
+Calculate per-customer costs from usage rows. A discount of 1000 basis points takes 10% off list prices. Use account, provider, model, uncached input tokens and output tokens separated by spaces.
+
+Linux x86-64 with Homebrew and glibc 2.35 or later
+
+```sh
+brew install mattbusel/tap/chargeback
+printf 'acme openai gpt-4o 1000 200\n' > usage.txt
+chargeback 1000 < usage.txt > costs.csv
+```
+
+Windows x64 with Scoop
+
+```powershell
+scoop bucket add mattbusel https://github.com/Mattbusel/scoop-bucket
+scoop install mattbusel/chargeback
+```
+
+The last command writes a CSV report in the current directory. For a direct download, verify [the checksum](https://github.com/Mattbusel/llm-prices/releases/download/chargeback-v1.12.2/SHA256SUMS) before running the binary. On Linux, run `chmod +x chargeback-linux-x64` and use `./chargeback-linux-x64` in place of `chargeback`.
+
+[Get hosted rates and price change alerts](https://prices.tensorust.com/?utm_source=chargeback&utm_medium=github_action#pricing)
 
 ## Library and installation
 

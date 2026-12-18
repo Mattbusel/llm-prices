@@ -1,0 +1,25 @@
+name: LLM cost allocation by customer
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  chargeback:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: |
+          printf 'acme openai gpt-4o 1000 200\n' > usage.txt
+      - uses: Mattbusel/llm-prices/actions/chargeback@83ef71dce8c3019ea3b35f4e723ef95a79a928d2
+        id: check
+        with:
+          usage: 'usage.txt'
+          discount_bps: '1000'
+      - name: Save CSV
+        if: always() && steps.check.outputs.report != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: chargeback
+          path: ${{ steps.check.outputs.report }}
+          retention-days: 3
