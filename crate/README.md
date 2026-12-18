@@ -1,4 +1,22 @@
-# llm-prices
+# llm-prices | LLM cost allocation by customer and model
+
+Turn OpenAI and Anthropic token usage into customer-level cost estimates. Compare list prices and negotiated discounts offline with a dated Rust price table.
+
+**Try it locally** with stable Rust and Cargo from [the repository](https://github.com/Mattbusel/llm-prices). Run these commands from the repository root.
+
+```sh
+echo 'acme openai gpt-4o 1000 200' | cargo run --manifest-path crate/Cargo.toml --example chargeback -- 1000
+```
+
+**Sample result** — The December 16 sample costs $0.004500 at list and $0.004050 after a 10% discount.
+
+Pass a uniform discount in basis points (0 to 10000). Each whitespace-delimited line has account, exact provider, exact model, uncached input and output tokens. Use letters, digits and underscores for accounts. Unknown keys fail before CSV output. Use the library for cache, tier and regional pricing. Treat floating-point totals as estimates.
+
+Langfuse tracks trace costs. Use this offline export to allocate recorded usage without uploading prompts or operating a tracing server.
+
+[Get live prices and change alerts](https://prices.tensorust.com/?utm_source=llm-prices&utm_campaign=chargeback#pricing)
+
+## Library and installation
 
 Dated, source-cited LLM API prices in USD per 1M tokens, with a provider-aware model-id lookup
 and cost arithmetic for whole responses (prompt-cache reads and writes, batch, long-context

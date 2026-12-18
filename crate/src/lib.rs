@@ -1,3 +1,9 @@
+//! ## LLM cost allocation by customer and model
+//!
+//! Turn OpenAI and Anthropic token usage into customer-level cost estimates. Compare list prices and negotiated discounts offline with a dated Rust price table.
+//!
+//! [Run the chargeback example](https://github.com/Mattbusel/llm-prices#readme) from a checkout. Pass a uniform discount in basis points (0 to 10000). Each whitespace-delimited line has account, exact provider, exact model, uncached input and output tokens. Use letters, digits and underscores for accounts. Unknown keys fail before CSV output. Use the library for cache, tier and regional pricing. Treat floating-point totals as estimates.
+//!
 //! Dated, source-cited LLM API prices with no required dependencies and no network access.
 //!
 //! The table covers Anthropic, OpenAI, Google Gemini, DeepSeek, Amazon Bedrock and OpenRouter

@@ -3,13 +3,13 @@ name = "llm-prices"
 version = "1.12.1"
 edition = "2021"
 rust-version = "1.70"
-description = "A hardcoded price table is a bug on a timer. Dated, source-cited LLM API prices (Anthropic, OpenAI, Gemini, DeepSeek, Mistral, xAI, Groq, Together, Fireworks, Cohere, Bedrock, OpenRouter, Perplexity) per 1M tokens, exact decimal costs, no required dependencies."
+description = "Turn OpenAI and Anthropic token usage into customer-level cost estimates. Compare list prices and negotiated discounts offline with a dated Rust price table."
 license = "MIT"
 repository = "https://github.com/Mattbusel/llm-prices"
 homepage = "https://prices.tensorust.com/?channel=llm-prices-crate&utm_source=llm-prices-crate"
 documentation = "https://docs.rs/llm-prices"
 readme = "README.md"
-keywords = ["llm", "pricing", "anthropic", "openai", "gemini"]
+keywords = ["llm", "pricing", "openai", "anthropic", "finops"]
 categories = ["api-bindings", "data-structures"]
 include = ["src/**", "examples/**", "tests/**", "prices.json", "README.md", "CHANGELOG.md", "LICENSE"]
 
