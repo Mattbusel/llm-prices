@@ -1,0 +1,14 @@
+{
+  "name": "customer-llm-cost-tools",
+  "owner": {
+    "name": "Tensorust"
+  },
+  "plugins": [
+    {
+      "name": "customer-llm-cost",
+      "description": "Allocate OpenAI and Anthropic spend to customers from token usage exports. Use to reconcile model usage, apply a contract discount or find unpriced rows offline.",
+      "source": "./plugins/customer-llm-cost",
+      "homepage": "https://github.com/Mattbusel/llm-prices/tree/main/plugins/customer-llm-cost"
+    }
+  ]
+}

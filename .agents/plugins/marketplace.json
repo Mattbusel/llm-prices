@@ -1,0 +1,17 @@
+{
+  "name": "customer-llm-cost-tools",
+  "plugins": [
+    {
+      "name": "customer-llm-cost",
+      "source": {
+        "source": "local",
+        "path": "./plugins/customer-llm-cost"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

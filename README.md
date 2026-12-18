@@ -4,7 +4,7 @@ Turn OpenAI and Anthropic token usage into customer-level cost estimates. Compar
 
 **Run `chargeback` without Rust** · [Linux x64](https://github.com/Mattbusel/llm-prices/releases/download/chargeback-v1.12.2/chargeback-linux-x64) · [Windows x64, unsigned](https://github.com/Mattbusel/llm-prices/releases/download/chargeback-v1.12.2/chargeback-windows-x64.exe) · [SHA-256](https://github.com/Mattbusel/llm-prices/releases/download/chargeback-v1.12.2/SHA256SUMS)
 
-[GitHub Actions workflow](#github-actions) · [Homebrew and Scoop](#prebuilt-cli) · [Price drift on GitHub Marketplace](https://github.com/marketplace/actions/llm-price-drift-check)
+[Claude Code and Codex plugin](plugins/customer-llm-cost/) · [GitHub Actions workflow](#github-actions) · [Homebrew and Scoop](#prebuilt-cli) · [Price drift on GitHub Marketplace](https://github.com/marketplace/actions/llm-price-drift-check)
 
 **Try it locally** with stable Rust and Cargo from [the repository](https://github.com/Mattbusel/llm-prices). Run these commands from the repository root.
 

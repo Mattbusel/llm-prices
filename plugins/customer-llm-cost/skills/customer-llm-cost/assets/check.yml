@@ -1,0 +1,21 @@
+name: Allocate model cost by customer
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - id: check
+        uses: Mattbusel/llm-prices/actions/chargeback@f6aeaf149b403b9d6f899974035b29a69da44d9c
+        with:
+          usage: usage.txt
+          discount_bps: "1000"
+      - name: Verify that the report exists
+        env:
+          REPORT: ${{ steps.check.outputs.report }}
+        run: test -s "$REPORT"

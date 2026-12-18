@@ -1,0 +1,48 @@
+name: Verify customer-llm-cost plugin
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/customer-llm-cost/**", ".github/workflows/test-agent-plugin.yml", ".agents/plugins/marketplace.json", ".claude-plugin/marketplace.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: |
+          printf 'acme openai gpt-4o 1000 200\n' > usage.txt
+          printf 'acme openai missing 1 1\n' > unknown.txt
+      - uses: Mattbusel/llm-prices/actions/chargeback@f6aeaf149b403b9d6f899974035b29a69da44d9c
+        id: good
+        with:
+          usage: 'usage.txt'
+          discount_bps: '1000'
+      - name: Verify output
+        env:
+          REPORT: ${{ steps.good.outputs.report }}
+        run: |
+          set -euo pipefail
+          test -s "$REPORT"
+          grep -F '0.004050000' "$REPORT"
+      - name: Check client discovery and workflow revision
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, yaml
+          root = pathlib.Path('plugins/customer-llm-cost')
+          skill = root / 'skills/customer-llm-cost'
+          for manifest in [root/'plugin.json', root/'.claude-plugin/plugin.json']:
+              assert json.loads(manifest.read_text())['name'] == 'customer-llm-cost'
+          for catalog in ['.agents/plugins/marketplace.json', '.claude-plugin/marketplace.json']:
+              entry = json.loads(pathlib.Path(catalog).read_text())['plugins'][0]
+              source = entry['source']
+              assert pathlib.Path(source if isinstance(source,str) else source['path']) == root
+          front = yaml.safe_load((skill/'SKILL.md').read_text().split('---',2)[1])
+          assert front['name']==skill.name and front['description']
+          steps = yaml.safe_load((skill/'assets/check.yml').read_text())['jobs']['verify']['steps']
+          assert next(s for s in steps if s.get('id')=='check')['uses'] == 'Mattbusel/llm-prices/actions/chargeback@f6aeaf149b403b9d6f899974035b29a69da44d9c'
+          PY

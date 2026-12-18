@@ -1,0 +1,9 @@
+{
+  "name": "customer-llm-cost",
+  "version": "1.0.0",
+  "description": "Allocate OpenAI and Anthropic spend to customers from token usage exports. Use to reconcile model usage, apply a contract discount or find unpriced rows offline.",
+  "author": {
+    "name": "Tensorust"
+  },
+  "license": "MIT"
+}
