@@ -3,6 +3,13 @@
 All notable changes to the `llm-prices` Python package. Versions follow the Rust crate's:
 price-data-only updates are patch releases, new API is a minor release.
 
+## [1.12.2] - 2026-12-18
+
+### Added
+- Run `python -m llm_prices.chargeback` on a local usage CSV to estimate costs per customer.
+  The command prices each request before grouping, applies a discount in basis points and
+  exports the rate date and price table hash. The Python library API and rate table are unchanged.
+
 ## [1.12.1] - 2026-12-16
 
 ### Changed

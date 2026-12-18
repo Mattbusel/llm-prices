@@ -5,9 +5,37 @@ build-backend = "hatchling.build"
 [project]
 name = "llm-prices"
 version = "1.12.2"
-description = "A hardcoded price table is a bug on a timer. Dated, source-cited LLM API prices for 13 providers, provider-aware model-id lookup, exact decimal costs. Zero dependencies."
+description = "Track LLM cost per customer from a local CSV. Price OpenAI, Anthropic and Gemini requests with cache reads, batch rates and exact decimal estimates. No API key."
 readme = { content-type = "text/markdown", text = """
-# llm-prices
+# LLM cost per customer from a CSV
+
+Run `python -m pip install llm-prices`. Export one row per request to `usage.csv`.
+Use the exact provider and model IDs in [the price table](https://github.com/Mattbusel/llm-prices/blob/main/prices.json).
+Keep prompts and customer names out of the file.
+
+```csv
+account,provider,model,input,output,cache_read
+tenant-1,openai,gpt-4o-mini,1000,200,0
+tenant-1,openai,gpt-4o-mini,500,200,500
+```
+
+```sh
+python -m llm_prices.chargeback --discount-bps 1250 < usage.csv > costs.csv
+```
+
+These two requests cost **$0.0005025** at the bundled rates. A 12.5% discount
+brings the estimate to **$0.0004396875**. Omit the flag for list prices.
+Each group includes the request count, rate date and table hash. Unknown
+models and malformed rows stop the calculation before any results are written.
+
+Use uncached input counts. For OpenAI, subtract cached tokens from prompt
+tokens once and assign them to `cache_read`. Run with `--help` for batch and
+cache write fields. Estimates exclude non-token charges, taxes and credits.
+
+[Try the browser calculator](https://mattbusel.github.io/llm-prices/cost-by-customer.html?utm_source=pypi&utm_medium=readme)
+or [get price change alerts](https://prices.tensorust.com/?channel=llm-prices-pypi&utm_source=pypi&utm_medium=chargeback#pricing).
+
+## Estimate one request in Python
 
 Dated, source-cited LLM API prices for Python: the same table as the Rust crate
 [`llm-prices`](https://crates.io/crates/llm-prices), generated from
@@ -44,7 +72,7 @@ requires-python = ">=3.9"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Matthew Busel" }]
-keywords = ["llm", "pricing", "datasette", "datasette-plugin", "anthropic", "openai", "gemini", "tokens", "cost", "tokencost", "litellm"]
+keywords = ["llm", "pricing", "datasette", "datasette-plugin", "anthropic", "openai", "gemini", "tokens", "cost", "chargeback", "finops", "tokencost", "litellm"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
