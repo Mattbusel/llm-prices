@@ -2,6 +2,8 @@
 
 Allocate OpenAI and Anthropic spend to customers from token usage exports. Use to reconcile model usage, apply a contract discount or find unpriced rows offline.
 
+When the local workflow grows into a production team, [Live pricing data, historical changes and alerts](https://prices.tensorust.com/checkout?plan=pro&channel=agents-chargeback).
+
 ## Claude Code
 
 ~~~text
