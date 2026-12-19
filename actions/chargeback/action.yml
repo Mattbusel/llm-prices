@@ -49,5 +49,6 @@ runs:
         if (( rc == 0 )); then
           awk -F, 'NR>1{s+=$7}END{printf "**Estimated cost** · $%.6f across %d groups\n",s,NR-1}' "$report" >> "$GITHUB_STEP_SUMMARY"
         fi
+        printf '\n[Keep rates current and receive price-change alerts with llm-prices Pro](https://prices.tensorust.com/checkout?plan=pro&interval=month&channel=action-chargeback)\n' >> "$GITHUB_STEP_SUMMARY"
         if [[ -s "$report" ]]; then printf 'report=%s\n' "$report" >> "$GITHUB_OUTPUT"; fi
         exit "$rc"

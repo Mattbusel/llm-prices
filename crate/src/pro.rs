@@ -37,7 +37,7 @@ use serde_json::Value;
 pub const DEFAULT_BASE_URL: &str = "https://prices.tensorust.com";
 
 /// Where to get a key.
-pub const PRICING_URL: &str = "https://prices.tensorust.com/?channel=crate#pricing";
+pub const PRICING_URL: &str = "https://prices.tensorust.com/checkout?plan=pro&channel=crate";
 
 /// Errors from the Pro API.
 #[derive(Debug)]
