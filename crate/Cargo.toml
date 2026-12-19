@@ -1,6 +1,6 @@
 [package]
 name = "llm-prices"
-version = "1.12.3"
+version = "1.13.0"
 edition = "2021"
 rust-version = "1.70"
 description = "Turn OpenAI and Anthropic token usage into customer-level cost estimates. Compare list prices and negotiated discounts offline with a dated Rust price table."

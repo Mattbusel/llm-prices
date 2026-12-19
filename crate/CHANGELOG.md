@@ -3,6 +3,10 @@
 All notable changes to the `llm-prices` crate. Versions follow semver: price-data-only
 updates are patch releases, new API is a minor release.
 
+## [1.13.0] - 2026-12-19
+
+- Add an authenticated live rate catalog for local cost routing and chargeback, and specific guidance when a bundled rate is missing or stale.
+
 ## [1.12.2] - 2026-12-18
 
 - Estimate per-customer model costs offline with `chargeback`. Convert usage rows into CSV with list prices and a negotiated discount in basis points. Unknown models fail before the program writes the report.

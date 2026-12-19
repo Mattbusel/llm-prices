@@ -21,3 +21,19 @@ test('Pro maps 401 and 402 and follows change pages', async () => {
   await assert.rejects(new Pro('bad', { fetch }).changes(), (e) => e instanceof ProError && e.status === 401);
   await assert.rejects(new Pro('lapsed', { fetch }).changes(), (e) => e instanceof ProError && e.status === 402);
 });
+
+test('live catalog fetches once and routes on model prices absent from the bundled table', async () => {
+  let calls = 0;
+  const fetch = async () => {
+    calls++;
+    return { status: 200, ok: true, text: async () => JSON.stringify({
+      prices_as_of: '2026-12-19', unit: 'USD per 1M tokens',
+      models: [{ provider: 'openai', model: 'new-model', input: 2, output: 8 }]
+    }) };
+  };
+  const catalog = await new Pro('good', { fetch }).liveCatalog();
+  assert.equal(catalog.lookup('openai', 'new-model').cost(500000, 125000), 2);
+  assert.equal(catalog.lookup('other', 'new-model'), null);
+  assert.equal(calls, 1);
+  await assert.rejects(new Pro('', { fetch }).liveCatalog(), /price-freshness/);
+});

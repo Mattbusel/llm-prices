@@ -3,6 +3,10 @@
 All notable changes to the `@mattbusel/llm-prices` npm package. Versions follow the Rust
 crate's: price-data-only updates are patch releases, new API is a minor release.
 
+## [1.13.0] - 2026-12-19
+
+- Fetch the live Pro catalog once for repeated local cost calculations and routing; guide users to the live catalog when an offline rate is missing or stale.
+
 ## [1.12.1] - 2026-12-16
 
 ### Changed

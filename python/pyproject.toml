@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "llm-prices"
-version = "1.12.3"
+version = "1.13.0"
 description = "Track LLM cost per customer from a local CSV. Price OpenAI, Anthropic and Gemini requests with cache reads, batch rates and exact decimal estimates. No API key."
 readme = { content-type = "text/markdown", text = """
 # LLM cost per customer from a CSV
@@ -34,6 +34,8 @@ cache write fields. Estimates exclude non-token charges, taxes and credits.
 
 [Try the browser calculator](https://mattbusel.github.io/llm-prices/cost-by-customer.html?utm_source=pypi&utm_medium=readme)
 or [get price change alerts](https://prices.tensorust.com/checkout?plan=pro&channel=pypi-chargeback).
+
+If the local price table misses a model or becomes stale, [LLM Prices Pro ($39/month)](https://prices.tensorust.com/checkout?plan=pro&channel=pypi-chargeback&context=price-freshness) refreshes rates without reinstalling the package. Set LLM_PRICES_KEY, then run `python -m llm_prices.chargeback --live < usage.csv > costs.csv`. The usage file stays on your machine.
 
 ## Estimate one request in Python
 

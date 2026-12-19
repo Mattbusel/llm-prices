@@ -936,7 +936,7 @@ export function lookup(model: string): Price | null {
 
 
 export const PRO_BASE_URL = 'https://prices.tensorust.com';
-export const PRO_PRICING_URL = 'https://prices.tensorust.com/?channel=npm#pricing';
+export const PRO_PRICING_URL = 'https://prices.tensorust.com/checkout?plan=pro&channel=npm&context=price-freshness';
 
 /** One field-level price change. */
 export interface PriceChange {
@@ -981,10 +981,28 @@ export function tableAgeDays(now: Date = new Date()): number {
 export function stalenessNote(maxAgeDays: number, now: Date = new Date()): string | null {
   const age = tableAgeDays(now);
   if (age <= maxAgeDays) return null;
-  return `llm-prices: bundled prices are ${age} days old (${GENERATED}); live prices, price-change alerts and history: https://prices.tensorust.com/?channel=npm`;
+  return `llm-prices: bundled prices are ${age} days old (${GENERATED}); stale rates can misprice requests or misroute calls. Update the package for a fresh offline snapshot, or refresh the live catalog without restarting the application with Pro ($39/month): ${PRO_PRICING_URL}`;
 }
 
 const enc = (s: string) => s.split('/').map(encodeURIComponent).join('/');
+
+/** Standard prices for local cost routing, from the hourly live catalog. */
+export interface LiveRate {
+  provider: string;
+  model: string;
+  checked?: string;
+  status?: string;
+  input: number | null;
+  output: number | null;
+  /** Price ordinary uncached input/output tokens in USD. */
+  cost(input: number, output: number): number | null;
+}
+
+/** A snapshot that can be reused across many decisions without another request. */
+export interface LiveCatalog {
+  pricesAsOf: string;
+  lookup(provider: string, model: string): LiveRate | null;
+}
 
 /** A client for the llm-prices Pro API. */
 export class Pro {
@@ -1001,6 +1019,7 @@ export class Pro {
   }
 
   private async req<T>(method: string, path: string, body?: string, type = 'application/json'): Promise<T> {
+    if (!this.key.trim()) throw new ProError(401, `Set LLM_PRICES_KEY to refresh rates and monitor changes without rebuilding your app. Pro ($39/month): ${PRO_PRICING_URL}`);
     const headers: Record<string, string> = { Authorization: `Bearer ${this.key}`, Accept: 'application/json' };
     if (body !== undefined) headers['Content-Type'] = type;
     let r;
@@ -1025,8 +1044,37 @@ export class Pro {
     return this.req('GET', '/v1/me');
   }
   /** The live table (refreshed hourly), optionally for one provider. */
-  prices(provider?: string): Promise<{ prices_as_of: string; count: number; models: Record<string, unknown>[] }> {
+  prices(provider?: string): Promise<{ prices_as_of: string; unit?: string; count: number; models: Record<string, unknown>[] }> {
     return this.req('GET', `/v1/prices${provider ? `?provider=${encodeURIComponent(provider)}` : ''}`);
+  }
+  /** Fetch once and look up exact provider/model IDs locally using current rates. */
+  async liveCatalog(): Promise<LiveCatalog> {
+    const data = await this.prices();
+    if (data.unit !== 'USD per 1M tokens' || typeof data.prices_as_of !== 'string' || !Array.isArray(data.models) || !data.models.length) {
+      throw new ProError(0, 'invalid live catalog');
+    }
+    const rows = new Map<string, LiveRate>();
+    const asRate = (v: unknown): number | null => typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null;
+    for (const row of data.models) {
+      if (typeof row.provider !== 'string' || typeof row.model !== 'string' || !row.provider || !row.model) throw new ProError(0, 'missing model identity');
+      const key = JSON.stringify([row.provider, row.model]);
+      if (rows.has(key)) throw new ProError(0, 'ambiguous live catalog model identity');
+      const input = asRate(row.input), output = asRate(row.output);
+      rows.set(key, Object.freeze({
+        provider: row.provider, model: row.model,
+        ...(typeof row.checked === 'string' ? { checked: row.checked } : {}),
+        ...(typeof row.status === 'string' ? { status: row.status } : {}), input, output,
+        cost: (i: number, o: number) => {
+          if (input === null || output === null || !Number.isSafeInteger(i) || !Number.isSafeInteger(o) || i < 0 || o < 0) return null;
+          const total = (input * i + output * o) / 1e6;
+          return Number.isFinite(total) ? total : null;
+        },
+      }));
+    }
+    return { pricesAsOf: data.prices_as_of, lookup(provider, model) {
+      const rate = rows.get(JSON.stringify([provider, model]));
+      return rate && rate.status !== 'retired' ? rate : null;
+    } };
   }
   /** One model's live row and capability data. */
   price(provider: string, model: string): Promise<Record<string, unknown>> {

@@ -37,7 +37,8 @@ use serde_json::Value;
 pub const DEFAULT_BASE_URL: &str = "https://prices.tensorust.com";
 
 /// Where to get a key.
-pub const PRICING_URL: &str = "https://prices.tensorust.com/checkout?plan=pro&channel=crate";
+pub const PRICING_URL: &str =
+    "https://prices.tensorust.com/checkout?plan=pro&channel=crate&context=price-freshness";
 
 /// Errors from the Pro API.
 #[derive(Debug)]
@@ -66,7 +67,7 @@ impl fmt::Display for ProError {
             ProError::Decode(m) => write!(f, "llm-prices Pro: bad response: {m}"),
             ProError::MissingKey => write!(
                 f,
-                "llm-prices Pro: set LLM_PRICES_KEY (get a key at {PRICING_URL})"
+                "llm-prices Pro: set LLM_PRICES_KEY to refresh prices while your app runs, without rebuilding for every price change. Pro ($39/month): {PRICING_URL}"
             ),
         }
     }
@@ -115,6 +116,57 @@ pub struct ChangesPage {
     pub has_more: bool,
     /// The changes, oldest first.
     pub events: Vec<Change>,
+}
+
+/// A current, owned model rate for local routing. Rates are USD per million
+/// tokens; a missing rate remains missing.
+#[derive(Debug, Clone, Deserialize)]
+pub struct LiveRate {
+    /// Exact provider ID.
+    pub provider: String,
+    /// Exact model ID.
+    pub model: String,
+    /// Date the provider rate was checked, when reported.
+    #[serde(default)]
+    pub checked: Option<String>,
+    /// Published listing status, when reported.
+    #[serde(default)]
+    pub status: Option<String>,
+    /// Standard input rate per million tokens.
+    pub input: Option<f64>,
+    /// Standard output rate per million tokens.
+    pub output: Option<f64>,
+}
+
+impl LiveRate {
+    /// Cost of ordinary uncached input and output tokens. Missing, negative or
+    /// non-finite rates return None; this method does not price cache or other tiers.
+    pub fn cost(&self, input_tokens: u64, output_tokens: u64) -> Option<f64> {
+        let input = self.input.filter(|v| v.is_finite() && *v >= 0.0)?;
+        let output = self.output.filter(|v| v.is_finite() && *v >= 0.0)?;
+        let total = (input * input_tokens as f64 + output * output_tokens as f64) / 1_000_000.0;
+        total.is_finite().then_some(total)
+    }
+}
+
+/// Snapshot fetched once per application refresh, then queried locally without
+/// a network request for every model decision.
+#[derive(Debug, Clone, Deserialize)]
+pub struct LiveCatalog {
+    /// When the server generated the snapshot.
+    pub prices_as_of: String,
+    /// Model rows from the hourly-refreshed table.
+    pub models: Vec<LiveRate>,
+}
+
+impl LiveCatalog {
+    /// Exact provider/model lookup. Refresh the catalog when prices are too old
+    /// for your application. Missing rows are never guessed from another provider.
+    pub fn lookup(&self, provider: &str, model: &str) -> Option<&LiveRate> {
+        self.models.iter().find(|r| {
+            r.provider == provider && r.model == model && r.status.as_deref() != Some("retired")
+        })
+    }
 }
 
 /// A client for the Pro API. Cheap to clone; reuses connections.
@@ -208,6 +260,29 @@ impl Pro {
     /// The live table (`{prices_as_of, count, models: [...]}`); rows have the fields of `prices.json`.
     pub fn prices(&self) -> Result<Value, ProError> {
         self.get("/v1/prices")
+    }
+
+    /// Fetch the live catalog once for repeated local cost-routing decisions.
+    /// No prompts, token counts or customer identifiers need to leave the app.
+    pub fn live_catalog(&self) -> Result<LiveCatalog, ProError> {
+        let raw = self.prices()?;
+        if raw["unit"] != "USD per 1M tokens" {
+            return Err(ProError::Decode("unrecognized live catalog unit".into()));
+        }
+        let catalog: LiveCatalog =
+            serde_json::from_value(raw).map_err(|e| ProError::Decode(e.to_string()))?;
+        if catalog.models.is_empty() || catalog.prices_as_of.is_empty() {
+            return Err(ProError::Decode("empty live catalog".into()));
+        }
+        let mut seen = std::collections::HashSet::new();
+        if catalog.models.iter().any(|r| {
+            r.provider.is_empty() || r.model.is_empty() || !seen.insert((&r.provider, &r.model))
+        }) {
+            return Err(ProError::Decode(
+                "ambiguous live catalog model identity".into(),
+            ));
+        }
+        Ok(catalog)
     }
 
     /// The live table for one provider.
@@ -352,5 +427,27 @@ mod tests {
         assert!(ProError::MissingKey
             .to_string()
             .contains("prices.tensorust.com"));
+    }
+
+    #[test]
+    fn live_catalog_prices_new_models_without_a_rebuild() {
+        let catalog: LiveCatalog = serde_json::from_value(serde_json::json!({
+            "prices_as_of":"2026-12-19T12:00:00Z",
+            "models":[{"provider":"openai","model":"new-model","input":2.0,"output":8.0},
+                      {"provider":"other","model":"new-model","input":null,"output":1.0},
+                      {"provider":"openai","model":"retired","input":1.0,"output":1.0,"status":"retired"}]
+        })).unwrap();
+        assert_eq!(
+            catalog
+                .lookup("openai", "new-model")
+                .unwrap()
+                .cost(500_000, 125_000),
+            Some(2.0)
+        );
+        assert_eq!(
+            catalog.lookup("other", "new-model").unwrap().cost(100, 100),
+            None
+        );
+        assert!(catalog.lookup("openai", "retired").is_none());
     }
 }

@@ -812,7 +812,7 @@ pub fn staleness_note(max_age_days: u64) -> Option<String> {
     let age = table_age_days()?;
     (age > max_age_days).then(|| {
         format!(
-            "llm-prices: bundled prices are {age} days old ({GENERATED}); live prices, price-change alerts and history: https://prices.tensorust.com/?channel=crate"
+            "llm-prices: bundled prices are {age} days old ({GENERATED}); stale rates can misroute calls or misprice bills. Update the crate for a fresh offline snapshot, or refresh the hourly live catalog in-process with Pro ($39/month): https://prices.tensorust.com/checkout?plan=pro&channel=crate&context=price-freshness"
         )
     })
 }

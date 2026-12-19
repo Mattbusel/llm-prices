@@ -729,7 +729,7 @@ export function lookup(model) {
  * whose subscription is not active, 402.
  */
 export const PRO_BASE_URL = 'https://prices.tensorust.com';
-export const PRO_PRICING_URL = 'https://prices.tensorust.com/?channel=npm#pricing';
+export const PRO_PRICING_URL = 'https://prices.tensorust.com/checkout?plan=pro&channel=npm&context=price-freshness';
 /** An error from the Pro API: 401 no or unknown key, 402 subscription not active, 0 network. */
 export class ProError extends Error {
     constructor(status, message) {
@@ -747,7 +747,7 @@ export function stalenessNote(maxAgeDays, now = new Date()) {
     const age = tableAgeDays(now);
     if (age <= maxAgeDays)
         return null;
-    return `llm-prices: bundled prices are ${age} days old (${GENERATED}); live prices, price-change alerts and history: https://prices.tensorust.com/?channel=npm`;
+    return `llm-prices: bundled prices are ${age} days old (${GENERATED}); stale rates can misprice requests or misroute calls. Update the package for a fresh offline snapshot, or refresh the live catalog without restarting the application with Pro ($39/month): ${PRO_PRICING_URL}`;
 }
 const enc = (s) => s.split('/').map(encodeURIComponent).join('/');
 /** A client for the llm-prices Pro API. */
@@ -761,6 +761,8 @@ export class Pro {
         this.fetchImpl = f;
     }
     async req(method, path, body, type = 'application/json') {
+        if (!this.key.trim())
+            throw new ProError(401, `Set LLM_PRICES_KEY to refresh rates and monitor changes without rebuilding your app. Pro ($39/month): ${PRO_PRICING_URL}`);
         const headers = { Authorization: `Bearer ${this.key}`, Accept: 'application/json' };
         if (body !== undefined)
             headers['Content-Type'] = type;
@@ -790,6 +792,38 @@ export class Pro {
     /** The live table (refreshed hourly), optionally for one provider. */
     prices(provider) {
         return this.req('GET', `/v1/prices${provider ? `?provider=${encodeURIComponent(provider)}` : ''}`);
+    }
+    /** Fetch once and look up exact provider/model IDs locally using current rates. */
+    async liveCatalog() {
+        const data = await this.prices();
+        if (data.unit !== 'USD per 1M tokens' || typeof data.prices_as_of !== 'string' || !Array.isArray(data.models) || !data.models.length) {
+            throw new ProError(0, 'invalid live catalog');
+        }
+        const rows = new Map();
+        const asRate = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null;
+        for (const row of data.models) {
+            if (typeof row.provider !== 'string' || typeof row.model !== 'string' || !row.provider || !row.model)
+                throw new ProError(0, 'missing model identity');
+            const key = JSON.stringify([row.provider, row.model]);
+            if (rows.has(key))
+                throw new ProError(0, 'ambiguous live catalog model identity');
+            const input = asRate(row.input), output = asRate(row.output);
+            rows.set(key, Object.freeze({
+                provider: row.provider, model: row.model,
+                ...(typeof row.checked === 'string' ? { checked: row.checked } : {}),
+                ...(typeof row.status === 'string' ? { status: row.status } : {}), input, output,
+                cost: (i, o) => {
+                    if (input === null || output === null || !Number.isSafeInteger(i) || !Number.isSafeInteger(o) || i < 0 || o < 0)
+                        return null;
+                    const total = (input * i + output * o) / 1e6;
+                    return Number.isFinite(total) ? total : null;
+                },
+            }));
+        }
+        return { pricesAsOf: data.prices_as_of, lookup(provider, model) {
+                const rate = rows.get(JSON.stringify([provider, model]));
+                return rate && rate.status !== 'retired' ? rate : null;
+            } };
     }
     /** One model's live row and capability data. */
     price(provider, model) {

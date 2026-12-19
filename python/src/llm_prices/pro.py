@@ -20,17 +20,20 @@ subscription is not active, :class:`PaymentRequired` (HTTP 402).
 from __future__ import annotations
 
 import datetime as _dt
+import hashlib as _hashlib
 import json as _json
+import math as _math
 import os as _os
 import urllib.error as _ue
 import urllib.parse as _up
 import urllib.request as _ur
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
-from ._core import GENERATED
+from ._core import GENERATED, LongContext, Price
 
 DEFAULT_BASE_URL = "https://prices.tensorust.com"
 PRICING_URL = "https://prices.tensorust.com/?channel=pypi#pricing"
+LIVE_CHECKOUT = "https://prices.tensorust.com/checkout?plan=pro&channel=pypi-chargeback&context=price-freshness"
 
 __all__ = ["Pro", "ProError", "Unauthorized", "PaymentRequired", "staleness_note", "table_age_days", "PRICING_URL"]
 
@@ -68,13 +71,59 @@ def staleness_note(max_age_days: int, today: Optional[_dt.date] = None) -> Optio
     if age <= max_age_days:
         return None
     return (
-        f"llm-prices: bundled prices are {age} days old ({GENERATED}); live prices, "
-        "price-change alerts and history: https://prices.tensorust.com/?channel=pypi"
+        f"llm-prices: bundled prices are {age} days old ({GENERATED}); a stale rate can misprice "
+        "customer bills and routing. Update the package for a new offline snapshot, or use the "
+        f"hourly-refreshed catalog and price-change alerts with Pro ($39/month): {LIVE_CHECKOUT}"
     )
 
 
 def _q(s: str) -> str:
     return "/".join(_up.quote(p, safe="") for p in s.split("/"))
+
+def _rate(value: Any) -> Optional[float]:
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, (float, int)) or not _math.isfinite(value) or value < 0:
+        raise ValueError("invalid rate in live catalog")
+    return float(value)
+
+
+def _rates(row: Dict[str, Any]) -> Dict[str, Any]:
+    writes = row.get("cache_write")
+    # A single unspecified cache-write price cannot establish the lifetime-specific rate.
+    writes = {name: _rate(rate) for name, rate in writes.items() if rate is not None} if isinstance(writes, dict) else {}
+    return {name: _rate(row.get(name)) for name in ("input", "output", "cache_read", "batch_input", "batch_output")} | {"cache_write": writes}
+
+
+def _live_catalog(snapshot: Dict[str, Any]) -> Tuple[Dict[Tuple[str, str], Price], str]:
+    """Turn an authenticated catalog into the existing local Price type without uploading usage."""
+    if snapshot.get("unit") != "USD per 1M tokens" or not isinstance(snapshot.get("prices_as_of"), str):
+        raise ProError(0, "live catalog has no recognized price unit or snapshot date")
+    models = snapshot.get("models")
+    if not isinstance(models, list) or not models:
+        raise ProError(0, "live catalog has no price rows")
+    catalog: Dict[Tuple[str, str], Price] = {}
+    try:
+        for row in models:
+            provider, model = row["provider"], row["model"]
+            if not isinstance(provider, str) or not isinstance(model, str) or not provider or not model:
+                raise ValueError("missing live model identity")
+            if (provider, model) in catalog:
+                raise ValueError("ambiguous provider/model in live catalog")
+            lc = row.get("long_context")
+            if lc is not None:
+                threshold = lc["threshold_tokens"]
+                if not isinstance(threshold, int) or isinstance(threshold, bool) or threshold <= 0:
+                    raise ValueError("invalid long-context threshold")
+                lc = LongContext(threshold_tokens=threshold, **_rates(lc))
+            catalog[(provider, model)] = Price(
+                provider=provider, model=model, checked=row.get("checked") or "",
+                status=row.get("status") or "listed", long_context=lc, **_rates(row),
+            )
+    except (KeyError, TypeError, ValueError, AttributeError) as exc:
+        raise ProError(0, f"cannot use live catalog: {exc}") from None
+    digest = _hashlib.sha256(_json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    return catalog, f"live:{snapshot['prices_as_of']}:{digest}"
 
 
 class Pro:
@@ -90,8 +139,9 @@ class Pro:
         """A client with the key in ``LLM_PRICES_KEY``."""
         key = _os.environ.get("LLM_PRICES_KEY", "").strip()
         if not key:
-            raise Unauthorized(401, f"set LLM_PRICES_KEY (get a key at {PRICING_URL})")
-        return cls(key)
+            raise Unauthorized(401, "set LLM_PRICES_KEY to refresh rates without rebuilding your application "
+                               f"or uploading usage. Get a Pro key ($39/month): {LIVE_CHECKOUT}")
+        return cls(key, base_url=_os.environ.get("LLM_PRICES_URL", DEFAULT_BASE_URL))
 
     def _req(self, method: str, path: str, body: Optional[bytes] = None, ctype: str = "application/json") -> Dict[str, Any]:
         headers = {"Authorization": f"Bearer {self.key}", "User-Agent": "llm-prices-py", "Accept": "application/json"}
@@ -119,6 +169,10 @@ class Pro:
     def prices(self, provider: Optional[str] = None) -> Dict[str, Any]:
         """The live table (refreshed hourly), optionally for one provider."""
         return self._req("GET", "/v1/prices" + (f"?provider={_up.quote(provider)}" if provider else ""))
+
+    def live_catalog(self) -> Tuple[Dict[Tuple[str, str], Price], str]:
+        """Fetch rates once and use the normal local Price methods. The second value identifies the exact snapshot."""
+        return _live_catalog(self.prices())
 
     def price(self, provider: str, model: str) -> Dict[str, Any]:
         """One model's live row and capability data."""

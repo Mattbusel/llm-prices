@@ -6,6 +6,7 @@ import pytest
 
 from llm_prices import PRICES_VERSION, Usage, lookup
 from llm_prices.chargeback import _report
+from llm_prices.pro import _live_catalog
 
 HEADER = "account,provider,model,input,output,cache_read\n"
 ROW = "tenant-1,openai,gpt-4o-mini,1000,200,0\n"
@@ -68,6 +69,22 @@ def test_invalid_row_never_outputs_partial_bill(bad):
 def test_invalid_schema_or_empty(source):
     with pytest.raises(ValueError):
         report(source)
+
+
+def test_live_catalog_prices_new_model_without_sending_usage():
+    catalog, version = _live_catalog({
+        "prices_as_of": "2026-12-19T12:00:00Z", "unit": "USD per 1M tokens",
+        "models": [{"provider": "openai", "model": "new-model", "input": 2, "output": 8,
+                    "cache_read": 0.5, "checked": "2026-12-19"}],
+    })
+    out = StringIO()
+    _report(StringIO(HEADER + "tenant-1,openai,new-model,500000,125000,0\n"), out, 0,
+            catalog=catalog, version=version)
+    row, = list(csv.DictReader(StringIO(out.getvalue())))
+    assert Decimal(row["list_usd"]) == Decimal(2)
+    assert row["prices_version"].startswith("live:")
+    with pytest.raises(ValueError, match="price-freshness"):
+        _report(StringIO(HEADER + "tenant-1,openai,new-model,500000,125000,0\n"), StringIO(), 0)
 
 
 @pytest.mark.parametrize("discount", [-1, 10001])

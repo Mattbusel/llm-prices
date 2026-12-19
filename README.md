@@ -277,3 +277,22 @@ Found a wrong number? Open an issue with the provider page link. Corrections onl
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Keep a running application up to date
+
+A model absent from a bundled price snapshot (or a rate that has grown stale) can misprice bills or cost-based routing. Updating the free package refreshes the offline snapshot. For applications that must refresh prices without a rebuild, [LLM Prices Pro ($39/month)](https://prices.tensorust.com/checkout?plan=pro&channel=github&context=price-freshness) fetches the hourly-refreshed catalog. Fetch once per refresh and reuse it locally.
+
+```rust,no_run
+use llm_prices::pro::Pro;
+let catalog = Pro::from_env()?.live_catalog()?;
+let usd = catalog.lookup("openai", "gpt-4o-mini").and_then(|p| p.cost(1_000, 200));
+# Ok::<(), llm_prices::pro::ProError>(())
+```
+
+```sh
+pip install -U llm-prices
+export LLM_PRICES_KEY=...
+python -m llm_prices.chargeback --live --max-price-age-days 30 < usage.csv > costs.csv
+```
+
+The live chargeback command downloads rates once; customer IDs and token usage stay local. Unknown rates or rates outside your requested age limit fail before CSV output. In JavaScript, use `await new Pro(key).liveCatalog()`, then `catalog.lookup(provider, model)`.

@@ -33,7 +33,9 @@ fn main() -> Result<(), String> {
         {
             return Err(bad());
         }
-        let price = prices.get(&(*provider, *model)).ok_or_else(bad)?;
+        let price = prices.get(&(*provider, *model)).ok_or_else(|| {
+            format!("unknown provider/model on line {}; a missing rate would make the bill unreliable. Update the crate, or use the live Pro catalog ($39/month): https://prices.tensorust.com/checkout?plan=pro&channel=crate-chargeback&context=price-freshness", i + 1)
+        })?;
         let n = |s: &str| {
             s.parse::<u64>()
                 .ok()

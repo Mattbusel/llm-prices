@@ -328,7 +328,7 @@ export declare function lookup(model: string): Price | null;
  * whose subscription is not active, 402.
  */
 export declare const PRO_BASE_URL = "https://prices.tensorust.com";
-export declare const PRO_PRICING_URL = "https://prices.tensorust.com/?channel=npm#pricing";
+export declare const PRO_PRICING_URL = "https://prices.tensorust.com/checkout?plan=pro&channel=npm&context=price-freshness";
 /** One field-level price change. */
 export interface PriceChange {
     seq: number;
@@ -367,6 +367,22 @@ type FetchLike = (url: string, init: {
 export declare function tableAgeDays(now?: Date): number;
 /** One line pointing to the live feed once the bundled table is older than `maxAgeDays`, else null. */
 export declare function stalenessNote(maxAgeDays: number, now?: Date): string | null;
+/** Standard prices for local cost routing, from the hourly live catalog. */
+export interface LiveRate {
+    provider: string;
+    model: string;
+    checked?: string;
+    status?: string;
+    input: number | null;
+    output: number | null;
+    /** Price ordinary uncached input/output tokens in USD. */
+    cost(input: number, output: number): number | null;
+}
+/** A snapshot that can be reused across many decisions without another request. */
+export interface LiveCatalog {
+    pricesAsOf: string;
+    lookup(provider: string, model: string): LiveRate | null;
+}
 /** A client for the llm-prices Pro API. */
 export declare class Pro {
     readonly baseUrl: string;
@@ -382,9 +398,12 @@ export declare class Pro {
     /** The live table (refreshed hourly), optionally for one provider. */
     prices(provider?: string): Promise<{
         prices_as_of: string;
+        unit?: string;
         count: number;
         models: Record<string, unknown>[];
     }>;
+    /** Fetch once and look up exact provider/model IDs locally using current rates. */
+    liveCatalog(): Promise<LiveCatalog>;
     /** One model's live row and capability data. */
     price(provider: string, model: string): Promise<Record<string, unknown>>;
     /** Every price the model has had since tracking began. */
