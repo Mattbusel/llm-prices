@@ -22,6 +22,12 @@ Langfuse tracks trace costs. Use this offline export to allocate recorded usage 
 
 [Get live prices and change alerts](https://prices.tensorust.com/?utm_source=llm-prices&utm_campaign=chargeback#pricing) · [Start Pro](https://prices.tensorust.com/checkout?plan=pro&interval=month&channel=crate-chargeback)
 
+### What changed the cost of this workload?
+
+Offline chargeback prices a workload at one snapshot. To isolate rate changes, hold token counts fixed and compare them at two dates. For example, an extra $2 per million input tokens adds $20 for ten million input tokens.
+
+[Compare historical prices](https://prices.tensorust.com/docs#impact) with an existing Pro or Team key or [get Pro for $39/month](https://prices.tensorust.com/checkout?plan=pro&interval=month&channel=github&context=price-impact). The GitHub source clients expose `priceImpact(usage, since)` in JavaScript and `price_impact(usage, since)` in Rust and Python. Use a UTC date in YYYY-MM-DD format. Check `excluded` before relying on `delta_usd`. This optional API sends the supplied rows to Tensorust, so include only provider, model and token counts. Offline reports stay local.
+
 ## GitHub Actions
 
 Write one row per request using an alphanumeric or underscore account ID, provider, model, uncached input count and output count. The table is a snapshot. Unknown models fail the job. A 10% discount is 1000 basis points.

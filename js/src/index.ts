@@ -1098,6 +1098,13 @@ export class Pro {
       cursor = page.next_cursor;
     }
   }
+  /** Compare the same usage at midnight UTC (YYYY-MM-DD) and current list rates. */
+  priceImpact(usage: unknown, since: string): Promise<Record<string, unknown>> {
+    const path = '/v1/impact?since=' + encodeURIComponent(since);
+    return typeof usage === 'string'
+      ? this.req('POST', path, usage, 'text/csv')
+      : this.req('POST', path, JSON.stringify(usage));
+  }
   /** Exact bill for usage rows, an OpenAI usage export or an Anthropic usage report. */
   bill(usage: unknown): Promise<Record<string, unknown>> {
     return this.req('POST', '/v1/bill', JSON.stringify(usage));

@@ -197,6 +197,13 @@ class Pro:
                 return out
             cursor = nxt
 
+    def price_impact(self, usage: Any, since: str) -> Dict[str, Any]:
+        """Compare CSV text or JSON usage at midnight UTC (YYYY-MM-DD) and current rates."""
+        path = "/v1/impact?" + _up.urlencode({"since": since})
+        if isinstance(usage, str):
+            return self._req("POST", path, usage.encode(), "text/csv")
+        return self._req("POST", path, _json.dumps(usage).encode())
+
     def bill(self, usage: Any) -> Dict[str, Any]:
         """Exact bill for usage rows, an OpenAI usage export or an Anthropic usage report."""
         return self._req("POST", "/v1/bill", _json.dumps(usage).encode())

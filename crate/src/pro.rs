@@ -324,6 +324,18 @@ impl Pro {
         }
     }
 
+    /// Reprice the same usage at midnight UTC on the given date (YYYY-MM-DD) and today.
+    pub fn price_impact(&self, usage: &Value, since: &str) -> Result<Value, ProError> {
+        let path = format!("/v1/impact?since={}", enc(since));
+        self.post(&path, "application/json", &usage.to_string())
+    }
+
+    /// Compare a usage CSV against the same two rate cards.
+    pub fn price_impact_csv(&self, csv: &str, since: &str) -> Result<Value, ProError> {
+        let path = format!("/v1/impact?since={}", enc(since));
+        self.post(&path, "text/csv", csv)
+    }
+
     /// Exact bill for usage given as JSON: rows, an OpenAI organization usage export or an
     /// Anthropic usage report.
     pub fn bill(&self, usage: &Value) -> Result<Value, ProError> {

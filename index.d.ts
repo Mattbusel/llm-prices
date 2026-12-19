@@ -412,6 +412,8 @@ export declare class Pro {
     changes(cursor?: number, limit?: number): Promise<ChangesPage>;
     /** Every change after `cursor`, following pages to the head of the log. */
     allChanges(cursor?: number): Promise<PriceChange[]>;
+    /** Compare the same usage at midnight UTC (YYYY-MM-DD) and current list rates. */
+    priceImpact(usage: unknown, since: string): Promise<Record<string, unknown>>;
     /** Exact bill for usage rows, an OpenAI usage export or an Anthropic usage report. */
     bill(usage: unknown): Promise<Record<string, unknown>>;
     /** Exact bill for a usage CSV. */
