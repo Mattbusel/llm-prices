@@ -1,6 +1,6 @@
-<!-- Excerpt of https://ai.google.dev/gemini-api/docs/pricing fetched 2026-12-16, kept only for parser tests. -->
+<!-- Excerpt of https://ai.google.dev/gemini-api/docs/pricing fetched 2026-12-19, kept only for parser tests. -->
 
-## Gemini 4 Carbon {#gemini-4-carbon}
+## Gemini Carbon {#gemini-4-carbon}
 
 *[`gemini-4-carbon`](/docs/models/gemini-4-carbon)*
 
@@ -12,7 +12,7 @@ multi-step agents, and long-decode generation up to 1M tokens.
 
 > **Note:**
 > 
-> Gemini 4 Carbon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
+> Gemini Carbon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
 
 Standard
 
@@ -582,7 +582,7 @@ Not available
 * Discounts and model availability are subject to change.
 
 
-## Gemini 4 Neon {#gemini-4-neon}
+## Gemini Neon {#gemini-4-neon}
 
 *[`gemini-4-neon`](/docs/models/gemini-4-neon)*
 
@@ -594,7 +594,7 @@ unified 1M-token context window and long-decode generation up to 1M tokens.
 
 > **Note:**
 > 
-> Gemini 4 Neon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
+> Gemini Neon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
 
 Standard
 
@@ -1164,7 +1164,7 @@ Not available
 * Discounts and model availability are subject to change.
 
 
-## Gemini 4 Hydrogen {#gemini-4-hydrogen}
+## Gemini Hydrogen {#gemini-4-hydrogen}
 
 *[`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen)*
 
