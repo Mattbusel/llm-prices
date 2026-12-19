@@ -16,7 +16,7 @@ Pass a uniform discount in basis points (0 to 10000). Each whitespace-delimited 
 
 Langfuse tracks trace costs. Use this offline export to allocate recorded usage without uploading prompts or operating a tracing server.
 
-[Get live prices and change alerts](https://prices.tensorust.com/?utm_source=llm-prices&utm_campaign=chargeback#pricing) · [Start Pro](https://prices.tensorust.com/checkout?plan=pro&channel=crate)
+[Get live prices and change alerts](https://prices.tensorust.com/?utm_source=llm-prices&utm_campaign=chargeback#pricing) Â· [Start Pro](https://prices.tensorust.com/checkout?plan=pro&channel=crate)
 
 ## Library and installation
 
