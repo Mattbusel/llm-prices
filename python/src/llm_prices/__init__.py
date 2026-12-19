@@ -50,7 +50,7 @@ all = all_prices
 
 from .pro import staleness_note, table_age_days  # noqa: E402
 
-__version__ = "1.12.2"
+__version__ = "1.12.3"
 
 __all__ = [
     "GENERATED",

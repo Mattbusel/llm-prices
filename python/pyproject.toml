@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "llm-prices"
-version = "1.12.2"
+version = "1.12.3"
 description = "Track LLM cost per customer from a local CSV. Price OpenAI, Anthropic and Gemini requests with cache reads, batch rates and exact decimal estimates. No API key."
 readme = { content-type = "text/markdown", text = """
 # LLM cost per customer from a CSV
@@ -33,7 +33,7 @@ tokens once and assign them to `cache_read`. Run with `--help` for batch and
 cache write fields. Estimates exclude non-token charges, taxes and credits.
 
 [Try the browser calculator](https://mattbusel.github.io/llm-prices/cost-by-customer.html?utm_source=pypi&utm_medium=readme)
-or [get price change alerts](https://prices.tensorust.com/?channel=llm-prices-pypi&utm_source=pypi&utm_medium=chargeback#pricing).
+or [get price change alerts](https://prices.tensorust.com/checkout?plan=pro&channel=pypi-chargeback).
 
 ## Estimate one request in Python
 
